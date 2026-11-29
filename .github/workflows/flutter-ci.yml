@@ -2,7 +2,7 @@ name: Flutter CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, chore/foundation-governance-ci]
   push:
     branches: [main]
 
