@@ -9,6 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_dotenv: ^6.0.1
   flutter_riverpod: ^2.6.1
   go_router: ^14.8.1
   material_ui: ^1.11.1
@@ -24,3 +25,4 @@ flutter:
   assets:
     - assets/curriculum/v1/
     - assets/learning_content/v1/
+    - config.env

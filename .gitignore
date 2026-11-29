@@ -45,6 +45,7 @@ xcuserdata/
 **/linux/flutter/ephemeral/
 
 # Secrets and environment files
+config.env
 .env
 .env.*
 !.env.example

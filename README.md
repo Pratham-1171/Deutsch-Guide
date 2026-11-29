@@ -41,6 +41,7 @@ The learner-facing interface and instructional explanations are in English, and 
 - Riverpod for state management
 - GoRouter for navigation and authentication redirects
 - Supabase for authentication, PostgreSQL, storage and backend functions
+- `flutter_dotenv` for local public client configuration via the ignored `config.env` asset (see [Development Guide](DEVELOPMENT.md))
 - GitHub Actions for continuous integration and builds
 
 ### On-device German NLP (offline-first)
