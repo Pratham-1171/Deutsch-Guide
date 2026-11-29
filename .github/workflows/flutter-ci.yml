@@ -2,17 +2,22 @@ name: Flutter CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, chore/foundation-governance-ci]
   push:
     branches: [main]
 
 permissions:
   contents: read
 
+concurrency:
+  group: flutter-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
-    name: Format, analyze and test
+    name: Format, analyze, test and build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -22,7 +27,29 @@ jobs:
         with:
           flutter-version: 3.50.1
           channel: stable
-          cache: true
+          cache: false
+
+      - name: Cache Dart packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: ${{ runner.os }}-pub-${{ hashFiles('pubspec.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-pub-
+
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle', '**/*.gradle.kts', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Prepare local environment file
+        if: hashFiles('.env.example') != ''
+        run: cp .env.example config.env
 
       - name: Install dependencies
         run: flutter pub get
@@ -38,7 +65,7 @@ jobs:
 
       - name: Build Android debug APK
         if: hashFiles('android/app/build.gradle.kts') != ''
-        run: flutter build apk --debug --dart-define=SUPABASE_URL=https://egjtrbxjvrdsgsamvctc.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_0EMk0LCrbMWyGzVguJIOsA_O5IaTJ-7 --dart-define=APP_ENV=prod
+        run: flutter build apk --debug
 
       - name: Upload Android debug APK
         if: success() && hashFiles('android/app/build.gradle.kts') != ''
@@ -51,4 +78,4 @@ jobs:
 
       - name: Build Web
         if: hashFiles('web/index.html') != ''
-        run: flutter build web --dart-define=SUPABASE_URL=https://egjtrbxjvrdsgsamvctc.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_0EMk0LCrbMWyGzVguJIOsA_O5IaTJ-7 --dart-define=APP_ENV=prod
+        run: flutter build web
