@@ -49,7 +49,7 @@ jobs:
 
       - name: Prepare local environment file
         if: hashFiles('.env.example') != ''
-        run: cp .env.example .env
+        run: cp .env.example config.env
 
       - name: Install dependencies
         run: flutter pub get
