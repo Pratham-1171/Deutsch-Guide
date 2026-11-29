@@ -35,12 +35,11 @@ Without Supabase build-time values, the app currently enters its local demo mode
 
 For local runtime configuration, copy the root template to the ignored Flutter asset:
 
-\`\`\`bash
+```bash
 cp .env.example config.env
-\`\`\`
+```
 
-Set \`SUPABASE_URL\` and \`SUPABASE_ANON_KEY\` in \`config.env\`. The file is ignored by Git and bundled into the app at build time. These are public client values and can be extracted from the app; never place a Supabase secret/service-role key there. CI creates a placeholder \`config.env\` from \`.env.example\` when the template is present, so builds do not require production credentials.
-
+Set `SUPABASE_URL` and `SUPABASE_ANON_KEY` in `config.env`. The app loads this file before Supabase initialization. The existing `--dart-define` configuration remains a fallback for compatibility. The file is ignored by Git and bundled into the app at build time. These are public client values and can be extracted from the app; never place a Supabase secret/service-role key there. CI creates a placeholder `config.env` from `.env.example` when the template is present, so builds do not require production credentials.
 
 The configured project is `german-learning-platform` in Mumbai (`ap-south-1`). Pass its URL and **publishable** key at build time:
 
