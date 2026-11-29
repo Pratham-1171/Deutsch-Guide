@@ -1,7 +1,7 @@
 # Deutsch-Guide — Master Advancement Roadmap
 
-**Status date:** 28 November 2026  
-**Audit baseline:** main commit 06490416671cde7c5d7b777ea7e1948b3ab6c7f8  
+**Status date:** 29 November 2026  
+**Audit baseline:** main commit 5a257229c043ba4cd1f4c299d85a9b34b9a14824  
 **Source:** Owner-approved Detailed Advancement Plan supplied on 28 November 2026.
 
 This document is the canonical sequence for future product and engineering work. The repository snapshot below is a dated audit baseline, not a claim that planned features are already implemented. Update this roadmap, the README, and the relevant phase document in the same PR whenever a substantive implementation changes project status.
@@ -11,6 +11,29 @@ This document is the canonical sequence for future product and engineering work.
 - PR #15 is merged as 06490416671cde7c5d7b777ea7e1948b3ab6c7f8.
 - PR #16 merged as a1a56b09b0c0d5e41f429cc67136a29b7154e535. It adds the initial bundled A1 noun catalog, typed repository, validation and tests. Phase 9 must build on this vocabulary foundation as the single lexical source of truth; do not create a competing duplicate catalog.
 - The verified baseline has no persistent lesson progress, no dictionary/SRS product flow, and no completed listening workflow. These remain roadmap work, not shipped features.
+
+
+## Owner direction — technical foundation first
+
+The product owner has explicitly prioritized building the necessary platform and engineering foundations before adding more educational material. This direction takes precedence over any older ordering that would start another content-import or lesson-authoring slice.
+
+- Preserve the existing A1 curriculum, vocabulary repository, learner flows and offline Dart NLP.
+- Pause bulk additions of vocabulary, grammar, verbs, spoken patterns, exercises and other educational datasets.
+- Complete the technical readiness sequence and the definition-of-done checklist in [Technical Foundation Audit](TECHNICAL_FOUNDATION_AUDIT.md).
+- Do not build teacher-facing functionality until student/teacher roles, membership relationships and database authorization have been designed and tested.
+- Resume educational expansion only after local persistence, secure synchronization, database tests, CI and release gates are in place.
+
+### Revised execution order
+
+1. Repository governance and CI hygiene.
+2. Application core, configuration, lifecycle and error handling.
+3. Identity, student/teacher authorization and database security.
+4. Local persistence and reliable offline-first synchronization (the infrastructure portion of Phase 7).
+5. Testing depth, migration/security CI and cross-platform validation.
+6. Release readiness, operational diagnostics and reusable UX states.
+7. Educational expansion: curriculum, dictionary, vocabulary, audio, exercises and deeper NLP.
+
+Phase 7's progress and sync infrastructure remains a prerequisite, not a reason to begin adding more learning content. Phases 8–13 stay gated until the technical foundation audit is marked complete.
 
 ## Product and engineering constraints
 
