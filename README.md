@@ -6,7 +6,7 @@ A cross-platform Flutter application for learning German across CEFR levels A1 t
 
 The learner-facing interface and instructional explanations are in English, and German is the language being learned. Do not add additional interface languages, translated UI, or a language-preference setting unless the product owner explicitly changes this requirement.
 
-> **Repository status (29 November 2026):** The Flutter app, Supabase email/password authentication, learner profile/onboarding, Android/Web/Windows project folders, versioned A1 curriculum, offline Dart NLP foundation and initial A1 vocabulary repository are present. The master roadmap is in [docs/ADVANCEMENT_ROADMAP.md](docs/ADVANCEMENT_ROADMAP.md). A technical foundation audit at [docs/TECHNICAL_FOUNDATION_AUDIT.md](docs/TECHNICAL_FOUNDATION_AUDIT.md) now sets the required order: repository/CI governance, app configuration and core services, identity and database authorization, offline persistence/synchronization, testing, and release readiness. **Further bulk educational-content expansion is paused until the foundation-ready checklist passes.** Existing A1 content and NLP functionality are preserved. The optional LanguageTool adapter remains draft in [PR #10](https://github.com/Pratham-1171/Deutsch-Guide/pull/10) and is not deployed or required by the app.
+> **Repository status (29 November 2026):** The Flutter app, Supabase email/password authentication, learner profile/onboarding, Android/Web/Windows project folders, versioned A1 curriculum, offline Dart NLP foundation and initial A1 vocabulary repository are present. The master roadmap is in [docs/ADVANCEMENT_ROADMAP.md](docs/ADVANCEMENT_ROADMAP.md). The first technical-foundation tasks are now merged into `main`: [PR #20](https://github.com/Pratham-1171/Deutsch-Guide/pull/20) establishes repository governance, contribution guidance and cached Flutter CI; [PR #21](https://github.com/Pratham-1171/Deutsch-Guide/pull/21) adds safe optional dotenv-based Supabase client configuration while preserving `--dart-define` compatibility and local demo mode. CI checks formatting, analysis, tests, Android debug and Web builds. The next foundation priorities remain identity and database authorization, offline persistence/synchronization, broader testing and release readiness. **Further bulk educational-content expansion remains paused until the foundation-ready checklist passes.** Existing A1 content and NLP functionality are preserved. The optional LanguageTool adapter remains draft in [PR #10](https://github.com/Pratham-1171/Deutsch-Guide/pull/10) and is not deployed or required by the app.
 
 ## Planned platforms
 
@@ -146,7 +146,7 @@ The detailed scope, acceptance criteria and delivery gates are maintained in [Ge
    flutter run
    ```
 
-The app starts without Supabase configuration and displays the temporary dashboard. To connect the live Supabase project, pass its URL and public publishable key at build time:
+The app starts without Supabase configuration and displays the local demo experience. For local development, copy `.env.example` to `config.env` and set `SUPABASE_URL` plus `SUPABASE_ANON_KEY` (or `SUPABASE_PUBLISHABLE_KEY`); `config.env` is ignored by Git and loaded before Supabase initialization. Alternatively, pass the URL and public publishable key at build time:
 
 ```bash
 flutter run \
