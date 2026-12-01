@@ -47,9 +47,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
-      - name: Prepare local environment file
-        if: hashFiles('.env.example') != ''
-        run: cp .env.example config.env
+      - name: Prepare local environment files
+        run: |
+          cp .env.example config.env
+          cp .env.dev.example .env.dev
+          cp .env.prod.example .env.prod
 
       - name: Install dependencies
         run: flutter pub get
