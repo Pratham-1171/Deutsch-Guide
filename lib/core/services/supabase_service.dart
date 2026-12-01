@@ -2,23 +2,18 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../config/env_config.dart';
 
-/// Initializes the Supabase client from the selected Flutter dotenv asset.
+/// Initializes Supabase after the selected entry point loads flutter_dotenv.
 ///
-/// Only public anon/publishable credentials belong in these bundled files.
+/// Only public anon/publishable credentials belong in dotenv assets.
 /// Production startup fails closed when configuration is missing or invalid.
 class SupabaseService {
   SupabaseService._();
 
-  static Future<void> initialize({
-    required String envFileName,
-    bool required = false,
-  }) async {
-    await EnvConfig.load(fileName: envFileName);
-
+  static Future<void> initialize({bool required = false}) async {
     if (!EnvConfig.hasSupabase) {
       if (required) {
         throw StateError(
-          'Supabase configuration is missing or invalid in $envFileName.',
+          'Supabase configuration is missing or invalid for production.',
         );
       }
       return;
