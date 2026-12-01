@@ -58,3 +58,9 @@ supabase/.temp
 # Local databases
 *.sqlite
 *.db
+
+# Environment-specific Flutter dotenv assets (local values are never committed)
+.env.dev
+.env.prod
+!.env.dev.example
+!.env.prod.example
