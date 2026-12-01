@@ -6,7 +6,7 @@ A cross-platform Flutter application for learning German across CEFR levels A1 t
 
 The learner-facing interface and instructional explanations are in English, and German is the language being learned. Do not add additional interface languages, translated UI, or a language-preference setting unless the product owner explicitly changes this requirement.
 
-> **Repository status (29 November 2026):** The Flutter app, Supabase email/password authentication, learner profile/onboarding, Android/Web/Windows project folders, versioned A1 curriculum, offline Dart NLP foundation and initial A1 vocabulary repository are present. The master roadmap is in [docs/ADVANCEMENT_ROADMAP.md](docs/ADVANCEMENT_ROADMAP.md). The first technical-foundation tasks are now merged into `main`: [PR #20](https://github.com/Pratham-1171/Deutsch-Guide/pull/20) establishes repository governance, contribution guidance and cached Flutter CI; [PR #21](https://github.com/Pratham-1171/Deutsch-Guide/pull/21) adds safe optional dotenv-based Supabase client configuration while preserving `--dart-define` compatibility and local demo mode. CI checks formatting, analysis, tests, Android debug and Web builds. Phase 2 is now under review in separate PRs: the offline persistence PR adds a local SQLite cache foundation and connectivity-gated sync entry point; the security PR documents required Supabase RLS controls and adds a singleton test. These are scaffolding only—no learner-data sync is enabled yet. The required Supabase ownership, role, Storage, RPC and RLS audit controls are documented in [docs/SECURITY.md](docs/SECURITY.md). The remaining priorities are identity and database authorization, complete offline queue processing, broader testing and release readiness. **Further bulk educational-content expansion remains paused until the foundation-ready checklist passes.** Existing A1 content and NLP functionality are preserved. The optional LanguageTool adapter remains draft in [PR #10](https://github.com/Pratham-1171/Deutsch-Guide/pull/10) and is not deployed or required by the app.
+> **Repository status (1 December 2026):** Phases 0, 1 and 2 of the technical foundation are merged into `main`: repository governance and Flutter CI, safe optional Supabase configuration, offline SQLite/connectivity scaffolding, and the Supabase RLS security baseline. Phase 3 adds separate development/production entry points and a tag-triggered Android release pipeline in [PR #24](https://github.com/Pratham-1171/Deutsch-Guide/pull/24). The offline sync manager is currently a connectivity-gated skeleton; it does not yet upload or reconcile learner progress. The RLS guide documents required controls but does not claim that every live Supabase table has been audited. Existing A1 content and NLP functionality are preserved. The master roadmap is in [docs/ADVANCEMENT_ROADMAP.md](docs/ADVANCEMENT_ROADMAP.md).
 
 ## Planned platforms
 
@@ -133,28 +133,57 @@ The detailed scope, acceptance criteria and delivery gates are maintained in [Ge
 
 **Current status:** The primary shipped path is the local Dart A1 rules engine, now modularised in PR #12. Selected A1 lesson exercises surface supplemental offline feedback from explicitly mapped rule IDs; authored answer keys remain authoritative. It provides limited tokenisation, selected verb agreement, conservative article-form compatibility, capitalisation and a narrow word-order check. It is not a complete grammar checker. A separate authenticated FastAPI/spaCy sentence-analysis service exists in the repository but is not deployed or required by the app. LanguageTool remains an optional, unmerged adapter; no paid hosting or online NLP dependency is part of the current offline-first release.
 
-## Development setup
+## Prerequisites
 
-1. Install Git, Flutter (including Dart), Visual Studio Code and Android Studio.
-2. Clone this repository and open its root directory.
-3. Install the dependencies declared in `pubspec.yaml`:
+- **Flutter 3.50.1 (stable)** and the Dart SDK bundled with it.
+- Git and an editor such as Visual Studio Code.
+- Android Studio with the Android SDK and platform tools for Android builds.
+- A Supabase account and project for online authentication and learner-data services. Supabase is optional when running the existing local demo mode.
+
+## Local Setup
+
+1. Clone the repository and open its root directory.
+2. Create your local environment file from the public template:
+   ```bash
+   cp .env.example .env
+   ```
+3. The existing default `lib/main.dart` entry point reads `config.env`; copy the same local values there:
+   ```bash
+   cp .env config.env
+   ```
+4. Install dependencies and run the app:
    ```bash
    flutter pub get
-   ```
-4. Run the app:
-   ```bash
    flutter run
    ```
 
-The app starts without Supabase configuration and displays the local demo experience. For local development, copy `.env.example` to `config.env` and set `SUPABASE_URL` plus `SUPABASE_ANON_KEY` (or `SUPABASE_PUBLISHABLE_KEY`); `config.env` is ignored by Git and loaded before Supabase initialization. Alternatively, pass the URL and public publishable key at build time:
+Set `SUPABASE_URL` and `SUPABASE_ANON_KEY` (or `SUPABASE_PUBLISHABLE_KEY`) in the local file. These are public client credentials, not secrets. Never put a Supabase service-role/secret key in a Flutter asset or Git.
+
+### Development and production entry points
+
+The separate entry points use their matching dotenv assets:
 
 ```bash
-flutter run \
-  --dart-define=SUPABASE_URL=https://egjtrbxjvrdsgsamvctc.supabase.co \
-  --dart-define=SUPABASE_PUBLISHABLE_KEY=YOUR_SB_PUBLISHABLE_KEY
+cp .env.dev.example .env.dev
+flutter run --target lib/main_dev.dart
+
+cp .env.prod.example .env.prod
+flutter build apk --release --target lib/main_prod.dart
 ```
 
-Replace the placeholder with the project's `sb_publishable_...` key. Never place a Supabase secret or service-role key in the Flutter client or Git repository. The publishable key is not a substitute for Row Level Security.
+Fill in the appropriate public Supabase URL and key before using either environment. Development can run in local demo mode when no Supabase values are supplied. Production startup requires valid Supabase configuration. The local `.env`, `config.env`, `.env.dev` and `.env.prod` files are ignored by Git; commit only the `.example` templates.
+
+For automated Android releases, push a version tag such as `v1.0.0`. The release workflow requires the repository Actions secrets `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, runs analysis and tests, builds the production APK, and attaches it to the GitHub Release.
+
+## Architecture
+
+- **Flutter / Dart:** cross-platform learner application, with Riverpod state management and GoRouter navigation.
+- **Supabase:** authentication and PostgreSQL-backed learner services. Access to user data must be enforced with database Row Level Security; see [docs/SECURITY.md](docs/SECURITY.md).
+- **Offline persistence and sync:** `sqflite` provides the local SQLite foundation and `connectivity_plus` gates the sync skeleton. Full progress queueing, conflict resolution and remote sync are not implemented yet.
+- **Build flavors:** `lib/main_dev.dart` and `lib/main_prod.dart` select `.env.dev` and `.env.prod` respectively, using a shared `SupabaseService` bootstrap.
+- **Release automation:** GitHub Actions runs validation and publishes an Android APK when a `v*` tag is pushed.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for branch, review and quality-check expectations, and [docs/SECURITY.md](docs/SECURITY.md) for the Supabase security baseline.
 
 ## Authentication and learner profile
 
