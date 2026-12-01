@@ -29,3 +29,5 @@ flutter:
     - assets/curriculum/v1/
     - assets/learning_content/v1/
     - config.env
+    - .env.dev
+    - .env.prod
