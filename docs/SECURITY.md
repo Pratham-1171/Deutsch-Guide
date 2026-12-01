@@ -85,3 +85,8 @@ For a profile table keyed by the auth user ID (for example, `profiles.id`), comp
 ## Implementation status
 
 This baseline documents requirements for the next security and sync stages. It does not create or modify Supabase policies, migrations, or project settings. Review the live schema and existing policies before declaring the database compliant.
+
+
+## Current automated coverage
+
+The accompanying Flutter unit test verifies that `DatabaseHelper.instance` is non-null and returns the same singleton. It does not open a platform SQLite database or validate RLS. Add database integration tests and authenticated-role policy tests as those implementations are introduced.
