@@ -14,6 +14,12 @@ The learner-facing interface and instructional explanations are in English, and 
 - Web
 - Windows desktop
 
+## A2 lesson foundation
+
+A2 currently has a feature-flagged structure only: typed lesson metadata, a repository contract, and a placeholder screen. No A2 lesson content is shipped yet. Enable it for development with `--dart-define=FF_A2_LESSONS=true`; the default is disabled. The existing A1 curriculum, lesson player and NLP rule engine are unchanged. The repository contract is designed for local persistence through `DatabaseHelper` and connectivity-gated work through `SyncManager`; full progress sync is not implemented.
+
+SRS is also opt-in via `--dart-define=FF_SRS=true` and remains disabled by default.
+
 ## Learning features
 
 - CEFR learning paths (A1–C2)
