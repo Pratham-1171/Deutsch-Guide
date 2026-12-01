@@ -33,6 +33,10 @@ jobs:
           SUPABASE_URL: \${{ secrets.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: \${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
         run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY repository secrets are required for production releases."
+            exit 1
+          fi
           printf 'SUPABASE_URL=%s\nSUPABASE_PUBLISHABLE_KEY=%s\n' \
             "$SUPABASE_URL" "$SUPABASE_PUBLISHABLE_KEY" > .env.prod
 
