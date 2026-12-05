@@ -18,7 +18,7 @@ The learner-facing interface and instructional explanations are in English, and 
 
 A2 currently has a feature-flagged structure only: typed lesson metadata, a repository contract, and a placeholder screen. No A2 lesson content is shipped yet. Enable it for development with `--dart-define=FF_A2_LESSONS=true`; the default is disabled. The existing A1 curriculum, lesson player and NLP rule engine are unchanged. The repository contract is designed for local persistence through `DatabaseHelper` and connectivity-gated work through `SyncManager`; full progress sync is not implemented.
 
-SRS is also opt-in via `--dart-define=FF_SRS=true` and remains disabled by default.
+SRS is opt-in via `--dart-define=FF_SRS=true` and remains disabled by default. The SQLite v2 migration adds a local review schedule with a UTC next-review timestamp and ease factor; the first service slice reads due vocabulary and its cached payload. Review grading, interval updates, scheduling writes, and learner progress sync are not implemented in this slice.
 
 ## Learning features
 
