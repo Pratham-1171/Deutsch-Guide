@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/config/app_config.dart';
+import '../../core/config/feature_flags.dart';
 import '../../features/auth/providers/auth_providers.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/reset_password_screen.dart';
@@ -12,6 +13,7 @@ import '../../features/auth/presentation/sign_up_screen.dart';
 import '../../features/profile/presentation/learner_dashboard_screen.dart';
 import '../../features/curriculum/presentation/course_level_screen.dart';
 import '../../features/lessons/presentation/lesson_player_screen.dart';
+import '../../features/lessons/a2/presentation/a2_lessons_screen.dart';
 import '../../features/nlp/presentation/german_grammar_screen.dart';
 import '../../features/profile/presentation/profile_form_screen.dart';
 import '../../features/profile/providers/profile_providers.dart';
@@ -142,6 +144,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           lessonId: state.pathParameters['lessonId']!,
         ),
       ),
+      if (FeatureFlags.enableA2Lessons)
+        GoRoute(
+          name: AppRoutes.a2Lessons.name,
+          path: AppRoutes.a2Lessons.path,
+          builder: (context, state) => const A2LessonsScreen(),
+        ),
       GoRoute(
         name: AppRoutes.grammar.name,
         path: AppRoutes.grammar.path,

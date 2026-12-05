@@ -2,7 +2,7 @@ name: Flutter CI
 
 on:
   pull_request:
-    branches: [main, chore/foundation-governance-ci, feat/foundation-offline-sync-skeleton, ci/foundation-release-pipeline]
+    branches: [main, chore/foundation-governance-ci, feat/foundation-offline-sync-skeleton, ci/foundation-release-pipeline, feat/edu-a2-lesson-skeleton]
   push:
     branches: [main]
 

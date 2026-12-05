@@ -18,6 +18,7 @@ class AppRoutes {
   static const profile = AppRoute('profile', '/profile');
   static const courseLevel = AppRoute('course-level', '/level/:level');
   static const lesson = AppRoute('lesson', '/lesson/:lessonId');
+  static const a2Lessons = AppRoute('a2-lessons', '/course/a2');
   static const grammar = AppRoute('grammar', '/grammar');
   static const vocabulary = AppRoute('vocabulary', '/vocabulary');
   static const dictionary = AppRoute('dictionary', '/dictionary');

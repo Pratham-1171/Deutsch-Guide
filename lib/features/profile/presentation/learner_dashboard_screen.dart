@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/app_routes.dart';
+import '../../../core/config/feature_flags.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../domain/learner_profile.dart';
 import '../providers/profile_providers.dart';
@@ -210,6 +211,16 @@ class _LearnerHome extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 28),
+                if (FeatureFlags.enableA2Lessons)
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.school_outlined),
+                      title: const Text('German A2'),
+                      subtitle: const Text('Preview the upcoming A2 course.'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.push(AppRoutes.a2Lessons.path),
+                    ),
+                  ),
                 Text('Your learning areas', style: theme.textTheme.titleLarge),
                 const SizedBox(height: 12),
                 LayoutBuilder(
