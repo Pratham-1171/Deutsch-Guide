@@ -89,6 +89,8 @@ void main() {
       'cached_at': DateTime.utc(2026).toIso8601String(),
     });
 
+    // Simulate a v1 database, which has vocab_cache but no review table.
+    await database.execute('DROP TABLE vocab_review_schedule');
     await DatabaseHelper.instance.createVocabReviewScheduleTable(database);
 
     final cached = await database.query('vocab_cache');
