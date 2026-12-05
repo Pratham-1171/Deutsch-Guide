@@ -59,8 +59,10 @@ void main() {
       'ease_factor': 2.5,
     });
 
-    final due = await SrsService(database: database, enabled: true)
-        .getDueVocabulary(now: now);
+    final due = await SrsService(
+      database: database,
+      enabled: true,
+    ).getDueVocabulary(now: now);
 
     expect(
       due.map((row) => row['word_id']).toList(),
@@ -76,8 +78,10 @@ void main() {
       'ease_factor': 2.5,
     });
 
-    final due = await SrsService(database: database, enabled: false)
-        .getDueVocabulary(now: DateTime.utc(2027));
+    final due = await SrsService(
+      database: database,
+      enabled: false,
+    ).getDueVocabulary(now: DateTime.utc(2027));
 
     expect(due, isEmpty);
   });
