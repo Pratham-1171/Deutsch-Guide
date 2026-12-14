@@ -6,7 +6,7 @@ A cross-platform Flutter application for learning German across CEFR levels A1 t
 
 The learner-facing interface and instructional explanations are in English, and German is the language being learned. Do not add additional interface languages, translated UI, or a language-preference setting unless the product owner explicitly changes this requirement.
 
-> **Repository status (1 December 2026):** Phases 0, 1 and 2 of the technical foundation are merged into `main`: repository governance and Flutter CI, safe optional Supabase configuration, offline SQLite/connectivity scaffolding, and the Supabase RLS security baseline. Phase 3 adds separate development/production entry points and a tag-triggered Android release pipeline in [PR #24](https://github.com/Pratham-1171/Deutsch-Guide/pull/24). The offline sync manager is currently a connectivity-gated skeleton; it does not yet upload or reconcile learner progress. The RLS guide documents required controls but does not claim that every live Supabase table has been audited. Existing A1 content and NLP functionality are preserved. The master roadmap is in [docs/ADVANCEMENT_ROADMAP.md](docs/ADVANCEMENT_ROADMAP.md).
+> **Repository status (14 December 2026):** Technical foundation Phases 0–3 are present in main, including repository governance/Flutter CI, Supabase configuration and security baseline, offline SQLite/connectivity scaffolding, separate development/production entry points and the tag-triggered Android release workflow. PR #26 is merged and provides only a feature-flagged A2 lesson skeleton; it does not add a complete A2 curriculum. PR #28 is merged and prepares the dotenv assets before platform-workflow validation on Linux and Windows. PR #27 remains open: it proposes a feature-flagged, read-only local vocabulary review service and schedule migration; it is not yet part of main. The offline sync manager remains a connectivity-gated skeleton and does not yet upload or reconcile learner progress. Existing A1 lessons and NLP functionality remain protected. Use the [master roadmap](docs/ADVANCEMENT_ROADMAP.md) and [technical foundation audit](docs/TECHNICAL_FOUNDATION_AUDIT.md) as the canonical engineering sequence.
 
 ## Planned platforms
 
@@ -18,7 +18,7 @@ The learner-facing interface and instructional explanations are in English, and 
 
 A2 currently has a feature-flagged structure only: typed lesson metadata, a repository contract, and a placeholder screen. No A2 lesson content is shipped yet. Enable it for development with `--dart-define=FF_A2_LESSONS=true`; the default is disabled. The existing A1 curriculum, lesson player and NLP rule engine are unchanged. The repository contract is designed for local persistence through `DatabaseHelper` and connectivity-gated work through `SyncManager`; full progress sync is not implemented.
 
-SRS is also opt-in via `--dart-define=FF_SRS=true` and remains disabled by default.
+SRS is intended to remain opt-in via `--dart-define=FF_SRS=true` and disabled by default. The proposed local review-service implementation is tracked in [PR #27](https://github.com/Pratham-1171/Deutsch-Guide/pull/27), which remains open and must pass a fresh CI review before merge.
 
 ## Learning features
 
@@ -34,10 +34,40 @@ SRS is also opt-in via `--dart-define=FF_SRS=true` and remains disabled by defau
 
 ## Curated learning content
 
-- A bundled, offline A1 noun catalog is being added as a separate versioned content asset; it stores grammatical article, plural, English meaning, topic and bilingual example sentence.
+- A bundled, offline A1 noun catalog is present as a separate versioned content asset; it stores grammatical article, plural, English meaning, topic and bilingual example sentence. It is a curated starter set, not the complete reference vocabulary.
 - The existing ten-unit A1 lesson curriculum remains unchanged while vocabulary becomes a reusable source for future grammar, verb, speaking-pattern and exercise modules.
 - The self-authored German vocabulary, irregular-verb, *sein* Perfekt, separable-verb and spoken-pattern PDFs are approved source material for this project. The visual dictionary is reference-only; do not copy its protected illustrations or text.
 - See [Learning content foundation](docs/LEARNING_CONTENT_FOUNDATION.md) for the data contract, source policy and staged integration status.
+
+
+## German reference library
+
+The repository now includes the index to the preserved German source library: [Complete German reference pack](docs/GERMAN_REFERENCE_MASTER.md). The original ZIP/RAR archives and extracted snapshots remain in the separate master reference archive; the full archive is not duplicated into this Git repository.
+
+The reference collection preserves vocabulary, grammar, verb/phrase data, pronunciation references, exercise-generation modules, reading/writing systems, course UI and supporting engine code. The source material explicitly documents A1, A2 and B1 grammar. It does not establish a complete B2–C2 curriculum.
+
+**Reference-only status:** no bulk educational data or JavaScript engine has been imported into the Flutter app. Before any import, compare source records with the canonical curriculum, vocabulary assets and Dart NLP rules; review duplicates, CEFR tagging, articles, plurals, translations, examples and licensing. Preserve existing A1 lesson content and answer keys. Keep learner-facing explanations in English and do not introduce Gujarati or another interface language.
+
+## Upcoming plans
+
+The sequence below follows the technical-first direction in the master roadmap. The reference library is ready for consultation, but it does not bypass the platform-readiness gates.
+
+1. **Finish current maintenance and CI verification.** Confirm the PR #28 workflow fix on its merged main run. Review PR #27's formatting, tests and Android build result after the external Maven dependency rate-limit failure; merge only after a fresh, successful validation and review.
+2. **Complete the technical foundation.** Close the outstanding items in the [Technical Foundation Audit](docs/TECHNICAL_FOUNDATION_AUDIT.md): durable local learner progress, reliable retryable/idempotent sync, explicit conflict and account-merge behavior, database security tests in CI, production configuration checks, and Android/Web authentication verification. Do not treat a connectivity check or a local schedule table as completed progress sync.
+3. **Audit the reference data against the app.** Build a record-level comparison against the existing A1 curriculum, vocabulary catalog and local NLP lexicon. Resolve duplicates, check noun articles/plurals and verb forms, preserve source level/provenance, and have translations/examples reviewed before a content record is approved.
+4. **Integrate in small, versioned slices after the foundation gates.** Prioritize reviewed A1 gaps first, then vocabulary and verb datasets (including separable verbs and Perfekt auxiliary/participle data), grammar links, spoken patterns and deterministic exercises. Keep imported reference records separate until validated; do not replace the existing ten-unit A1 curriculum.
+5. **Adapt useful engine capabilities to the Flutter architecture.** Evaluate the source JavaScript grammar, exercise, reading/writing and word-reference logic feature by feature. Reimplement only reviewed capabilities in the existing offline-first Dart architecture with tests; do not copy the reference app's HTML/JavaScript shell, LMS, authentication or Supabase migrations wholesale.
+6. **Expand CEFR levels honestly.** Build A2 and B1 as separate reviewed curriculum work after A1 quality gates. Treat B2–C2 as future work requiring suitable, reviewed source material; do not label the current reference pack as complete coverage for those levels.
+
+No new educational dataset should be added to the production app merely because it exists in the reference archive. Each content PR must include source provenance, CEFR review, duplicate checks, regression tests and a README update.
+
+## README update log and maintenance rule
+
+Keep this log current with short, dated entries. **Every repository change, including a small bug fix, formatting correction, CI adjustment or documentation-only change, must update this README in the same PR/commit.** Record what changed, the affected area, validation actually run, and any outstanding follow-up. Update the detailed phase/architecture document as well when the change affects its scope. Never describe pending work as shipped or pending CI as passed.
+
+- **14 December 2026 — Reference index:** added docs/GERMAN_REFERENCE_MASTER.md. The full archive remains a separate reference pack; no learning data or engine code was imported into the app.
+- **14 December 2026 — CI maintenance:** PR #28 merged; platform validation now creates dotenv assets from the committed example templates on Linux and Windows before running checks.
+- **14 December 2026 — SRS:** PR #27 remains open and unmerged. Its proposed read-only vocabulary review service and schedule migration are not yet part of main; grading, scheduling writes and learner progress sync remain future work.
 
 ## Technology
 
