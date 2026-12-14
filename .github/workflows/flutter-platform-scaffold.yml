@@ -126,6 +126,12 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Prepare local environment files
+        run: |
+          Copy-Item .env.example config.env
+          Copy-Item .env.dev.example .env.dev
+          Copy-Item .env.prod.example .env.prod
+
       - name: Install dependencies
         run: flutter pub get
 
