@@ -33,7 +33,7 @@ void main() {
     await database.close();
   });
 
-  test('returns due items at the date boundary with cached vocabulary', () async {
+  test('returns due items at the date boundary with cached data', () async {
     final now = DateTime.utc(2026, 12, 1, 9);
     final before = now.subtract(const Duration(minutes: 1)).toIso8601String();
     final after = now.add(const Duration(days: 1)).toIso8601String();
@@ -82,7 +82,7 @@ void main() {
     expect(due, isEmpty);
   });
 
-  test('adding the review table preserves existing cached vocabulary', () async {
+  test('adds review table without losing cached vocabulary', () async {
     await database.insert('vocab_cache', {
       'word': 'der-tisch',
       'payload': '{"translation":"table"}',
