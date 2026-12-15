@@ -6,7 +6,7 @@ A cross-platform Flutter application for learning German across CEFR levels A1 t
 
 The learner-facing interface and instructional explanations are in English, and German is the language being learned. Do not add additional interface languages, translated UI, or a language-preference setting unless the product owner explicitly changes this requirement.
 
-> **Repository status (14 December 2026):** Technical foundation Phases 0–3 are present in main, including repository governance/Flutter CI, Supabase configuration and security baseline, offline SQLite/connectivity scaffolding, separate development/production entry points and the tag-triggered Android release workflow. PR #26 is merged and provides only a feature-flagged A2 lesson skeleton; it does not add a complete A2 curriculum. PR #28 is merged and prepares the dotenv assets before platform-workflow validation on Linux and Windows. PR #27 remains open: it proposes a feature-flagged, read-only local vocabulary review service and schedule migration; it is not yet part of main. The offline sync manager remains a connectivity-gated skeleton and does not yet upload or reconcile learner progress. Existing A1 lessons and NLP functionality remain protected. Use the [master roadmap](docs/ADVANCEMENT_ROADMAP.md) and [technical foundation audit](docs/TECHNICAL_FOUNDATION_AUDIT.md) as the canonical engineering sequence.
+> **Repository status (14 December 2026):** Technical foundation Phases 0–3 are present in main, including repository governance/Flutter CI, Supabase configuration and security baseline, offline SQLite/connectivity scaffolding, separate development/production entry points and the tag-triggered Android release workflow. PR #26 is merged and provides only a feature-flagged A2 lesson skeleton; it does not add a complete A2 curriculum. PR #28 is merged and prepares the dotenv assets before platform-workflow validation on Linux and Windows. PR #27 remains open: its feature-flagged, read-only local vocabulary review service and schedule migration are being reconciled against the latest main; the previous head passed formatting, analysis, tests, Android and Web CI, and the refreshed head still requires its own validation before merge. The offline sync manager remains a connectivity-gated skeleton and does not yet upload or reconcile learner progress. Existing A1 lessons and NLP functionality remain protected. Use the [master roadmap](docs/ADVANCEMENT_ROADMAP.md) and [technical foundation audit](docs/TECHNICAL_FOUNDATION_AUDIT.md) as the canonical engineering sequence.
 
 ## Planned platforms
 
@@ -18,7 +18,7 @@ The learner-facing interface and instructional explanations are in English, and 
 
 A2 currently has a feature-flagged structure only: typed lesson metadata, a repository contract, and a placeholder screen. No A2 lesson content is shipped yet. Enable it for development with `--dart-define=FF_A2_LESSONS=true`; the default is disabled. The existing A1 curriculum, lesson player and NLP rule engine are unchanged. The repository contract is designed for local persistence through `DatabaseHelper` and connectivity-gated work through `SyncManager`; full progress sync is not implemented.
 
-SRS is intended to remain opt-in via `--dart-define=FF_SRS=true` and disabled by default. The proposed local review-service implementation is tracked in [PR #27](https://github.com/Pratham-1171/Deutsch-Guide/pull/27), which remains open and must pass a fresh CI review before merge.
+SRS remains opt-in via `--dart-define=FF_SRS=true` and disabled by default. Its proposed local schedule and read-only due-vocabulary query are tracked in [PR #27](https://github.com/Pratham-1171/Deutsch-Guide/pull/27); grading, scheduling writes and learner progress sync are not included in this slice.
 
 ## Learning features
 
@@ -52,7 +52,7 @@ The reference collection preserves vocabulary, grammar, verb/phrase data, pronun
 
 The sequence below follows the technical-first direction in the master roadmap. The reference library is ready for consultation, but it does not bypass the platform-readiness gates.
 
-1. **Finish current maintenance and CI verification.** Confirm the PR #28 workflow fix on its merged main run. Review PR #27's formatting, tests and Android build result after the external Maven dependency rate-limit failure; merge only after a fresh, successful validation and review.
+1. **Finish current maintenance and CI verification.** PR #28 is merged and its platform workflow is green. PR #27's previous head passed formatting, analysis, tests, Android debug and Web CI after retry; this branch update must pass fresh CI before merge.
 2. **Complete the technical foundation.** Close the outstanding items in the [Technical Foundation Audit](docs/TECHNICAL_FOUNDATION_AUDIT.md): durable local learner progress, reliable retryable/idempotent sync, explicit conflict and account-merge behavior, database security tests in CI, production configuration checks, and Android/Web authentication verification. Do not treat a connectivity check or a local schedule table as completed progress sync.
 3. **Audit the reference data against the app.** Build a record-level comparison against the existing A1 curriculum, vocabulary catalog and local NLP lexicon. Resolve duplicates, check noun articles/plurals and verb forms, preserve source level/provenance, and have translations/examples reviewed before a content record is approved.
 4. **Integrate in small, versioned slices after the foundation gates.** Prioritize reviewed A1 gaps first, then vocabulary and verb datasets (including separable verbs and Perfekt auxiliary/participle data), grammar links, spoken patterns and deterministic exercises. Keep imported reference records separate until validated; do not replace the existing ten-unit A1 curriculum.
@@ -67,7 +67,8 @@ Keep this log current with short, dated entries. **Every repository change, incl
 
 - **14 December 2026 — Reference index:** added docs/GERMAN_REFERENCE_MASTER.md. The full archive remains a separate reference pack; no learning data or engine code was imported into the app.
 - **14 December 2026 — CI maintenance:** PR #28 merged; platform validation now creates dotenv assets from the committed example templates on Linux and Windows before running checks.
-- **14 December 2026 — SRS:** PR #27 remains open and unmerged. Its proposed read-only vocabulary review service and schedule migration are not yet part of main; grading, scheduling writes and learner progress sync remain future work.
+- **14 December 2026 — SRS:** PR #27 remains open and unmerged. Its previous head passed formatting, analysis, tests, Android debug and Web CI after retry. The SRS slice remains read-only; grading, scheduling writes and learner progress sync remain future work.
+- **14 December 2026 — PR branch refresh:** merged the latest `main` history into the SRS branch and reconciled its README with the current reference-library and roadmap documentation. Fresh CI is required on the updated head.
 
 ## Technology
 

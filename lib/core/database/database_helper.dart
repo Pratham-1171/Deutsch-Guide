@@ -2,16 +2,13 @@ import 'package:path/path.dart' as path;
 import 'package:sqflite/sqflite.dart';
 
 /// Owns the app's local SQLite database.
-///
-/// The database is intentionally local-only at this stage. Schema migrations
-/// and feature-specific repositories will be added in later sync iterations.
 class DatabaseHelper {
   DatabaseHelper._();
 
   static final DatabaseHelper instance = DatabaseHelper._();
 
   static const String _databaseName = 'deutsch_guide.db';
-  static const int _databaseVersion = 1;
+  static const int _databaseVersion = 2;
 
   Database? _database;
 
@@ -33,10 +30,15 @@ class DatabaseHelper {
       databasePath,
       version: _databaseVersion,
       onCreate: (db, version) => createTables(db),
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          await createVocabReviewScheduleTable(db);
+        }
+      },
     );
   }
 
-  /// Creates the initial cache schema. Future versions should use migrations.
+  /// Creates all tables for a fresh install.
   Future<void> createTables(Database db) async {
     await db.execute('''
       CREATE TABLE vocab_cache (
@@ -44,6 +46,22 @@ class DatabaseHelper {
         payload TEXT NOT NULL,
         cached_at TEXT NOT NULL
       )
+    ''');
+    await createVocabReviewScheduleTable(db);
+  }
+
+  /// Adds the local SRS schedule. Dates are stored as UTC ISO-8601 strings.
+  Future<void> createVocabReviewScheduleTable(DatabaseExecutor db) async {
+    await db.execute('''
+      CREATE TABLE vocab_review_schedule (
+        word_id TEXT PRIMARY KEY,
+        next_review_date TEXT NOT NULL,
+        ease_factor REAL NOT NULL DEFAULT 2.5
+      )
+    ''');
+    await db.execute('''
+      CREATE INDEX idx_vocab_review_schedule_due
+      ON vocab_review_schedule (next_review_date)
     ''');
   }
 }
