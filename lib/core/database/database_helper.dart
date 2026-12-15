@@ -44,14 +44,14 @@ class DatabaseHelper {
     int newVersion,
   ) async {
     if (oldVersion < 2 && newVersion >= 2) {
-      await createVocabReviewScheduleTable(db);
+      await createVocabReviewScheduleTableV2(db);
     }
     if (oldVersion < 3 && newVersion >= 3) {
       await addSrsSchedulingColumns(db);
     }
   }
 
-  /// Creates all tables for a fresh install.
+  /// Creates all tables for a fresh install at the current schema version.
   Future<void> createTables(Database db) async {
     await db.execute('''
       CREATE TABLE vocab_cache (
@@ -63,7 +63,22 @@ class DatabaseHelper {
     await createVocabReviewScheduleTable(db);
   }
 
-  /// Creates the local SRS schedule with its current schema.
+  /// Creates the original v2 schedule table for ordered migrations.
+  Future<void> createVocabReviewScheduleTableV2(DatabaseExecutor db) async {
+    await db.execute('''
+      CREATE TABLE vocab_review_schedule (
+        word_id TEXT PRIMARY KEY,
+        next_review_date TEXT NOT NULL,
+        ease_factor REAL NOT NULL DEFAULT 2.5
+      )
+    ''');
+    await db.execute('''
+      CREATE INDEX idx_vocab_review_schedule_due
+      ON vocab_review_schedule (next_review_date)
+    ''');
+  }
+
+  /// Creates the current local SRS schedule with Leitner state.
   /// Dates are stored as UTC ISO-8601 strings.
   Future<void> createVocabReviewScheduleTable(DatabaseExecutor db) async {
     await db.execute('''
