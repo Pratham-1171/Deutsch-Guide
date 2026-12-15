@@ -30,12 +30,22 @@ class DatabaseHelper {
       databasePath,
       version: _databaseVersion,
       onCreate: (db, version) => createTables(db),
-      onUpgrade: (db, oldVersion, newVersion) async {
-        if (oldVersion < 2) {
-          await createVocabReviewScheduleTable(db);
-        }
-      },
+      onUpgrade: upgradeDatabase,
     );
+  }
+
+  /// Applies ordered schema upgrades to an existing local database.
+  ///
+  /// Kept as a named callback so migration tests can exercise the same
+  /// upgrade path used by [openDatabase].
+  Future<void> upgradeDatabase(
+    Database db,
+    int oldVersion,
+    int newVersion,
+  ) async {
+    if (oldVersion < 2 && newVersion >= 2) {
+      await createVocabReviewScheduleTable(db);
+    }
   }
 
   /// Creates all tables for a fresh install.
