@@ -20,13 +20,7 @@ void main() {
         cached_at TEXT NOT NULL
       )
     ''');
-    await database.execute('''
-      CREATE TABLE vocab_review_schedule (
-        word_id TEXT PRIMARY KEY,
-        next_review_date TEXT NOT NULL,
-        ease_factor REAL NOT NULL DEFAULT 2.5
-      )
-    ''');
+    await DatabaseHelper.instance.createVocabReviewScheduleTable(database);
   });
 
   tearDown(() async {
@@ -69,17 +63,116 @@ void main() {
     expect(due.first['payload'], '{"translation":"table"}');
   });
 
-  test('disabled SRS returns no vocabulary', () async {
-    await database.insert('vocab_review_schedule', {
-      'word_id': 'der-tisch',
-      'next_review_date': DateTime.utc(2026).toIso8601String(),
-      'ease_factor': 2.5,
-    });
-
+  test('disabled SRS does not read or write review data', () async {
     final service = SrsService(database: database, enabled: false);
-    final due = await service.getDueVocabulary(now: DateTime.utc(2027));
 
-    expect(due, isEmpty);
+    expect(
+      await service.getDueVocabulary(now: DateTime.utc(2027)),
+      isEmpty,
+    );
+    expect(
+      await service.recordReview(
+        wordId: 'der-tisch',
+        quality: SrsAnswerQuality.good,
+        now: DateTime.utc(2026, 12, 1),
+      ),
+      isNull,
+    );
+    expect(await database.query('vocab_review_schedule'), isEmpty);
+  });
+
+  test('Leitner quality advances, holds and resets the review box', () async {
+    final service = SrsService(database: database, enabled: true);
+    final firstReview = DateTime.utc(2026, 12, 1, 9);
+
+    final good = await service.recordReview(
+      wordId: 'der-tisch',
+      quality: SrsAnswerQuality.good,
+      now: firstReview,
+    );
+    expect(good?.leitnerBox, 2);
+    expect(good?.intervalDays, 2);
+    expect(good?.reviewCount, 1);
+    expect(good?.nextReviewDate, firstReview.add(const Duration(days: 2)));
+
+    final hard = await service.recordReview(
+      wordId: 'der-tisch',
+      quality: SrsAnswerQuality.hard,
+      now: firstReview.add(const Duration(days: 2)),
+    );
+    expect(hard?.leitnerBox, 2);
+    expect(hard?.intervalDays, 2);
+    expect(hard?.reviewCount, 2);
+
+    final easy = await service.recordReview(
+      wordId: 'der-tisch',
+      quality: SrsAnswerQuality.easy,
+      now: firstReview.add(const Duration(days: 4)),
+    );
+    expect(easy?.leitnerBox, 4);
+    expect(easy?.intervalDays, 7);
+    expect(easy?.reviewCount, 3);
+
+    final again = await service.recordReview(
+      wordId: 'der-tisch',
+      quality: SrsAnswerQuality.again,
+      now: firstReview.add(const Duration(days: 11)),
+    );
+    expect(again?.leitnerBox, 1);
+    expect(again?.intervalDays, 1);
+    expect(again?.reviewCount, 4);
+
+    final rows = await database.query('vocab_review_schedule');
+    expect(rows, hasLength(1));
+    expect(rows.single['last_quality'], 'again');
+    expect(
+      rows.single['last_reviewed_at'],
+      firstReview.add(const Duration(days: 11)).toIso8601String(),
+    );
+  });
+
+  test('answer grader accepts exact variants case-insensitively', () {
+    expect(
+      SrsAnswerGrader.isCorrect(
+        submittedAnswer: '  A   TABLE ',
+        acceptedAnswers: ['table', 'a table'],
+      ),
+      isTrue,
+    );
+    expect(
+      SrsAnswerGrader.isCorrect(
+        submittedAnswer: 'Buch',
+        acceptedAnswers: ['book'],
+      ),
+      isFalse,
+    );
+    expect(
+      SrsAnswerGrader.isCorrect(
+        submittedAnswer: 'table.',
+        acceptedAnswers: ['table'],
+      ),
+      isFalse,
+    );
+    expect(
+      SrsAnswerGrader.isCorrect(
+        submittedAnswer: '   ',
+        acceptedAnswers: [''],
+      ),
+      isFalse,
+    );
+  });
+
+  test('empty word IDs are rejected before writing', () async {
+    final service = SrsService(database: database, enabled: true);
+
+    expect(
+      () => service.recordReview(
+        wordId: '  ',
+        quality: SrsAnswerQuality.good,
+      ),
+      throwsArgumentError,
+    );
+    expect(await database.query('vocab_review_schedule'), isEmpty);
   });
 
   test('adds review table without losing cached vocabulary', () async {
