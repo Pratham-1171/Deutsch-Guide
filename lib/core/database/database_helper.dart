@@ -8,7 +8,7 @@ class DatabaseHelper {
   static final DatabaseHelper instance = DatabaseHelper._();
 
   static const String _databaseName = 'deutsch_guide.db';
-  static const int _databaseVersion = 2;
+  static const int _databaseVersion = 3;
 
   Database? _database;
 
@@ -46,6 +46,9 @@ class DatabaseHelper {
     if (oldVersion < 2 && newVersion >= 2) {
       await createVocabReviewScheduleTable(db);
     }
+    if (oldVersion < 3 && newVersion >= 3) {
+      await addSrsSchedulingColumns(db);
+    }
   }
 
   /// Creates all tables for a fresh install.
@@ -60,18 +63,48 @@ class DatabaseHelper {
     await createVocabReviewScheduleTable(db);
   }
 
-  /// Adds the local SRS schedule. Dates are stored as UTC ISO-8601 strings.
+  /// Creates the local SRS schedule with its current schema.
+  /// Dates are stored as UTC ISO-8601 strings.
   Future<void> createVocabReviewScheduleTable(DatabaseExecutor db) async {
     await db.execute('''
       CREATE TABLE vocab_review_schedule (
         word_id TEXT PRIMARY KEY,
         next_review_date TEXT NOT NULL,
-        ease_factor REAL NOT NULL DEFAULT 2.5
+        ease_factor REAL NOT NULL DEFAULT 2.5,
+        leitner_box INTEGER NOT NULL DEFAULT 1,
+        interval_days INTEGER NOT NULL DEFAULT 1,
+        review_count INTEGER NOT NULL DEFAULT 0,
+        last_reviewed_at TEXT,
+        last_quality TEXT
       )
     ''');
     await db.execute('''
       CREATE INDEX idx_vocab_review_schedule_due
       ON vocab_review_schedule (next_review_date)
+    ''');
+  }
+
+  /// Adds the Leitner state to databases that already have the v2 schedule.
+  Future<void> addSrsSchedulingColumns(DatabaseExecutor db) async {
+    await db.execute('''
+      ALTER TABLE vocab_review_schedule
+      ADD COLUMN leitner_box INTEGER NOT NULL DEFAULT 1
+    ''');
+    await db.execute('''
+      ALTER TABLE vocab_review_schedule
+      ADD COLUMN interval_days INTEGER NOT NULL DEFAULT 1
+    ''');
+    await db.execute('''
+      ALTER TABLE vocab_review_schedule
+      ADD COLUMN review_count INTEGER NOT NULL DEFAULT 0
+    ''');
+    await db.execute('''
+      ALTER TABLE vocab_review_schedule
+      ADD COLUMN last_reviewed_at TEXT
+    ''');
+    await db.execute('''
+      ALTER TABLE vocab_review_schedule
+      ADD COLUMN last_quality TEXT
     ''');
   }
 }
