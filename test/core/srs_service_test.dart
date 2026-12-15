@@ -125,9 +125,10 @@ void main() {
     final rows = await database.query('vocab_review_schedule');
     expect(rows, hasLength(1));
     expect(rows.single['last_quality'], 'again');
-    expect(rows.single['last_reviewed_at'], firstReview
-        .add(const Duration(days: 11))
-        .toIso8601String());
+    expect(
+      rows.single['last_reviewed_at'],
+      firstReview.add(const Duration(days: 11)).toIso8601String(),
+    );
   });
 
   test('answer grader accepts exact variants case-insensitively', () {
