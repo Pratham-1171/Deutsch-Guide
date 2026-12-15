@@ -18,7 +18,7 @@ The learner-facing interface and instructional explanations are in English, and 
 
 A2 currently has a feature-flagged structure only: typed lesson metadata, a repository contract, and a placeholder screen. No A2 lesson content is shipped yet. Enable it for development with `--dart-define=FF_A2_LESSONS=true`; the default is disabled. The existing A1 curriculum, lesson player and NLP rule engine are unchanged. The repository contract is designed for local persistence through `DatabaseHelper` and connectivity-gated work through `SyncManager`; full progress sync is not implemented.
 
-SRS is opt-in via `--dart-define=FF_SRS=true` and disabled by default. The merged [PR #27](https://github.com/Pratham-1171/Deutsch-Guide/pull/27) adds a local review schedule and read-only due-vocabulary query; [PR #29](https://github.com/Pratham-1171/Deutsch-Guide/pull/29) verifies the v1-to-v2 migration against a persistent SQLite file. Answer grading and schedule writes are not implemented yet. The next scoped milestone is a feature-flagged offline Leitner review engine; cross-device progress sync remains separate work.
+SRS is opt-in via `--dart-define=FF_SRS=true` and disabled by default. The merged [PR #27](https://github.com/Pratham-1171/Deutsch-Guide/pull/27) adds a local review schedule and read-only due-vocabulary query; [PR #29](https://github.com/Pratham-1171/Deutsch-Guide/pull/29) verifies the v1-to-v2 migration against a persistent SQLite file. PR #30 on `feat/srs-review-engine` adds exact-answer grading and local Leitner schedule writes with a v2-to-v3 migration. It is open and awaiting CI; these changes are not part of `main` until approved and merged. Cross-device progress sync remains separate work.
 
 ## Learning features
 
