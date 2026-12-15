@@ -26,7 +26,7 @@ class SrsAnswerGrader {
   }
 
   static String _normalize(String value) =>
-      value.trim().toLowerCase().replaceAll(RegExp(r'\\s+'), ' ');
+      value.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
 }
 
 /// The persisted result of a vocabulary review.
