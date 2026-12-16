@@ -60,7 +60,11 @@ Build a reliable, cross-platform German-learning application covering CEFR A1–
 - The full offline app run is intentionally out of scope.
 
 ### Validation note
-The post-README Flutter CI run #186 was cancelled during Flutter setup; its checks did not run. Platform validation #66 was still in progress at the last recorded inspection, with Android debug build running and Web build pending. Recheck the latest main-branch workflow state before treating main as fully validated.
+
+- Platform validation #68 ([run](https://github.com/Pratham-1171/Deutsch-Guide/actions/runs/49525177185)) completed successfully: Android debug APK, Web build, Windows desktop build, artifact uploads, platform generation, Android Supabase callback verification, dependency installation and code checks all passed.
+- Platform validation #69 ([run](https://github.com/Pratham-1171/Deutsch-Guide/actions/runs/49525203525)) completed successfully with the same Android, Web and Windows checks.
+- Flutter CI #188 ([run](https://github.com/Pratham-1171/Deutsch-Guide/actions/runs/49525177177)) was cancelled during setup; its formatting, analysis, test and build steps were skipped. This is not a code failure, but it is also not a passing Flutter CI run.
+- Overall: platform validation is green on the documentation commits; the dedicated Flutter CI workflow still needs a completed run before claiming all main checks passed.
 
 ---
 
