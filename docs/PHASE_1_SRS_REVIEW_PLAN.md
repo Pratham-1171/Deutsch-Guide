@@ -1,6 +1,6 @@
 # Phase 1 — SRS Vocabulary Review Implementation Plan
 
-**Status:** In progress — Chunk 0 complete; Chunk 1 implementation and CI validation complete (Flutter CI #199 passed)  
+**Status:** In progress — Chunk 0 and Chunk 1 complete (Flutter CI #199 passed); Chunk 2 review UI implementation started, validation pending  
 **Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
 **Target branch:** feat/srs-review-ui  
 **Baseline:** main commit 5a08b84ebadf627552008ac0b6ba49309d35ca58 (16 December 2026)
@@ -129,7 +129,18 @@ Exit criteria:
 
 ### Chunk 2 — Review session UI
 
-**Status:** Planned.
+**Status:** Implementation started; validation pending.
+
+Implemented in the current branch:
+- Added a dedicated SrsReviewScreen widget without adding a route or dashboard entry yet.
+- Shows the A1 noun with its nominative article and plural when present.
+- Checks only the existing exact-match `meaningEn` value with SrsAnswerGrader.
+- Reveals the authoritative meaning and approved German/English example after submission.
+- Offers Again / Hard / Good / Easy and persists the selected quality through SrsService.recordReview.
+- Includes loading, disabled, recoverable load-error, empty-queue and completed-session states, plus progress and due count.
+- Added widget tests for answer checking, quality persistence and the disabled state.
+- Navigation and dashboard integration remain explicitly deferred to Chunk 3.
+
 
 Implementation:
 1. Add a dedicated SRS review screen using Material 3 components and Riverpod.
@@ -222,4 +233,4 @@ Phase 1 is complete only when:
 
 **Validation note (16 December 2026):** Flutter CI #194–#197 failed formatting. CI #198 passed formatting but failed static analysis because `package:sqflite/sqflite.dart` was redundant; tests and builds were skipped. The redundant import was removed in commit `1db02a6c8e51b1172b21b8e261cbc33b2c20ea88`. Flutter CI #199 then passed dependency installation, Dart formatting, static analysis, all Flutter tests, Android debug APK build/upload and Web build. Chunk 1's CI gate is complete.
 
-**Next action:** begin Chunk 2 — implement the review session UI — in a separate commit/PR step, updating this plan, the master roadmap and README in the same commit. Keep PR #31 in draft until all Phase 1 acceptance criteria pass.
+**Next action:** validate Chunk 2 formatting, analysis, widget tests and builds. Fix any failures with the README, master roadmap and this plan updated in the same commit. Do not add navigation until the UI checks pass; keep PR #31 in draft until all Phase 1 acceptance criteria pass.

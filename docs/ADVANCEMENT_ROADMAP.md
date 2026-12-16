@@ -373,3 +373,6 @@ A task is complete only when:
 
 
 **16 December 2026 — SRS Chunk 1 validation passed:** Flutter CI #199 completed successfully on `1db02a6c8e51b1172b21b8e261cbc33b2c20ea88`. Dependency installation, Dart formatting, static analysis, Flutter tests, Android debug APK build/upload and Web build all passed. This closes Chunk 1's CI gate only; Phase 1 remains in progress and Chunk 2 (review session UI) is next. PR #31 remains a draft and has not been merged.
+
+
+**16 December 2026 — PR #31 merge attempt:** GitHub reported the PR branch mergeable, but the merge API rejected the attempt with HTTP 405 because PR #31 is still a draft. Per owner direction, leave it open and continue the next implementation chunk rather than changing its draft status. Chunk 2 review UI is now being implemented in the same draft PR; route/dashboard navigation remains deferred to Chunk 3.

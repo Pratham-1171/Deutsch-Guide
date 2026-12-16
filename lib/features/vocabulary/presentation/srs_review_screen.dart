@@ -188,6 +188,7 @@ class _SrsReviewScreenState extends ConsumerState<SrsReviewScreen> {
                   controller: _answer,
                   enabled: !_revealed && !_saving,
                   textInputAction: TextInputAction.done,
+                  onChanged: (_) => setState(() {}),
                   onSubmitted: (_) => _check(),
                   decoration: const InputDecoration(
                     labelText: 'English meaning',
