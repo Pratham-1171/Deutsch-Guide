@@ -69,9 +69,7 @@ class SrsReviewRepository {
     });
 
     final dueRows = await _srsService.getDueVocabulary(now: initializedAt);
-    return dueRows
-        .map(_deserializeDueRow)
-        .toList(growable: false);
+    return dueRows.map(_deserializeDueRow).toList(growable: false);
   }
 
   Map<String, Object?> _serialize(VocabularyEntry entry) => {

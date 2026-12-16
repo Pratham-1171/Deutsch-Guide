@@ -220,4 +220,6 @@ Phase 1 is complete only when:
 - Required CI/build checks pass.
 - The master roadmap and README accurately record the merged status, tests and known limitations.
 
-**Next action:** validate Chunk 1 with Flutter CI. After it is green, update this plan, the master roadmap and README, then start Chunk 2 (review session UI).
+**Validation note:** Flutter CI #194 passed dependency installation but failed the formatting gate; analysis, tests and builds were skipped. Formatter-required corrections are now committed in the branch and a fresh CI run is pending.
+
+**Next action:** verify the fresh CI run for Chunk 1. After it is green, update this plan, the master roadmap and README, then start Chunk 2 (review session UI).
