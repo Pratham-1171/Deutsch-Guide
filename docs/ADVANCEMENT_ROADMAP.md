@@ -90,11 +90,11 @@ Acceptance:
 - README links to this roadmap and reflects actual state.
 
 ### Phase 1 — Learner-facing vocabulary review
-**Status:** In progress — Chunk 0 complete; Chunk 1 implementation committed in feat/srs-review-ui. Flutter CI #194 identified formatting in two files; formatting corrections are committed and a fresh run is pending.
+**Status:** In progress — Chunk 0 complete; Chunk 1 implementation committed in feat/srs-review-ui. Flutter CI #194 and #195 both stopped at formatting; #195 confirmed only the test file remained unformatted. Test declarations have now been simplified; a fresh validation run is pending.
 
 Detailed execution plan: [Phase 1 SRS review implementation plan](PHASE_1_SRS_REVIEW_PLAN.md). The implementation is being delivered in small, independently reviewable chunks. Keep the SRS feature flag disabled by default throughout this phase.
 
-**Verified integration finding:** the A1 vocabulary asset already has stable IDs, articles, plural forms, English meanings, and approved German/English examples. The existing SRS query reads due rows joined to vocab_cache, but the current vocabulary repository did not enroll those A1 records into the cache or review schedule. Chunk 1 adds that bridge in the feature branch. Flutter CI #194 failed at Dart formatting on the first attempt; the two reported files have been reformatted and the next CI run is pending. See PHASE_1_SRS_REVIEW_PLAN.md for implementation details.
+**Verified integration finding:** the A1 vocabulary asset already has stable IDs, articles, plural forms, English meanings, and approved German/English examples. The existing SRS query reads due rows joined to vocab_cache, but the current vocabulary repository did not enroll those A1 records into the cache or review schedule. Chunk 1 adds that bridge in the feature branch. Flutter CI #194 failed on formatting in two files; #195 then found one remaining formatter change in the test file. Its long multiline test declarations have now been replaced with shorter single-line declarations; analysis and tests have not yet run. See PHASE_1_SRS_REVIEW_PLAN.md for implementation details.
 
 Build the first usable SRS experience on top of PR #30:
 1. **Chunk 0 — Plan and audit (complete):** inspect the roadmap, SRS service, SQLite schema, feature flags, routing, theme, Riverpod usage, A1 vocabulary repository/asset, and current tests. Record the integration gap and implementation design in docs/PHASE_1_SRS_REVIEW_PLAN.md.

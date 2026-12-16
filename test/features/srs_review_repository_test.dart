@@ -49,9 +49,7 @@ void main() {
     );
   }
 
-  test(
-    'enrolls the reviewed A1 catalog and returns complete due cards',
-    () async {
+  test('enrolls A1 vocabulary and returns due cards', () async {
     final now = DateTime.utc(2026, 12, 16, 8);
     final catalog = await vocabularyRepository.loadLevel('A1');
     final cards = await buildRepository().loadDueCards(now: now);
@@ -134,9 +132,7 @@ void main() {
     expect(await database.query('vocab_review_schedule'), isEmpty);
   });
 
-  test(
-    'malformed due payload fails safely instead of inventing content',
-    () async {
+  test('rejects malformed due payload', () async {
     final now = DateTime.utc(2026, 12, 16, 8);
     await database.insert('vocab_cache', {
       'word': 'legacy.invalid',
@@ -155,9 +151,7 @@ void main() {
     );
   });
 
-  test(
-    'catalog enrollment rolls back if schedule storage is unavailable',
-    () async {
+  test('rolls back failed catalog enrollment', () async {
     await database.execute('DROP TABLE vocab_review_schedule');
     final repository = SrsReviewRepository(
       vocabularyRepository: vocabularyRepository,

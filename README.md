@@ -64,6 +64,8 @@ The roadmap explicitly adopts an online-first product model. A fully offline app
 
 - **16 December 2026 — SRS Chunk 1 formatting correction:** Flutter CI #194 installed dependencies successfully but failed the Dart formatting gate in `srs_review_repository.dart` and `srs_review_repository_test.dart`; analysis, tests and builds were skipped. Applied formatter-required wrapping corrections in those two files. The updated PR head is awaiting a fresh CI result; no runtime behavior changed.
 
+- **16 December 2026 — SRS Chunk 1 second formatting attempt:** Flutter CI #195 passed dependency installation and formatter-checked the branch, but the test file still required a Dart formatter change. The production repository file was no longer flagged. Shortened three test descriptions to keep their test declarations on one line. Analysis, tests and builds remain unrun until formatting passes.
+
 ## README update log and maintenance rule
 
 Keep this log current with short, dated entries. **Every repository change, including a small bug fix, formatting correction, CI adjustment or documentation-only change, must update this README and [docs/ADVANCEMENT_ROADMAP.md](docs/ADVANCEMENT_ROADMAP.md) in the same PR/commit. Follow the roadmap before every task and update it at every implementation step.** Record what changed, the affected area, validation actually run, and any outstanding follow-up. Update the relevant phase/architecture document too when its scope changes. Never describe pending work as shipped or pending CI as passed.
