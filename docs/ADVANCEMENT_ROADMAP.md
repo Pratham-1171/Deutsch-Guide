@@ -90,7 +90,7 @@ Acceptance:
 - README links to this roadmap and reflects actual state.
 
 ### Phase 1 — Learner-facing vocabulary review
-**Status:** In progress — Chunk 0 and Chunk 1 complete; Chunk 2 screen implemented, formatting and analysis now pass on CI #205, but the main widget test timed out after 10 minutes (53 other tests passed). The supplied widget-test patch is applied on the branch; fresh CI is required. Phase 1 remains incomplete.
+**Status:** In progress — Chunk 0 and Chunk 1 complete; Chunk 2 screen implemented. CI #205 passed formatting/analysis but timed out in the main widget test; CI #206 failed formatting only in `test/features/srs_review_screen_test.dart`. The extra blank line has been corrected and fresh CI is required. The async-test fix remains unverified. Phase 1 remains incomplete.
 
 Detailed execution plan: [Phase 1 SRS review implementation plan](PHASE_1_SRS_REVIEW_PLAN.md). The implementation is being delivered in small, independently reviewable chunks. Keep the SRS feature flag disabled by default throughout this phase.
 
@@ -389,3 +389,6 @@ A task is complete only when:
 **16 December 2026 — SRS Chunk 2 widget-test timeout diagnosis and patch:** Flutter CI #205 (`49784678600`) passed dependency installation, Dart formatting and static analysis. The full test suite reported 53 passed and one failed: `shows A1 noun, checks answer and saves quality` timed out after 10 minutes; Android APK and Web builds were skipped. The supplied `srs-widget-test-fix.patch` is being applied to use `databaseFactoryFfiNoIsolate`, execute real asynchronous repository/SQLite work through `tester.runAsync`, and replace unbounded `pumpAndSettle` loading waits with a bounded `pumpUntil` helper. This targets test scheduling/isolate behavior only; it does not change production SRS logic or educational content. Fresh CI is required to verify the fix.
 
 **Chunk 3 platform scope decision (16 December 2026):** keep navigation/dashboard integration Android-only and narrow: add the separately gated review route and dashboard entry without changing existing A1 or vocabulary navigation. Treat Web and Windows SQLite/database-factory compatibility as a separate follow-up task, not part of Chunk 3. Phase 1 must not be marked complete until that separate database-support task is resolved and the required platform validations pass. Do not claim Web/Windows SRS support based on Android-only checks.
+
+
+**16 December 2026 — SRS Chunk 2 CI #206 failure and formatting correction:** Flutter CI #206 (`49789090437`) on PR #31 head `7657a737cd1437bac6c35926ae723075f6e4fef0` passed dependency installation and failed only at Dart formatting. The formatter identified `test/features/srs_review_screen_test.dart`; analysis, Flutter tests, Android APK and Web build were skipped. Removed the extra blank line between the widget helper and `pumpUntil` declaration. This is a formatting-only change; it does not validate the asynchronous widget-test fix or production SRS behavior. Fresh CI must pass formatting, analysis, tests and configured builds before Chunk 3 begins. PR #31 remains draft and unmerged.
