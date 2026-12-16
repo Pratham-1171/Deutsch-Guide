@@ -236,3 +236,8 @@ Phase 1 is complete only when:
 **Validation record (16 December 2026):** Flutter CI #202 failed the Dart formatting gate in `srs_review_screen.dart` and `srs_review_screen_test.dart`; dependency installation passed, while analysis, tests and builds were skipped. Formatter corrections are included in the current commit. No conclusion about code correctness can be drawn until the formatter check and subsequent required checks pass.
 
 **Next action:** run only the required validation for the corrected files, beginning with Dart formatting. If formatting passes, continue with analysis, the focused SRS repository/screen tests, and required build validation. Do not add navigation until Chunk 2 validation passes; keep PR #31 in draft until all Phase 1 acceptance criteria pass.
+
+
+**Validation record (16 December 2026):** Flutter CI #203 (`49782058311`) passed dependency installation but again failed Dart formatting; this time only `srs_review_screen.dart` was changed by the formatter. Analysis, tests and builds were skipped. The remaining formatter-required layout of the A1 prompt `Text` widget has now been corrected. This is formatting-only; no application behavior or educational content changed. Fresh CI is required before Chunk 3.
+
+**Next action:** check the new branch-head Flutter CI result. If formatting passes, continue through analysis, tests and the configured Android/Web build steps. Keep Chunk 3 planned until the Chunk 2 validation gate passes.

@@ -175,9 +175,11 @@ class _SrsReviewScreenState extends ConsumerState<SrsReviewScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text('A1 · German noun',
-                    style: theme.textTheme.labelMedium,
-                    textAlign: TextAlign.center),
+                Text(
+                  'A1 · German noun',
+                  style: theme.textTheme.labelMedium,
+                  textAlign: TextAlign.center,
+                ),
                 const SizedBox(height: 16),
                 Text(
                   card.article.name + ' ' + card.lemma,
