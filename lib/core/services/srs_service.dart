@@ -67,6 +67,9 @@ class SrsService {
   final Database? _database;
   final bool _enabled;
 
+  /// Whether SRS operations are enabled for this service instance.
+  bool get isEnabled => _enabled;
+
   Future<Database> get _db async =>
       _database ?? await DatabaseHelper.instance.database;
 
@@ -94,7 +97,7 @@ class SrsService {
       LEFT JOIN vocab_cache AS cache
         ON cache.word = schedule.word_id
       WHERE schedule.next_review_date <= ?
-      ORDER BY schedule.next_review_date ASC
+      ORDER BY schedule.next_review_date ASC, schedule.word_id ASC
       ''',
       [cutoff],
     );

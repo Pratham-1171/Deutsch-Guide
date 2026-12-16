@@ -94,7 +94,7 @@ Exit criteria:
 
 ### Chunk 1 — Vocabulary-to-SRS connection
 
-**Status:** Planned.
+**Status:** In progress — implementation and tests prepared in the branch.
 
 Implementation:
 1. Add a focused SRS review repository/provider that depends on VocabularyRepository, SrsService and an injectable SQLite database.
@@ -104,6 +104,8 @@ Implementation:
 5. Read due cards through the existing SRS due query and convert JSON payloads back into typed review-card models with validation.
 6. Handle malformed/missing payloads as a visible safe error or skip-with-diagnostic; never guess educational data.
 7. Ensure repeated initialization leaves schedule dates, box, review count and last quality unchanged.
+8. Expose the enabled state from SrsService so disabled SRS returns before loading or touching the database.
+9. Order equal-due-date cards by stable word ID for deterministic sessions.
 
 Tests:
 - First enrollment creates one cache row and one due schedule row per catalog noun.
@@ -112,6 +114,13 @@ Tests:
 - A reviewed schedule remains unchanged after catalog initialization runs again.
 - Entries with malformed payloads do not crash the whole app or create guessed cards.
 - Database failure rolls back the enrollment transaction.
+
+Implemented in this branch:
+- Added SrsReviewRepository and Riverpod providers to connect the A1 catalog to SRS storage.
+- Initial enrollment caches approved payloads and inserts missing schedule rows in one transaction.
+- Existing schedule rows are not reset; disabled SRS exits without catalog or database work.
+- Payloads are checked against their schedule IDs and invalid content raises a safe format error.
+- Added repository tests for complete enrollment, payload round-trip, idempotency/preservation, disabled behavior, malformed payloads and transaction rollback.
 
 Exit criteria:
 - The due queue contains the existing A1 starter records on first use.
@@ -211,4 +220,4 @@ Phase 1 is complete only when:
 - Required CI/build checks pass.
 - The master roadmap and README accurately record the merged status, tests and known limitations.
 
-**Next action:** implement Chunk 1 (vocabulary-to-SRS connection) in feat/srs-review-ui, then update this plan, the master roadmap and README before starting Chunk 2.
+**Next action:** validate Chunk 1 with Flutter CI. After it is green, update this plan, the master roadmap and README, then start Chunk 2 (review session UI).
