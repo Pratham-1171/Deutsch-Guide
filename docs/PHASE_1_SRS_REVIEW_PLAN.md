@@ -241,3 +241,6 @@ Phase 1 is complete only when:
 **Validation record (16 December 2026):** Flutter CI #203 (`49782058311`) passed dependency installation but again failed Dart formatting; this time only `srs_review_screen.dart` was changed by the formatter. Analysis, tests and builds were skipped. The remaining formatter-required layout of the A1 prompt `Text` widget has now been corrected. This is formatting-only; no application behavior or educational content changed. Fresh CI is required before Chunk 3.
 
 **Next action:** check the new branch-head Flutter CI result. If formatting passes, continue through analysis, tests and the configured Android/Web build steps. Keep Chunk 3 planned until the Chunk 2 validation gate passes.
+
+
+**Patch update (16 December 2026):** applied the supplied `srs-ci-fix.patch`. The review screen now uses interpolation for due count, prompt and plural text, and a formatter-aligned feedback conditional. The widget test now imports Material components from `material_ui` and uses interpolation in its prompt assertions. These changes do not alter review behavior or educational content. Validation is pending on the updated branch head.

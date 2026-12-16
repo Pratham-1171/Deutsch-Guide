@@ -381,3 +381,6 @@ A task is complete only when:
 
 
 **16 December 2026 — SRS Chunk 2 second formatting failure and correction:** Flutter CI #203 (`49782058311`) ran against head `a6921a7a15585367452ed3e8ac58bb47add77933`. Dependency installation passed; Dart formatting failed because `lib/features/vocabulary/presentation/srs_review_screen.dart` still had one `Text` widget requiring formatter reflow. Static analysis, Flutter tests, Android debug APK and Web build were skipped. Applied that exact formatting-only correction and updated README/Phase 1 tracking in the same commit. Do not advance until a fresh CI run validates the corrected head.
+
+
+**16 December 2026 — SRS Chunk 2 owner-supplied patch applied:** applied the supplied `srs-ci-fix.patch` to the screen and widget test: interpolation replaces string concatenation, the feedback conditional is formatter-aligned, and the test imports Material components from `material_ui`. Updated README status to reflect the implemented-but-unvalidated review screen. No educational content, grading semantics, SRS scheduling, route behavior or default feature flag changed. Fresh CI is required before Chunk 3.

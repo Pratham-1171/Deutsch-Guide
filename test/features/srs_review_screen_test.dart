@@ -3,7 +3,7 @@ import 'package:deutsch_guide/core/services/srs_service.dart';
 import 'package:deutsch_guide/features/vocabulary/data/srs_review_repository.dart';
 import 'package:deutsch_guide/features/vocabulary/data/vocabulary_repository.dart';
 import 'package:deutsch_guide/features/vocabulary/presentation/srs_review_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -59,7 +59,7 @@ void main() {
     await tester.pumpWidget(buildApp(service));
     await tester.pumpAndSettle();
 
-    expect(find.text(first.article.name + ' ' + first.lemma), findsOneWidget);
+    expect(find.text('${first.article.name} ${first.lemma}'), findsOneWidget);
     await tester.enterText(find.byType(TextField), first.meaningEn);
     await tester.pump();
     await tester.tap(find.text('Check answer'));
@@ -83,7 +83,7 @@ void main() {
     );
     expect(rows.single['review_count'], 1);
     expect(rows.single['last_quality'], 'good');
-    expect(find.text(first.article.name + ' ' + first.lemma), findsNothing);
+    expect(find.text('${first.article.name} ${first.lemma}'), findsNothing);
   });
 
   testWidgets('shows disabled state when SRS is off', (tester) async {

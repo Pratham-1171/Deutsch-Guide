@@ -161,7 +161,7 @@ class _SrsReviewScreenState extends ConsumerState<SrsReviewScreen> {
               ),
             ),
             Text(
-              _cards.length.toString() + ' due',
+              '${_cards.length} due',
               style: theme.textTheme.labelLarge,
             ),
           ],
@@ -182,14 +182,13 @@ class _SrsReviewScreenState extends ConsumerState<SrsReviewScreen> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  card.article.name + ' ' + card.lemma,
+                  '${card.article.name} ${card.lemma}',
                   style: theme.textTheme.headlineMedium,
                   textAlign: TextAlign.center,
                 ),
                 if (card.plural != null) ...[
                   const SizedBox(height: 8),
-                  Text('Plural: ' + card.plural!,
-                      textAlign: TextAlign.center),
+                  Text('Plural: ${card.plural!}', textAlign: TextAlign.center),
                 ],
                 const SizedBox(height: 24),
                 TextField(
@@ -212,7 +211,9 @@ class _SrsReviewScreenState extends ConsumerState<SrsReviewScreen> {
                   ),
                 if (_revealed) ...[
                   Text(
-                    _correct ? 'Correct!' : 'Not quite. Review the answer below.',
+                    _correct
+                        ? 'Correct!'
+                        : 'Not quite. Review the answer below.',
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: _correct
                           ? theme.colorScheme.primary
