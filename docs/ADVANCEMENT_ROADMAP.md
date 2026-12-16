@@ -61,10 +61,13 @@ Build a reliable, cross-platform German-learning application covering CEFR A1–
 
 ### Validation note
 
-- Platform validation #68 ([run](https://github.com/Pratham-1171/Deutsch-Guide/actions/runs/49525177185)) completed successfully: Android debug APK, Web build, Windows desktop build, artifact uploads, platform generation, Android Supabase callback verification, dependency installation and code checks all passed.
-- Platform validation #69 ([run](https://github.com/Pratham-1171/Deutsch-Guide/actions/runs/49525203525)) completed successfully with the same Android, Web and Windows checks.
-- Flutter CI #188 ([run](https://github.com/Pratham-1171/Deutsch-Guide/actions/runs/49525177177)) was cancelled during setup; its formatting, analysis, test and build steps were skipped. This is not a code failure, but it is also not a passing Flutter CI run.
-- Overall: platform validation is green on the documentation commits; the dedicated Flutter CI workflow still needs a completed run before claiming all main checks passed.
+- Platform validation #68 ([run](https://github.com/Pratham-1171/Deutsch-Guide/actions/runs/49525177185)) passed Android debug APK, Web build, Windows desktop build, artifact uploads, platform generation, Android Supabase callback verification, dependency installation and code checks.
+- Platform validation #69 ([run](https://github.com/Pratham-1171/Deutsch-Guide/actions/runs/49525203525)) passed the same platform checks.
+- Flutter CI #188 was cancelled during setup; no Flutter checks ran in that workflow.
+- Newer Flutter CI #191 ([run](https://github.com/Pratham-1171/Deutsch-Guide/actions/runs/49703623973)) passed Dart formatting, static analysis, all 47 tests, Android debug APK build and Web build.
+- Newer platform validation #71 ([run](https://github.com/Pratham-1171/Deutsch-Guide/actions/runs/49703623981)) passed Android debug APK, Web and Windows builds, artifact uploads, platform generation and Supabase callback verification.
+- Earlier platform validation #70 failed at Android Gradle dependency resolution because Maven Central returned HTTP 429 (Too Many Requests) while downloading Kotlin artifacts. The failure was external dependency throttling, not a source compile/test failure; the subsequent #71 run passed.
+- **Current assessment:** latest main-branch Flutter CI #191 and platform validation #71 are both green. Phase 0 main-branch health gate is satisfied for these checks.
 
 ---
 
