@@ -155,11 +155,15 @@ class _SrsReviewScreenState extends ConsumerState<SrsReviewScreen> {
         Row(
           children: [
             Expanded(
-              child: Text('$_completed of $_total reviewed',
-                  style: theme.textTheme.titleMedium),
+              child: Text(
+                '$_completed of $_total reviewed',
+                style: theme.textTheme.titleMedium,
+              ),
             ),
-            Text(_cards.length.toString() + ' due',
-                style: theme.textTheme.labelLarge),
+            Text(
+              _cards.length.toString() + ' due',
+              style: theme.textTheme.labelLarge,
+            ),
           ],
         ),
         const SizedBox(height: 10),
@@ -175,9 +179,11 @@ class _SrsReviewScreenState extends ConsumerState<SrsReviewScreen> {
                     style: theme.textTheme.labelMedium,
                     textAlign: TextAlign.center),
                 const SizedBox(height: 16),
-                Text(card.article.name + ' ' + card.lemma,
-                    style: theme.textTheme.headlineMedium,
-                    textAlign: TextAlign.center),
+                Text(
+                  card.article.name + ' ' + card.lemma,
+                  style: theme.textTheme.headlineMedium,
+                  textAlign: TextAlign.center,
+                ),
                 if (card.plural != null) ...[
                   const SizedBox(height: 8),
                   Text('Plural: ' + card.plural!,
@@ -213,19 +219,25 @@ class _SrsReviewScreenState extends ConsumerState<SrsReviewScreen> {
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 12),
-                  Text(card.meaningEn,
-                      style: theme.textTheme.titleLarge,
-                      textAlign: TextAlign.center),
+                  Text(
+                    card.meaningEn,
+                    style: theme.textTheme.titleLarge,
+                    textAlign: TextAlign.center,
+                  ),
                   const SizedBox(height: 20),
-                  Text(card.exampleDe,
-                      style: theme.textTheme.titleMedium,
-                      textAlign: TextAlign.center),
+                  Text(
+                    card.exampleDe,
+                    style: theme.textTheme.titleMedium,
+                    textAlign: TextAlign.center,
+                  ),
                   const SizedBox(height: 4),
                   Text(card.exampleEn, textAlign: TextAlign.center),
                   const SizedBox(height: 24),
-                  Text('How well did you remember?',
-                      style: theme.textTheme.titleSmall,
-                      textAlign: TextAlign.center),
+                  Text(
+                    'How well did you remember?',
+                    style: theme.textTheme.titleSmall,
+                    textAlign: TextAlign.center,
+                  ),
                   const SizedBox(height: 12),
                   Wrap(
                     alignment: WrapAlignment.center,

@@ -1,6 +1,6 @@
 # Phase 1 — SRS Vocabulary Review Implementation Plan
 
-**Status:** In progress — Chunk 0 and Chunk 1 complete (Flutter CI #199 passed); Chunk 2 review UI implementation started, validation pending  
+**Status:** In progress — Chunk 0 and Chunk 1 complete (Flutter CI #199 passed); Chunk 2 review UI implemented, formatter correction committed; validation pending  
 **Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
 **Target branch:** feat/srs-review-ui  
 **Baseline:** main commit 5a08b84ebadf627552008ac0b6ba49309d35ca58 (16 December 2026)
@@ -129,7 +129,7 @@ Exit criteria:
 
 ### Chunk 2 — Review session UI
 
-**Status:** Implementation started; validation pending.
+**Status:** UI implementation complete; initial CI #202 failed at formatting only; formatting corrections committed and validation pending.
 
 Implemented in the current branch:
 - Added a dedicated SrsReviewScreen widget without adding a route or dashboard entry yet.
@@ -233,4 +233,6 @@ Phase 1 is complete only when:
 
 **Validation note (16 December 2026):** Flutter CI #194–#197 failed formatting. CI #198 passed formatting but failed static analysis because `package:sqflite/sqflite.dart` was redundant; tests and builds were skipped. The redundant import was removed in commit `1db02a6c8e51b1172b21b8e261cbc33b2c20ea88`. Flutter CI #199 then passed dependency installation, Dart formatting, static analysis, all Flutter tests, Android debug APK build/upload and Web build. Chunk 1's CI gate is complete.
 
-**Next action:** validate Chunk 2 formatting, analysis, widget tests and builds. Fix any failures with the README, master roadmap and this plan updated in the same commit. Do not add navigation until the UI checks pass; keep PR #31 in draft until all Phase 1 acceptance criteria pass.
+**Validation record (16 December 2026):** Flutter CI #202 failed the Dart formatting gate in `srs_review_screen.dart` and `srs_review_screen_test.dart`; dependency installation passed, while analysis, tests and builds were skipped. Formatter corrections are included in the current commit. No conclusion about code correctness can be drawn until the formatter check and subsequent required checks pass.
+
+**Next action:** run only the required validation for the corrected files, beginning with Dart formatting. If formatting passes, continue with analysis, the focused SRS repository/screen tests, and required build validation. Do not add navigation until Chunk 2 validation passes; keep PR #31 in draft until all Phase 1 acceptance criteria pass.

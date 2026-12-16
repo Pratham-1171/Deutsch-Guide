@@ -52,8 +52,7 @@ void main() {
     );
   }
 
-  testWidgets('shows A1 noun, checks answer and saves quality',
-      (tester) async {
+  testWidgets('shows A1 noun, checks answer and saves quality', (tester) async {
     final cards = await repository.loadDueCards();
     final first = cards.first;
 

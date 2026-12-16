@@ -51,7 +51,7 @@ Build a reliable, cross-platform German-learning application covering CEFR A1–
 - SRS remains disabled by default and is enabled with `--dart-define=FF_SRS=true`.
 
 ### Known gaps — do not describe as completed
-- No learner-facing SRS review session UI.
+- A learner-facing SRS review screen is implemented on PR #31; route/dashboard integration and full Phase 1 acceptance remain outstanding.
 - No completed integration of the reviewed reference vocabulary library into the review experience.
 - No complete, reliable cross-device learner progress synchronization.
 - The A2 implementation is a skeleton, not a curriculum.
@@ -90,7 +90,7 @@ Acceptance:
 - README links to this roadmap and reflects actual state.
 
 ### Phase 1 — Learner-facing vocabulary review
-**Status:** In progress — Chunk 0 complete; Chunk 1 implementation validated in `feat/srs-review-ui`. Flutter CI #199 passed formatting, analysis, all tests, Android debug APK build/upload and Web build on head `1db02a6c8e51b1172b21b8e261cbc33b2c20ea88`. Earlier #194–#197 failed formatting; #198 passed formatting but failed analysis. The redundant import was removed, and #199 validates the corrected branch. Phase 1 remains incomplete; learner-facing UI has not yet been implemented.
+**Status:** In progress — Chunk 0 complete; Chunk 1 implementation validated; Chunk 2 review screen implemented but awaiting validation. Chunk 1 Flutter CI #199 passed formatting, analysis, tests, Android debug APK build/upload and Web build on `1db02a6c8e51b1172b21b8e261cbc33b2c20ea88`. Chunk 2 Flutter CI #202 failed only at Dart formatting in `srs_review_screen.dart` and `srs_review_screen_test.dart`; analysis, tests and builds were skipped. The formatter corrections are being applied in the current branch commit. Phase 1 remains incomplete; navigation/dashboard integration and final regression validation are outstanding.
 
 Detailed execution plan: [Phase 1 SRS review implementation plan](PHASE_1_SRS_REVIEW_PLAN.md). The implementation is being delivered in small, independently reviewable chunks. Keep the SRS feature flag disabled by default throughout this phase.
 
@@ -98,8 +98,8 @@ Detailed execution plan: [Phase 1 SRS review implementation plan](PHASE_1_SRS_RE
 
 Build the first usable SRS experience on top of PR #30:
 1. **Chunk 0 — Plan and audit (complete):** inspect the roadmap, SRS service, SQLite schema, feature flags, routing, theme, Riverpod usage, A1 vocabulary repository/asset, and current tests. Record the integration gap and implementation design in docs/PHASE_1_SRS_REVIEW_PLAN.md.
-2. **Chunk 1 — Vocabulary-to-SRS connection (implemented in branch; validation pending):** load the existing reviewed A1 catalog; cache each record under its stable vocabulary ID; enroll previously unseen records in the local due queue exactly once; deserialize only the approved article, lemma, plural, English meaning and example fields. Repeated screen visits must not reset reviewed schedules.
-3. **Chunk 2 — Review session UI:** show the German noun with its nominative article, capture an English answer, use the existing exact-match grader, reveal feedback/meaning/example, then offer Again / Hard / Good / Easy. Persist only through SrsService.recordReview.
+2. **Chunk 1 — Vocabulary-to-SRS connection (implemented and validated by CI #199):** load the existing reviewed A1 catalog; cache each record under its stable vocabulary ID; enroll previously unseen records in the local due queue exactly once; deserialize only the approved article, lemma, plural, English meaning and example fields. Repeated screen visits must not reset reviewed schedules.
+3. **Chunk 2 — Review session UI (implemented in PR #31; CI #202 currently failed at formatting; corrected files are awaiting a targeted validation run):** show the German noun with its nominative article, capture an English answer, use the existing exact-match grader, reveal feedback/meaning/example, then offer Again / Hard / Good / Easy. Persist only through SrsService.recordReview.
 4. **Chunk 3 — Navigation and feature gate:** add a dedicated route and dashboard entry only when FF_SRS is enabled. The route must not replace or alter the existing vocabulary placeholder or A1 lesson flow while the flag is off.
 5. **Chunk 4 — Session completion and regression validation:** show due count, current/total progress, empty queue and completed session; verify schedule persistence, next-item progression, and existing A1/dashboard navigation.
 6. **Content contract:** use only the already-bundled, reviewed A1 noun records with stable IDs. meaningEn is the only accepted answer in this phase; do not generate synonyms, translate content, or infer answers. The authored bilingual example is displayed only after the answer is revealed.
@@ -375,4 +375,6 @@ A task is complete only when:
 **16 December 2026 — SRS Chunk 1 validation passed:** Flutter CI #199 completed successfully on `1db02a6c8e51b1172b21b8e261cbc33b2c20ea88`. Dependency installation, Dart formatting, static analysis, Flutter tests, Android debug APK build/upload and Web build all passed. This closes Chunk 1's CI gate only; Phase 1 remains in progress and Chunk 2 (review session UI) is next. PR #31 remains a draft and has not been merged.
 
 
-**16 December 2026 — PR #31 merge attempt:** GitHub reported the PR branch mergeable, but the merge API rejected the attempt with HTTP 405 because PR #31 is still a draft. Per owner direction, leave it open and continue the next implementation chunk rather than changing its draft status. Chunk 2 review UI is now being implemented in the same draft PR; route/dashboard navigation remains deferred to Chunk 3.
+**16 December 2026 — PR #31 merge attempt:** GitHub reported the PR branch mergeable, but the merge API rejected the attempt with HTTP 405 because PR #31 is still a draft. Per owner direction, leave it open and continue the next implementation chunk rather than changing its draft status. Chunk 2 review UI has been implemented in the same draft PR; route/dashboard navigation remains deferred to Chunk 3.
+
+**16 December 2026 — SRS Chunk 2 formatting check:** Flutter CI #202 (`d788d93e66fd54fc1ce923a52361ca5bbf3829cf`) failed at `dart format --output=none --set-exit-if-changed lib test`. The formatter identified only `srs_review_screen.dart` and `srs_review_screen_test.dart`. Dependency installation passed; analysis, Flutter tests, Android APK and Web builds were skipped because formatting failed. The current commit applies formatting-only corrections and records this validation outcome. No functional change is intended.
