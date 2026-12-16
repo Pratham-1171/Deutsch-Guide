@@ -17,11 +17,12 @@ void main() {
 
   setUpAll(() {
     sqfliteFfiInit();
-    databaseFactory = databaseFactoryFfi;
+    databaseFactory = databaseFactoryFfiNoIsolate;
   });
 
   setUp(() async {
-    database = await databaseFactoryFfi.openDatabase(inMemoryDatabasePath);
+    database =
+        await databaseFactoryFfiNoIsolate.openDatabase(inMemoryDatabasePath);
     await database.execute('''
       CREATE TABLE vocab_cache (
         word TEXT PRIMARY KEY,
@@ -52,12 +53,25 @@ void main() {
     );
   }
 
+
+  // Asset and database work needs real time, which testWidgets fakes. Let it
+  // run, then rebuild, for a bounded time so a failure cannot hang CI.
+  Future<void> pumpUntil(WidgetTester tester, Finder finder) async {
+    for (var i = 0; i < 100 && finder.evaluate().isEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+    expect(finder, findsWidgets);
+  }
+
   testWidgets('shows A1 noun, checks answer and saves quality', (tester) async {
-    final cards = await repository.loadDueCards();
+    final cards = (await tester.runAsync(repository.loadDueCards))!;
     final first = cards.first;
 
     await tester.pumpWidget(buildApp(service));
-    await tester.pumpAndSettle();
+    await pumpUntil(tester, find.byType(TextField));
 
     expect(find.text('${first.article.name} ${first.lemma}'), findsOneWidget);
     await tester.enterText(find.byType(TextField), first.meaningEn);
@@ -72,15 +86,19 @@ void main() {
     expect(find.text('Good'), findsOneWidget);
     expect(find.text('Easy'), findsOneWidget);
 
-    await tester.tap(find.text('Good'));
+    await tester.ensureVisible(find.text('Good'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Good'));
+    await pumpUntil(tester, find.textContaining('1 of '));
 
-    final rows = await database.query(
-      'vocab_review_schedule',
-      where: 'word_id = ?',
-      whereArgs: [first.id],
-      limit: 1,
-    );
+    final rows = (await tester.runAsync(
+      () => database.query(
+        'vocab_review_schedule',
+        where: 'word_id = ?',
+        whereArgs: [first.id],
+        limit: 1,
+      ),
+    ))!;
     expect(rows.single['review_count'], 1);
     expect(rows.single['last_quality'], 'good');
     expect(find.text('${first.article.name} ${first.lemma}'), findsNothing);

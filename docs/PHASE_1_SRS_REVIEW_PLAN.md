@@ -1,6 +1,6 @@
 # Phase 1 — SRS Vocabulary Review Implementation Plan
 
-**Status:** In progress — Chunk 0 and Chunk 1 complete (Flutter CI #199 passed); Chunk 2 review UI implemented, formatter correction committed; validation pending  
+**Status:** In progress — Chunk 0 and Chunk 1 complete (Flutter CI #199 passed); Chunk 2 review UI implemented; formatting and analysis passed in CI #205, but the primary widget test timed out after 10 minutes. Supplied async-test patch applied; revalidation pending  
 **Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
 **Target branch:** feat/srs-review-ui  
 **Baseline:** main commit 5a08b84ebadf627552008ac0b6ba49309d35ca58 (16 December 2026)
@@ -159,9 +159,9 @@ UI rules:
 - Light and dark themes must both work.
 - No added animation dependency.
 
-### Chunk 3 — Navigation and feature gating
+### Chunk 3 — Android-only navigation and feature gating
 
-**Status:** Planned.
+**Status:** Planned — Android-only implementation. Web and Windows database compatibility are explicitly excluded from this chunk and tracked as a separate prerequisite before Phase 1 closure.
 
 Implementation:
 1. Add a dedicated route such as /review; do not repurpose /vocabulary.
@@ -169,6 +169,7 @@ Implementation:
 3. Keep the new route out of the route table when the flag is false.
 4. Ensure the existing demo dashboard and Supabase-backed learner dashboard behave consistently.
 5. Preserve sign-in guards, onboarding redirects and existing A1 lesson routes.
+6. Limit this chunk's implementation and acceptance to Android; do not add or claim Web/Windows SRS support here.
 
 ### Chunk 4 — Completion, integration and regression validation
 
@@ -192,7 +193,7 @@ flutter build apk --debug
 flutter build web
 ~~~
 
-Platform validation additionally verifies Windows build where the workflow supports it. Do not run or add a full offline-app execution acceptance test.
+Chunk 3 navigation acceptance is Android-only. Web and Windows database-factory/SQLite compatibility must be investigated and implemented as a separate task before Phase 1 can close; Android success alone is insufficient. Do not run or add a full offline-app execution acceptance test.
 
 ## 5. Explicit exclusions
 
@@ -244,3 +245,8 @@ Phase 1 is complete only when:
 
 
 **Patch update (16 December 2026):** applied the supplied `srs-ci-fix.patch`. The review screen now uses interpolation for due count, prompt and plural text, and a formatter-aligned feedback conditional. The widget test now imports Material components from `material_ui` and uses interpolation in its prompt assertions. These changes do not alter review behavior or educational content. Validation is pending on the updated branch head.
+
+
+**16 December 2026 — SRS Chunk 2 widget-test timeout diagnosis and patch:** Flutter CI #205 (`49784678600`) passed dependency installation, Dart formatting and static analysis. The full test suite reported 53 passed and one failed: `shows A1 noun, checks answer and saves quality` timed out after 10 minutes; Android APK and Web builds were skipped. The supplied `srs-widget-test-fix.patch` is being applied to use `databaseFactoryFfiNoIsolate`, execute real asynchronous repository/SQLite work through `tester.runAsync`, and replace unbounded `pumpAndSettle` loading waits with a bounded `pumpUntil` helper. This targets test scheduling/isolate behavior only; it does not change production SRS logic or educational content. Fresh CI is required to verify the fix.
+
+**Chunk 3 scope decision (16 December 2026):** implement the route and dashboard entry for Android only, behind the existing default-off `FF_SRS` flag. Web and Windows SQLite/database-factory compatibility is a separate task and remains a Phase 1 closure blocker. Android-only validation does not complete Phase 1.
