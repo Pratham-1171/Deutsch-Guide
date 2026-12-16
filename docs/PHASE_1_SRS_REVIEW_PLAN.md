@@ -1,0 +1,214 @@
+# Phase 1 — SRS Vocabulary Review Implementation Plan
+
+**Status:** In progress — Chunk 0 complete; Chunk 1 next  
+**Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
+**Target branch:** feat/srs-review-ui  
+**Baseline:** main commit 5a08b84ebadf627552008ac0b6ba49309d35ca58 (16 December 2026)
+
+This document is the detailed execution plan for Phase 1. The master roadmap remains the source of truth for overall ordering and product constraints. Update this plan, the master roadmap and README as each chunk advances.
+
+---
+
+## 1. Outcome
+
+Deliver a first usable, learner-facing spaced-repetition session using the existing SRS service and the existing reviewed A1 noun catalog.
+
+A learner should be able to open the review area, see how many cards are due, see a German noun with its article, type its English meaning, check the answer, read concise feedback and the approved example, choose a recall-quality rating, and progress through the due queue.
+
+The implementation must not change A1 lesson content or answer keys. It must remain opt-in behind FF_SRS.
+
+## 2. Verified starting point
+
+The following existing pieces were inspected before implementation:
+
+| Area | Current implementation | Consequence |
+|---|---|---|
+| Feature flag | FeatureFlags.enableSRS reads FF_SRS, default false. | Preserve the default and gate route/dashboard entry. |
+| SRS engine | SrsService provides due-row lookup and atomic schedule writes. | Reuse it; do not replace its scheduling policy. |
+| Grader | SrsAnswerGrader performs case-insensitive, whitespace-normalized exact matching. | Do not add semantic matching or silently remove punctuation. |
+| Schedule schema | SQLite v3 has stable word_id, due date, Leitner box, interval, count and last-quality fields. | No schema migration is currently needed for the review UI. |
+| A1 vocabulary model | VocabularyEntry provides ID, lemma, article, plural, English meaning, topic, German example, English example and level. | Enough approved fields exist for noun review cards. |
+| A1 vocabulary asset | assets/learning_content/v1/a1_vocabulary.json contains the reviewed starter catalog. | Reuse it unchanged; do not add archive content. |
+| Current due query | getDueVocabulary joins schedule rows to vocab_cache using word_id = word. | Existing A1 entries are not automatically enrolled into that cache/schedule. |
+| Navigation | GoRouter route table; vocabulary is currently a placeholder route. | Add a separate SRS route; do not replace unrelated vocabulary navigation. |
+| State management | Flutter Riverpod 2 providers and Consumer widgets. | Follow existing provider patterns. |
+| Theme | Material 3 light/dark theme. | Use ThemeData/ColorScheme; avoid hard-coded light-only colors. |
+
+### Main integration gap
+
+The current vocabulary repository loads the A1 asset into typed Dart objects, but the SRS service only returns schedule rows whose word_id joins to a cached JSON payload. No production path currently populates that cache or enrolls the approved A1 catalog into the due schedule.
+
+A review screen built without solving this gap could appear correctly but show no cards. Chunk 1 therefore creates a small repository boundary that joins the existing catalog and SRS storage.
+
+## 3. Data contract
+
+### Source of truth for card content
+
+The bundled A1 vocabulary catalog remains authoritative for this phase. Each review card is identified by the catalog's stable id, not by a display string or generated database key.
+
+Persist a JSON payload containing only the existing typed fields needed by the review UI:
+
+- id
+- lemma
+- article
+- plural
+- meaningEn
+- topicId
+- exampleDe
+- exampleEn
+- level
+
+Do not add derived translations, pronunciation, semantic synonyms or synthetic example sentences. Preserve umlauts and punctuation.
+
+### Accepted answer
+
+Only the catalog's exact meaningEn field is an accepted answer in Phase 1. The existing grader handles case and whitespace normalization. It intentionally does not remove punctuation or infer semantic equivalence. Do not split a multi-meaning string into guessed accepted variants.
+
+### Initial enrollment semantics
+
+- When the learner opens the enabled SRS area, load the supported A1 catalog and enroll catalog entries whose stable IDs do not yet exist in the local schedule.
+- New entries are due immediately; they start in Leitner box 1 with interval 1 day, zero reviews and no prior quality.
+- Cache the approved payload under the same stable ID.
+- Use an atomic transaction so cache and schedule enrollment cannot be left half-complete.
+- Existing schedule rows are never reset, rescheduled or overwritten by a later catalog initialization.
+- Reinitializing the same catalog must be idempotent.
+- When a vocabulary ID no longer exists in the active source catalog, do not show a fabricated fallback card. Preserve its existing schedule row; report/handle missing content safely rather than deleting learner history.
+
+This is local SRS workflow storage only; it does not promise full offline app operation or cloud synchronization.
+
+## 4. Delivery chunks
+
+### Chunk 0 — Plan and code audit
+
+**Status:** Complete.
+
+Actions completed:
+- Read the master roadmap and confirmed Phase 1 prerequisites and exclusions.
+- Inspected SrsService, exact-answer grader, SQLite v3 schema, feature flags, GoRouter routes, dashboard widgets, theme, Riverpod usage, vocabulary repository/model, A1 catalog and current tests.
+- Confirmed the A1 data-to-SRS enrollment gap.
+- Defined the data contract, session behavior, tests and delivery boundaries.
+
+Exit criteria:
+- Findings are recorded in this file, the master roadmap and README.
+- No application code was modified.
+
+### Chunk 1 — Vocabulary-to-SRS connection
+
+**Status:** Planned.
+
+Implementation:
+1. Add a focused SRS review repository/provider that depends on VocabularyRepository, SrsService and an injectable SQLite database.
+2. Load only the existing A1 vocabulary catalog for this first UI increment.
+3. Validate and serialize entries using their current stable IDs and approved fields.
+4. In one SQLite transaction, cache the catalog records and create immediate due rows only for IDs not already enrolled.
+5. Read due cards through the existing SRS due query and convert JSON payloads back into typed review-card models with validation.
+6. Handle malformed/missing payloads as a visible safe error or skip-with-diagnostic; never guess educational data.
+7. Ensure repeated initialization leaves schedule dates, box, review count and last quality unchanged.
+
+Tests:
+- First enrollment creates one cache row and one due schedule row per catalog noun.
+- Stable IDs, article, meaning and both example fields round-trip correctly.
+- Running enrollment twice produces no duplicate rows.
+- A reviewed schedule remains unchanged after catalog initialization runs again.
+- Entries with malformed payloads do not crash the whole app or create guessed cards.
+- Database failure rolls back the enrollment transaction.
+
+Exit criteria:
+- The due queue contains the existing A1 starter records on first use.
+- After a review, the selected quality and next due date are persisted by SrsService.
+- No vocabulary content asset or existing A1 lesson is modified.
+
+### Chunk 2 — Review session UI
+
+**Status:** Planned.
+
+Implementation:
+1. Add a dedicated SRS review screen using Material 3 components and Riverpod.
+2. Load the due queue with explicit loading, error and empty states.
+3. Show a session header with due count and a progress indicator.
+4. Show a prompt such as die Familie; the learner types the English meaning.
+5. Check the submitted value using SrsAnswerGrader.
+6. Show correct/incorrect feedback, the authoritative English meaning, plural where present, and the authored German/English example.
+7. Require a quality choice after feedback: Again, Hard, Good or Easy.
+8. Persist with SrsService.recordReview, then advance to the next card.
+9. Prevent double submission while a write is in progress and show a recoverable error if persistence fails.
+
+UI rules:
+- Interface copy in English; learning prompt in German.
+- Accessible labels, keyboard submission, sensible focus and responsive layout.
+- Light and dark themes must both work.
+- No added animation dependency.
+
+### Chunk 3 — Navigation and feature gating
+
+**Status:** Planned.
+
+Implementation:
+1. Add a dedicated route such as /review; do not repurpose /vocabulary.
+2. Add a dashboard entry labelled for vocabulary review only when FeatureFlags.enableSRS is true.
+3. Keep the new route out of the route table when the flag is false.
+4. Ensure the existing demo dashboard and Supabase-backed learner dashboard behave consistently.
+5. Preserve sign-in guards, onboarding redirects and existing A1 lesson routes.
+
+### Chunk 4 — Completion, integration and regression validation
+
+**Status:** Planned.
+
+Implementation:
+1. Show the completed-session state once the loaded due queue is exhausted.
+2. Show a clear no-cards-due state when there is no review work.
+3. Refresh the due-count source after a review or when the screen is re-entered.
+4. Add widget tests for disabled, loading, data, answer feedback, persistence, empty and complete states.
+5. Add route/dashboard tests for the default-off and enabled flag builds where CI can support compile-time flag variants.
+6. Retain all current SRS service and migration tests.
+7. Verify A1 lesson route and dashboard regression.
+
+Validation commands:
+~~~bash
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze
+flutter test
+flutter build apk --debug
+flutter build web
+~~~
+
+Platform validation additionally verifies Windows build where the workflow supports it. Do not run or add a full offline-app execution acceptance test.
+
+## 5. Explicit exclusions
+
+- No vocabulary imports from the external/reference archive.
+- No new or rewritten A1 educational records.
+- No A2/B1 vocabulary in the review UI until the later vocabulary audit/integration phase.
+- No additional accepted answer variants without reviewed source data.
+- No semantic answer grading or LLM calls.
+- No Leitner scheduling changes or new SQLite migration unless inspection proves one is necessary; any such need must be documented and tested.
+- No cloud SRS synchronization or Supabase schema changes.
+- No teacher assignment, classroom workflow or progress analytics.
+- No changes to existing A1 lesson content, answer keys or Dart NLP rules.
+- No full offline app feature or offline launch test.
+
+## 6. Risks and mitigations
+
+| Risk | Mitigation |
+|---|---|
+| UI exists but queue is empty | Chunk 1 completes initial catalog enrollment before the UI. |
+| Reopening screen resets progress | Insert only missing IDs; never replace an existing schedule row. |
+| JSON payload drifts from typed catalog | Centralize encode/decode and test round-trips. |
+| Answer grading rejects plausible but unreviewed variants | Use only the exact authored meaning; gather approved variants in the later vocabulary audit. |
+| Learner double-taps quality buttons | Disable actions while persistence is pending. |
+| Feature accidentally appears in normal builds | Gate route and dashboard entry with default-off FF_SRS; test both states. |
+| A1 lesson flow regresses | Use a separate route and include navigation regression tests. |
+
+## 7. Definition of done for Phase 1
+
+Phase 1 is complete only when:
+- A1 vocabulary records are enrolled idempotently and displayed using approved content.
+- Learners can enter answers and receive deterministic feedback.
+- Each quality choice persists through the existing SRS service and advances the session.
+- Due count, progress, empty state and completion state are correct.
+- The new route and dashboard entry remain hidden by default.
+- The existing A1 curriculum and NLP regressions pass.
+- Required CI/build checks pass.
+- The master roadmap and README accurately record the merged status, tests and known limitations.
+
+**Next action:** implement Chunk 1 (vocabulary-to-SRS connection) in feat/srs-review-ui, then update this plan, the master roadmap and README before starting Chunk 2.

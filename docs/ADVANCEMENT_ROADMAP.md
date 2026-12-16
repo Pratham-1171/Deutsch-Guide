@@ -89,23 +89,29 @@ Acceptance:
 - No pending check is described as passed.
 - README links to this roadmap and reflects actual state.
 
-### Phase 1 — Learner-facing vocabulary review (next implementation)
-**Status:** Planned. Target: next focused PR.
+### Phase 1 — Learner-facing vocabulary review
+**Status:** In progress — Chunk 0 (plan and code audit) complete; Chunk 1 is next.
+
+Detailed execution plan: [Phase 1 SRS review implementation plan](PHASE_1_SRS_REVIEW_PLAN.md). The implementation is being delivered in small, independently reviewable chunks. Keep the SRS feature flag disabled by default throughout this phase.
+
+**Verified integration finding:** the A1 vocabulary asset already has stable IDs, articles, plural forms, English meanings, and approved German/English examples. The existing SRS query reads due rows joined to vocab_cache, but the current vocabulary repository does not enroll those A1 records into the cache or review schedule. The first implementation chunk must connect these existing reviewed records to the due queue; building only the UI would leave the session empty.
 
 Build the first usable SRS experience on top of PR #30:
-1. Inspect current vocabulary data schema, existing review service, navigation, theme and state-management patterns before changing code.
-2. Design a focused review session: German prompt, article where applicable, learner answer, reveal/feedback, English meaning and approved example.
-3. Connect only reviewed vocabulary records with stable IDs. Do not invent or silently transform educational data.
-4. Grade using the existing deterministic accepted-answer behavior; do not introduce semantic grading in this phase.
-5. Offer Again / Hard / Good / Easy and persist the selected quality through `SrsService.recordReview`.
-6. Show due count, session progress, completion and a useful empty state.
-7. Keep `FF_SRS` disabled by default; do not change existing A1 lesson flow.
+1. **Chunk 0 — Plan and audit (complete):** inspect the roadmap, SRS service, SQLite schema, feature flags, routing, theme, Riverpod usage, A1 vocabulary repository/asset, and current tests. Record the integration gap and implementation design in docs/PHASE_1_SRS_REVIEW_PLAN.md.
+2. **Chunk 1 — Vocabulary-to-SRS connection:** load the existing reviewed A1 catalog; cache each record under its stable vocabulary ID; enroll previously unseen records in the local due queue exactly once; deserialize only the approved article, lemma, plural, English meaning and example fields. Repeated screen visits must not reset reviewed schedules.
+3. **Chunk 2 — Review session UI:** show the German noun with its nominative article, capture an English answer, use the existing exact-match grader, reveal feedback/meaning/example, then offer Again / Hard / Good / Easy. Persist only through SrsService.recordReview.
+4. **Chunk 3 — Navigation and feature gate:** add a dedicated route and dashboard entry only when FF_SRS is enabled. The route must not replace or alter the existing vocabulary placeholder or A1 lesson flow while the flag is off.
+5. **Chunk 4 — Session completion and regression validation:** show due count, current/total progress, empty queue and completed session; verify schedule persistence, next-item progression, and existing A1/dashboard navigation.
+6. **Content contract:** use only the already-bundled, reviewed A1 noun records with stable IDs. meaningEn is the only accepted answer in this phase; do not generate synonyms, translate content, or infer answers. The authored bilingual example is displayed only after the answer is revealed.
+7. **Scope boundary:** no archive imports, new vocabulary, semantic grading, Leitner algorithm changes, cloud sync, teacher assignment, progress analytics or full offline-app execution. Keep FF_SRS disabled by default for all builds.
 
 Tests:
+- Chunk 1 repository tests prove first-time enrollment of approved A1 items, stable IDs/payload fields, no duplicate rows on repeated initialization, and schedule preservation after review.
 - Review screen states: disabled, loading, due items, empty queue, answer feedback and completed session.
-- Correct/incorrect answer boundaries and accepted variants.
-- Schedule persistence and due-list refresh after an answer.
-- Navigation and regression tests for existing A1 paths.
+- Correct/incorrect answer boundaries; only the authored meaningEn value is accepted (case/whitespace normalization follows the existing grader).
+- Again / Hard / Good / Easy persistence and due-list refresh after an answer.
+- Navigation and regression tests prove the default feature flag keeps the review route/link hidden and existing A1 paths unchanged.
+- Formatting, static analysis, full Flutter tests, Android debug APK and Web build pass; Windows build passes in the platform workflow where supported.
 
 Not included: cloud SRS sync, semantic grading, teacher assignment, or changing the Leitner algorithm.
 
