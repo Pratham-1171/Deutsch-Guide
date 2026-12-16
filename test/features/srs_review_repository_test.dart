@@ -141,10 +141,10 @@ void main() {
       'payload': '{not-json',
       'cached_at': now.toIso8601String(),
     });
+    final justBeforeNow = now.subtract(const Duration(minutes: 1));
     await database.insert('vocab_review_schedule', {
       'word_id': 'legacy.invalid',
-      'next_review_date': now.subtract(const Duration(minutes: 1))
-          .toIso8601String(),
+      'next_review_date': justBeforeNow.toIso8601String(),
     });
 
     await expectLater(
