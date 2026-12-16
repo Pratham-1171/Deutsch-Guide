@@ -1,6 +1,6 @@
 # Deutsch Guide — Master Product & Engineering Roadmap
 
-**Last updated:** 15 December 2026  
+**Last updated:** 16 December 2026  
 **Canonical branch:** `main`  
 **Status baseline:** PR #27, #29 and #30 merged; PR #30 merge commit `ff6d6202583ee0e07398dee836c4f6e24375ac8f`.  
 **Owner direction:** Online-first application. Do not spend roadmap effort on running or validating the app as a fully offline application.
@@ -90,11 +90,11 @@ Acceptance:
 - README links to this roadmap and reflects actual state.
 
 ### Phase 1 — Learner-facing vocabulary review
-**Status:** In progress — Chunk 0 complete; Chunk 1 implementation committed in `feat/srs-review-ui`. Flutter CI #194–#197 failed formatting; CI #198 passed formatting and dependency installation but failed static analysis on one unnecessary `sqflite` import in the new test file. Tests and builds were skipped. The redundant import is removed in the latest correction; fresh validation is pending.
+**Status:** In progress — Chunk 0 complete; Chunk 1 implementation validated in `feat/srs-review-ui`. Flutter CI #199 passed formatting, analysis, all tests, Android debug APK build/upload and Web build on head `1db02a6c8e51b1172b21b8e261cbc33b2c20ea88`. Earlier #194–#197 failed formatting; #198 passed formatting but failed analysis. The redundant import was removed, and #199 validates the corrected branch. Phase 1 remains incomplete; learner-facing UI has not yet been implemented.
 
 Detailed execution plan: [Phase 1 SRS review implementation plan](PHASE_1_SRS_REVIEW_PLAN.md). The implementation is being delivered in small, independently reviewable chunks. Keep the SRS feature flag disabled by default throughout this phase.
 
-**Verified integration finding:** the A1 vocabulary asset already has stable IDs, articles, plural forms, English meanings, and approved German/English examples. The existing SRS query reads due rows joined to vocab_cache, but the current vocabulary repository did not enroll those A1 records into the cache or review schedule. Chunk 1 adds that bridge in the feature branch. Flutter CI #194 failed formatting in the repository and test files; #195–#197 flagged the test file. CI #198 passed formatting and dependency installation, then failed static analysis because `package:sqflite/sqflite.dart` duplicated exports already provided by `sqflite_common_ffi.dart`. The redundant import is removed. Tests and builds remain unverified for this branch. See PHASE_1_SRS_REVIEW_PLAN.md for implementation details.
+**Verified integration finding:** the A1 vocabulary asset already has stable IDs, articles, plural forms, English meanings, and approved German/English examples. The existing SRS query reads due rows joined to vocab_cache, but the current vocabulary repository did not enroll those A1 records into the cache or review schedule. Chunk 1 adds that bridge in the feature branch. Flutter CI #194 failed formatting in the repository and test files; #195–#197 flagged the test file. CI #198 passed formatting and dependency installation, then failed static analysis because `package:sqflite/sqflite.dart` duplicated exports already provided by `sqflite_common_ffi.dart`. The redundant import is removed. Flutter CI #199 then passed formatting, analysis, all Flutter tests, Android debug APK build/upload and Web build on the corrected branch head. This validates Chunk 1 only; the review UI is still not implemented. See PHASE_1_SRS_REVIEW_PLAN.md for implementation details.
 
 Build the first usable SRS experience on top of PR #30:
 1. **Chunk 0 — Plan and audit (complete):** inspect the roadmap, SRS service, SQLite schema, feature flags, routing, theme, Riverpod usage, A1 vocabulary repository/asset, and current tests. Record the integration gap and implementation design in docs/PHASE_1_SRS_REVIEW_PLAN.md.
@@ -370,3 +370,6 @@ A task is complete only when:
 
 
 **16 December 2026 validation update:** Flutter CI #198 passed dependency installation and Dart formatting, then failed static analysis for one `unnecessary_import` in `test/features/srs_review_repository_test.dart`. The test's `sqflite` import is redundant because `sqflite_common_ffi` exposes the required members. The redundant import is removed in the current branch correction; do not advance until fresh CI validates analysis, tests and builds.
+
+
+**16 December 2026 — SRS Chunk 1 validation passed:** Flutter CI #199 completed successfully on `1db02a6c8e51b1172b21b8e261cbc33b2c20ea88`. Dependency installation, Dart formatting, static analysis, Flutter tests, Android debug APK build/upload and Web build all passed. This closes Chunk 1's CI gate only; Phase 1 remains in progress and Chunk 2 (review session UI) is next. PR #31 remains a draft and has not been merged.

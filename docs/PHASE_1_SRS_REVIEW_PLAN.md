@@ -1,6 +1,6 @@
 # Phase 1 — SRS Vocabulary Review Implementation Plan
 
-**Status:** In progress — Chunk 0 complete; Chunk 1 implementation committed; formatting validation still blocked  
+**Status:** In progress — Chunk 0 complete; Chunk 1 implementation and CI validation complete (Flutter CI #199 passed)  
 **Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
 **Target branch:** feat/srs-review-ui  
 **Baseline:** main commit 5a08b84ebadf627552008ac0b6ba49309d35ca58 (16 December 2026)
@@ -94,7 +94,7 @@ Exit criteria:
 
 ### Chunk 1 — Vocabulary-to-SRS connection
 
-**Status:** In progress — implementation and tests prepared in the branch.
+**Status:** Complete — implementation and tests are committed in the branch; Flutter CI #199 passed.
 
 Implementation:
 1. Add a focused SRS review repository/provider that depends on VocabularyRepository, SrsService and an injectable SQLite database.
@@ -220,6 +220,6 @@ Phase 1 is complete only when:
 - Required CI/build checks pass.
 - The master roadmap and README accurately record the merged status, tests and known limitations.
 
-**Validation note (16 December 2026):** Flutter CI #194–#197 failed formatting, but CI #198 passed formatting and dependency installation. Its static-analysis step found one `unnecessary_import`: `package:sqflite/sqflite.dart` was redundant because `sqflite_common_ffi.dart` supplied all referenced members. Tests and builds were skipped. The redundant import is removed in the current correction; fresh CI must verify analysis, tests and Android/Web builds.
+**Validation note (16 December 2026):** Flutter CI #194–#197 failed formatting. CI #198 passed formatting but failed static analysis because `package:sqflite/sqflite.dart` was redundant; tests and builds were skipped. The redundant import was removed in commit `1db02a6c8e51b1172b21b8e261cbc33b2c20ea88`. Flutter CI #199 then passed dependency installation, Dart formatting, static analysis, all Flutter tests, Android debug APK build/upload and Web build. Chunk 1's CI gate is complete.
 
-**Next action:** run and inspect fresh Flutter CI for the latest Chunk 1 correction. Do not start Chunk 2 until formatting, analysis, tests and required builds pass. After validation, update this plan, the master roadmap and README with exact results.
+**Next action:** begin Chunk 2 — implement the review session UI — in a separate commit/PR step, updating this plan, the master roadmap and README in the same commit. Keep PR #31 in draft until all Phase 1 acceptance criteria pass.
