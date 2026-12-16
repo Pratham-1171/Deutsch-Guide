@@ -90,7 +90,7 @@ Acceptance:
 - README links to this roadmap and reflects actual state.
 
 ### Phase 1 — Learner-facing vocabulary review
-**Status:** In progress — Chunk 0 complete; Chunk 1 implementation committed in feat/srs-review-ui; validation pending.
+**Status:** In progress — Chunk 0 complete; Chunk 1 implementation and test-harness refinement committed in feat/srs-review-ui; validation pending.
 
 Detailed execution plan: [Phase 1 SRS review implementation plan](PHASE_1_SRS_REVIEW_PLAN.md). The implementation is being delivered in small, independently reviewable chunks. Keep the SRS feature flag disabled by default throughout this phase.
 

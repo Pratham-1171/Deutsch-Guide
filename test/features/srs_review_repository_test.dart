@@ -155,26 +155,17 @@ void main() {
 
   test('catalog enrollment rolls back if schedule storage is unavailable',
       () async {
-    final brokenDatabase =
-        await databaseFactoryFfi.openDatabase(inMemoryDatabasePath);
-    await brokenDatabase.execute('''
-      CREATE TABLE vocab_cache (
-        word TEXT PRIMARY KEY,
-        payload TEXT NOT NULL,
-        cached_at TEXT NOT NULL
-      )
-    ''');
+    await database.execute('DROP TABLE vocab_review_schedule');
     final repository = SrsReviewRepository(
       vocabularyRepository: vocabularyRepository,
-      srsService: SrsService(database: brokenDatabase, enabled: true),
-      database: brokenDatabase,
+      srsService: srsService,
+      database: database,
     );
 
     await expectLater(
       repository.loadDueCards(now: DateTime.utc(2026, 12, 16)),
       throwsA(isA<DatabaseException>()),
     );
-    expect(await brokenDatabase.query('vocab_cache'), isEmpty);
-    await brokenDatabase.close();
+    expect(await database.query('vocab_cache'), isEmpty);
   });
 }

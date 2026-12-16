@@ -60,6 +60,8 @@ The roadmap explicitly adopts an online-first product model. A fully offline app
 
 - **16 December 2026 — SRS Chunk 1 implementation:** added a repository that enrolls existing reviewed A1 nouns into the SRS due queue using stable catalog IDs, approved fields and one SQLite transaction. Repeated initialization refreshes the catalog payload but preserves existing review schedules; SRS-disabled builds return before database work. Added tests for enrollment, payload round-trip, idempotency, disabled behavior, malformed data and rollback. No vocabulary asset or A1 lesson was changed. CI validation is pending; see docs/PHASE_1_SRS_REVIEW_PLAN.md.
 
+- **16 December 2026 — SRS Chunk 1 test refinement:** kept the transaction-rollback test on its fixture database connection so the test does not create a second in-memory database instance with an ambiguous lifetime. Application behavior and vocabulary data are unchanged; CI validation remains pending.
+
 ## README update log and maintenance rule
 
 Keep this log current with short, dated entries. **Every repository change, including a small bug fix, formatting correction, CI adjustment or documentation-only change, must update this README and [docs/ADVANCEMENT_ROADMAP.md](docs/ADVANCEMENT_ROADMAP.md) in the same PR/commit. Follow the roadmap before every task and update it at every implementation step.** Record what changed, the affected area, validation actually run, and any outstanding follow-up. Update the relevant phase/architecture document too when its scope changes. Never describe pending work as shipped or pending CI as passed.
