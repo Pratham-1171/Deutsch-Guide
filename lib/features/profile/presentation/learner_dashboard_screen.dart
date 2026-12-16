@@ -130,6 +130,16 @@ class _LearnerHome extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final learningAreas = [
+      ..._learningAreas,
+      if (FeatureFlags.showSrsReview)
+        (
+          'Vocabulary review',
+          'Practise words that are due for review.',
+          Icons.replay_outlined,
+          AppRoutes.review,
+        ),
+    ];
 
     return Scaffold(
       appBar: AppBar(
@@ -239,7 +249,7 @@ class _LearnerHome extends ConsumerWidget {
                       spacing: spacing,
                       runSpacing: spacing,
                       children: [
-                        for (final area in _learningAreas)
+                        for (final area in learningAreas)
                           SizedBox(
                             width: cardWidth,
                             child: Card(

@@ -1,6 +1,6 @@
 # Phase 1 — SRS Vocabulary Review Implementation Plan
 
-**Status:** In progress — Chunk 0 and Chunk 1 complete (Flutter CI #199 passed); Chunk 2 review UI implemented. CI #205 passed formatting/analysis but the primary widget test timed out after 10 minutes; CI #206 then failed Dart formatting only in the widget test file. The extra blank line was corrected; async-test revalidation remains pending.  
+**Status:** In progress — Chunks 0–2 complete and validated; Chunk 3 Android-only route/dashboard integration is implemented and awaiting CI. Flutter CI #209 (`49789608583`) passed formatting, analysis, tests, Android debug APK build/upload and Web build, including the previously timing-out widget test. Web/Windows database-factory compatibility remains a separate Phase 1 closure blocker.  
 **Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
 **Target branch:** feat/srs-review-ui  
 **Baseline:** main commit 5a08b84ebadf627552008ac0b6ba49309d35ca58 (16 December 2026)
@@ -129,7 +129,7 @@ Exit criteria:
 
 ### Chunk 2 — Review session UI
 
-**Status:** UI implementation complete; initial CI #202 failed at formatting only; formatting corrections committed and validation pending.
+**Status:** Complete — UI implementation and widget tests passed Flutter CI #209, including formatting, analysis, full test suite, Android debug APK build/upload and Web build.
 
 Implemented in the current branch:
 - Added a dedicated SrsReviewScreen widget without adding a route or dashboard entry yet.
@@ -161,7 +161,14 @@ UI rules:
 
 ### Chunk 3 — Android-only navigation and feature gating
 
-**Status:** Planned — Android-only implementation. Web and Windows database compatibility are explicitly excluded from this chunk and tracked as a separate prerequisite before Phase 1 closure.
+**Status:** Implemented in PR #31; CI pending — Android-only route/dashboard integration. Web and Windows database compatibility are explicitly excluded from this chunk and tracked as a separate prerequisite before Phase 1 closure.
+
+Implemented in this branch:
+- Added a dedicated `/review` route that is registered only when the SRS feature flag is enabled and the runtime platform is Android.
+- Added a Vocabulary review entry to both the no-Supabase demo dashboard and the Supabase-backed learner dashboard under the same gate.
+- Kept the existing `/vocabulary` placeholder, A1 lesson routes, authentication redirects and onboarding behavior unchanged.
+- Added pure platform-gate tests for flag-off, Android-enabled, Web and non-Android native platforms.
+- No Web or Windows SRS database support is claimed or added in this chunk.
 
 Implementation:
 1. Add a dedicated route such as /review; do not repurpose /vocabulary.
@@ -253,3 +260,8 @@ Phase 1 is complete only when:
 
 
 **16 December 2026 — CI #206 formatting failure:** Flutter CI #206 (`49789090437`) passed dependency installation and failed Dart formatting only in `test/features/srs_review_screen_test.dart`. Analysis, Flutter tests, Android APK and Web build were skipped. Removed an extra blank line between top-level declarations. This does not verify the `databaseFactoryFfiNoIsolate`/`tester.runAsync` timeout fix. Re-run CI and require the full Chunk 2 checks to pass before Chunk 3.
+
+
+**16 December 2026 — Chunk 2 validation passed:** Flutter CI #209 (`49789608583`) passed dependency installation, formatting, analysis, all Flutter tests, Android debug APK build/upload and Web build on head `e12d443e69fc8a7cd4ac171a10a30b63894f4808`. The SRS review widget test, including its async SQLite/asset loading path, passed. CI #208 was cancelled during Flutter setup and is superseded by #209.
+
+**16 December 2026 — Chunk 3 implementation:** added the feature-gated Android-only `/review` route and dashboard entry in both dashboard variants, with tests for platform eligibility. The route and entry require `FF_SRS=true`, native Android platform detection, and are hidden on Web, Windows and other platforms. Existing vocabulary placeholder and A1/auth flows remain unchanged. Validation is pending; keep PR #31 draft. Web/Windows database-factory compatibility is separate and blocks Phase 1 closure.
