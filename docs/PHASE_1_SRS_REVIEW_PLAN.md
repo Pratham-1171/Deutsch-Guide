@@ -1,6 +1,6 @@
 # Phase 1 — SRS Vocabulary Review Implementation Plan
 
-**Status:** In progress — Chunk 0 and Chunk 1 complete (Flutter CI #199 passed); Chunk 2 review UI implemented; formatting and analysis passed in CI #205, but the primary widget test timed out after 10 minutes. Supplied async-test patch applied; revalidation pending  
+**Status:** In progress — Chunk 0 and Chunk 1 complete (Flutter CI #199 passed); Chunk 2 review UI implemented. CI #205 passed formatting/analysis but the primary widget test timed out after 10 minutes; CI #206 then failed Dart formatting only in the widget test file. The extra blank line was corrected; async-test revalidation remains pending.  
 **Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
 **Target branch:** feat/srs-review-ui  
 **Baseline:** main commit 5a08b84ebadf627552008ac0b6ba49309d35ca58 (16 December 2026)
@@ -250,3 +250,6 @@ Phase 1 is complete only when:
 **16 December 2026 — SRS Chunk 2 widget-test timeout diagnosis and patch:** Flutter CI #205 (`49784678600`) passed dependency installation, Dart formatting and static analysis. The full test suite reported 53 passed and one failed: `shows A1 noun, checks answer and saves quality` timed out after 10 minutes; Android APK and Web builds were skipped. The supplied `srs-widget-test-fix.patch` is being applied to use `databaseFactoryFfiNoIsolate`, execute real asynchronous repository/SQLite work through `tester.runAsync`, and replace unbounded `pumpAndSettle` loading waits with a bounded `pumpUntil` helper. This targets test scheduling/isolate behavior only; it does not change production SRS logic or educational content. Fresh CI is required to verify the fix.
 
 **Chunk 3 scope decision (16 December 2026):** implement the route and dashboard entry for Android only, behind the existing default-off `FF_SRS` flag. Web and Windows SQLite/database-factory compatibility is a separate task and remains a Phase 1 closure blocker. Android-only validation does not complete Phase 1.
+
+
+**16 December 2026 — CI #206 formatting failure:** Flutter CI #206 (`49789090437`) passed dependency installation and failed Dart formatting only in `test/features/srs_review_screen_test.dart`. Analysis, Flutter tests, Android APK and Web build were skipped. Removed an extra blank line between top-level declarations. This does not verify the `databaseFactoryFfiNoIsolate`/`tester.runAsync` timeout fix. Re-run CI and require the full Chunk 2 checks to pass before Chunk 3.
