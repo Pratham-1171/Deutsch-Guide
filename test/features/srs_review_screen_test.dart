@@ -53,7 +53,6 @@ void main() {
     );
   }
 
-
   // Asset and database work needs real time, which testWidgets fakes. Let it
   // run, then rebuild, for a bounded time so a failure cannot hang CI.
   Future<void> pumpUntil(WidgetTester tester, Finder finder) async {
