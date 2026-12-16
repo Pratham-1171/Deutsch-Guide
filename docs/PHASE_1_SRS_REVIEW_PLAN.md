@@ -1,6 +1,6 @@
 # Phase 1 — SRS Vocabulary Review Implementation Plan
 
-**Status:** In progress — Chunk 0 complete; Chunk 1 next  
+**Status:** In progress — Chunk 0 complete; Chunk 1 implementation committed; formatting validation still blocked  
 **Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
 **Target branch:** feat/srs-review-ui  
 **Baseline:** main commit 5a08b84ebadf627552008ac0b6ba49309d35ca58 (16 December 2026)
@@ -220,6 +220,6 @@ Phase 1 is complete only when:
 - Required CI/build checks pass.
 - The master roadmap and README accurately record the merged status, tests and known limitations.
 
-**Validation note:** Flutter CI #194 passed dependency installation but failed the formatting gate; analysis, tests and builds were skipped. Formatter-required corrections are now committed in the branch and a fresh CI run is pending.
+**Validation note (16 December 2026):** Flutter CI #194 failed formatting in the repository and test files. CI #195 and #196 both passed dependency installation but still failed formatting in `test/features/srs_review_repository_test.dart`; analysis, tests, Android and Web builds were skipped. Shortening test names did not clear the formatter diff. The latest correction separates awaited SQLite query results from `.single` access. The formatter fix is not yet validated by CI.
 
-**Next action:** verify the fresh CI run for Chunk 1. After it is green, update this plan, the master roadmap and README, then start Chunk 2 (review session UI).
+**Next action:** run and inspect fresh Flutter CI for the latest Chunk 1 correction. Do not start Chunk 2 until formatting, analysis, tests and required builds pass. After validation, update this plan, the master roadmap and README with exact results.

@@ -50,7 +50,7 @@ The reference collection preserves vocabulary, grammar, verb/phrase data, pronun
 
 ## Upcoming plans
 
-The canonical, ordered product and engineering plan is [docs/ADVANCEMENT_ROADMAP.md](docs/ADVANCEMENT_ROADMAP.md). **All repository work must follow that file.** The current phase is the learner-facing SRS review UI, being delivered in chunks according to [docs/PHASE_1_SRS_REVIEW_PLAN.md](docs/PHASE_1_SRS_REVIEW_PLAN.md). The initial code audit found that the A1 catalog was complete enough for review cards but not connected to the SRS queue. Chunk 1 now adds an idempotent catalog-to-cache/schedule bridge in the feature branch, with repository tests; CI validation is pending. The UI is not yet built. Do not combine this phase with archive vocabulary imports or progress-sync work.
+The canonical, ordered product and engineering plan is [docs/ADVANCEMENT_ROADMAP.md](docs/ADVANCEMENT_ROADMAP.md). **All repository work must follow that file.** The current phase is the learner-facing SRS review UI, being delivered in chunks according to [docs/PHASE_1_SRS_REVIEW_PLAN.md](docs/PHASE_1_SRS_REVIEW_PLAN.md). The initial code audit found that the A1 catalog was complete enough for review cards but not connected to the SRS queue. Chunk 1 adds an idempotent catalog-to-cache/schedule bridge in the feature branch, with repository tests. Flutter CI #194–#196 have failed at the Dart formatting gate; analysis, tests and builds have not yet run for this branch. The review UI is not yet built. Do not combine this phase with archive vocabulary imports or progress-sync work.
 
 The roadmap explicitly adopts an online-first product model. A fully offline app run is not a planned deliverable. Local SQLite/cache remains only where it supports defined workflows such as the current SRS schedule, responsiveness or retry handling. Supabase is the source of truth for account-backed progress and cross-device synchronization.
 
@@ -65,6 +65,8 @@ The roadmap explicitly adopts an online-first product model. A fully offline app
 - **16 December 2026 — SRS Chunk 1 formatting correction:** Flutter CI #194 installed dependencies successfully but failed the Dart formatting gate in `srs_review_repository.dart` and `srs_review_repository_test.dart`; analysis, tests and builds were skipped. Applied formatter-required wrapping corrections in those two files. The updated PR head is awaiting a fresh CI result; no runtime behavior changed.
 
 - **16 December 2026 — SRS Chunk 1 second formatting attempt:** Flutter CI #195 passed dependency installation and formatter-checked the branch, but the test file still required a Dart formatter change. The production repository file was no longer flagged. Shortened three test descriptions to keep their test declarations on one line. Analysis, tests and builds remain unrun until formatting passes.
+
+- **16 December 2026 — SRS Chunk 1 third formatting failure and correction:** Flutter CI #196 again passed dependency installation but failed the Dart formatting gate on `test/features/srs_review_repository_test.dart`; analysis, tests, Android and Web builds were skipped. The previous test-name shortening did not fix the formatter discrepancy. Reworked the two awaited schedule lookups to store query results before reading `.single`, avoiding the formatter-sensitive chained expression. A new CI run is pending; no application behaviour or learning content changed.
 
 ## README update log and maintenance rule
 

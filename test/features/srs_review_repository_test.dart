@@ -94,22 +94,24 @@ void main() {
       now: now,
     );
 
-    final before = (await database.query(
+    final beforeRows = await database.query(
       'vocab_review_schedule',
       where: 'word_id = ?',
       whereArgs: ['noun.family'],
       limit: 1,
-    )).single;
+    );
+    final before = beforeRows.single;
 
     final cards = await repository.loadDueCards(
       now: now.add(const Duration(days: 1)),
     );
-    final after = (await database.query(
+    final afterRows = await database.query(
       'vocab_review_schedule',
       where: 'word_id = ?',
       whereArgs: ['noun.family'],
       limit: 1,
-    )).single;
+    );
+    final after = afterRows.single;
 
     expect(after['leitner_box'], before['leitner_box']);
     expect(after['interval_days'], before['interval_days']);
