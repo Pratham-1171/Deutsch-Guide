@@ -5,7 +5,6 @@ import 'package:deutsch_guide/core/services/srs_service.dart';
 import 'package:deutsch_guide/features/vocabulary/data/srs_review_repository.dart';
 import 'package:deutsch_guide/features/vocabulary/data/vocabulary_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {

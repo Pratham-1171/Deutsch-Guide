@@ -220,6 +220,6 @@ Phase 1 is complete only when:
 - Required CI/build checks pass.
 - The master roadmap and README accurately record the merged status, tests and known limitations.
 
-**Validation note (16 December 2026):** Flutter CI #194 failed formatting in the repository and test files. CI #195, #196 and #197 passed setup/dependency installation but still failed formatting in `test/features/srs_review_repository_test.dart`; analysis, tests, Android and Web builds were skipped. Shortening test names and separating awaited SQLite queries from `.single` access did not clear the formatter diff. Inspection isolated a split method chain in the malformed-payload fixture; the timestamp is now computed before map insertion. This correction is not yet validated by CI.
+**Validation note (16 December 2026):** Flutter CI #194–#197 failed formatting, but CI #198 passed formatting and dependency installation. Its static-analysis step found one `unnecessary_import`: `package:sqflite/sqflite.dart` was redundant because `sqflite_common_ffi.dart` supplied all referenced members. Tests and builds were skipped. The redundant import is removed in the current correction; fresh CI must verify analysis, tests and Android/Web builds.
 
 **Next action:** run and inspect fresh Flutter CI for the latest Chunk 1 correction. Do not start Chunk 2 until formatting, analysis, tests and required builds pass. After validation, update this plan, the master roadmap and README with exact results.

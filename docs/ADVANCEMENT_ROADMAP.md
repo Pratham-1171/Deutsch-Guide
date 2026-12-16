@@ -90,11 +90,11 @@ Acceptance:
 - README links to this roadmap and reflects actual state.
 
 ### Phase 1 — Learner-facing vocabulary review
-**Status:** In progress — Chunk 0 complete; Chunk 1 implementation committed in `feat/srs-review-ui`. Flutter CI #194–#197 all failed at the Dart formatting gate. #194 flagged the repository and test files; #195–#197 flagged only the test file. Simplifying test descriptions and separating awaited query results from `.single` access did not remove the formatter discrepancy. Inspection isolated a remaining split method chain in the malformed-payload test fixture; that timestamp is now computed before the map insertion. Fresh validation is pending.
+**Status:** In progress — Chunk 0 complete; Chunk 1 implementation committed in `feat/srs-review-ui`. Flutter CI #194–#197 failed formatting; CI #198 passed formatting and dependency installation but failed static analysis on one unnecessary `sqflite` import in the new test file. Tests and builds were skipped. The redundant import is removed in the latest correction; fresh validation is pending.
 
 Detailed execution plan: [Phase 1 SRS review implementation plan](PHASE_1_SRS_REVIEW_PLAN.md). The implementation is being delivered in small, independently reviewable chunks. Keep the SRS feature flag disabled by default throughout this phase.
 
-**Verified integration finding:** the A1 vocabulary asset already has stable IDs, articles, plural forms, English meanings, and approved German/English examples. The existing SRS query reads due rows joined to vocab_cache, but the current vocabulary repository did not enroll those A1 records into the cache or review schedule. Chunk 1 adds that bridge in the feature branch. Flutter CI #194 failed on formatting in the repository and test files; #195–#197 then flagged only the test file. Simplifying test descriptions and separating awaited query results from `.single` access were insufficient. Inspection identified a split method chain in the malformed-payload test fixture; it now uses a precomputed timestamp. Analysis, tests and builds have not yet run for this branch. See PHASE_1_SRS_REVIEW_PLAN.md for implementation details.
+**Verified integration finding:** the A1 vocabulary asset already has stable IDs, articles, plural forms, English meanings, and approved German/English examples. The existing SRS query reads due rows joined to vocab_cache, but the current vocabulary repository did not enroll those A1 records into the cache or review schedule. Chunk 1 adds that bridge in the feature branch. Flutter CI #194 failed formatting in the repository and test files; #195–#197 flagged the test file. CI #198 passed formatting and dependency installation, then failed static analysis because `package:sqflite/sqflite.dart` duplicated exports already provided by `sqflite_common_ffi.dart`. The redundant import is removed. Tests and builds remain unverified for this branch. See PHASE_1_SRS_REVIEW_PLAN.md for implementation details.
 
 Build the first usable SRS experience on top of PR #30:
 1. **Chunk 0 — Plan and audit (complete):** inspect the roadmap, SRS service, SQLite schema, feature flags, routing, theme, Riverpod usage, A1 vocabulary repository/asset, and current tests. Record the integration gap and implementation design in docs/PHASE_1_SRS_REVIEW_PLAN.md.
@@ -367,3 +367,6 @@ A task is complete only when:
 - The final report states what changed, what was validated, what remains, and the next roadmap item.
 
 **Never treat a plan, skeleton, placeholder, connectivity check, local database table or passing unit test as proof that an end-to-end feature is complete.**
+
+
+**16 December 2026 validation update:** Flutter CI #198 passed dependency installation and Dart formatting, then failed static analysis for one `unnecessary_import` in `test/features/srs_review_repository_test.dart`. The test's `sqflite` import is redundant because `sqflite_common_ffi` exposes the required members. The redundant import is removed in the current branch correction; do not advance until fresh CI validates analysis, tests and builds.
