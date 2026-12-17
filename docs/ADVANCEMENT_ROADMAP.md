@@ -1,6 +1,6 @@
 # Deutsch Guide — Master Product & Engineering Roadmap
 
-**Last updated:** 16 December 2026  
+**Last updated:** 17 December 2026  
 **Canonical branch:** `main`  
 **Status baseline:** PR #27, #29 and #30 merged; PR #30 merge commit `ff6d6202583ee0e07398dee836c4f6e24375ac8f`.  
 **Owner direction:** Online-first application. Do not spend roadmap effort on running or validating the app as a fully offline application.
@@ -90,7 +90,7 @@ Acceptance:
 - README links to this roadmap and reflects actual state.
 
 ### Phase 1 — Learner-facing vocabulary review
-**Status:** In progress — Chunks 0–3 complete and validated in draft PR #31. Chunk 3 passed Flutter CI #49960824199 (`49960824199`) on commit `8387b3a29a40b468fb9ad532991bd0cc4b5b782a`: dependency installation, Dart formatting, static analysis, full Flutter tests, Android debug APK build/upload and Web build all passed. The earlier CI #210 formatting-only failure was corrected and superseded. Web/Windows database-factory compatibility remains a separate Phase 1 closure blocker.
+**Status:** In progress — Chunks 0–3 validated; Chunk 4 implementation added to draft PR #31 and awaiting CI. Chunk 3 passed Flutter CI #49960824199 (`49960824199`) on commit `8387b3a29a40b468fb9ad532991bd0cc4b5b782a`: dependency installation, Dart formatting, static analysis, full Flutter tests, Android debug APK build/upload and Web build all passed. The earlier CI #210 formatting-only failure was corrected and superseded. Web/Windows database-factory compatibility remains a separate Phase 1 closure blocker.
 
 Detailed execution plan: [Phase 1 SRS review implementation plan](PHASE_1_SRS_REVIEW_PLAN.md). The implementation is being delivered in small, independently reviewable chunks. Keep the SRS feature flag disabled by default throughout this phase.
 
@@ -101,7 +101,7 @@ Build the first usable SRS experience on top of PR #30:
 2. **Chunk 1 — Vocabulary-to-SRS connection (implemented and validated by CI #199):** load the existing reviewed A1 catalog; cache each record under its stable vocabulary ID; enroll previously unseen records in the local due queue exactly once; deserialize only the approved article, lemma, plural, English meaning and example fields. Repeated screen visits must not reset reviewed schedules.
 3. **Chunk 2 — Review session UI (implemented and validated by Flutter CI #209):** show the German noun with its nominative article, capture an English answer, use the existing exact-match grader, reveal feedback/meaning/example, then offer Again / Hard / Good / Easy. Persist only through SrsService.recordReview.
 4. **Chunk 3 — Navigation and feature gate (Android-only implementation; validated by Flutter CI #49960824199):** add a dedicated `/review` route and dashboard entry only when FF_SRS is enabled and the runtime platform is Android. Keep Web and Windows excluded from this chunk. The route must not replace or alter the existing vocabulary placeholder or A1 lesson flow while the flag is off.
-5. **Chunk 4 — Session completion and regression validation:** show due count, current/total progress, empty queue and completed session; verify schedule persistence, next-item progression, and existing A1/dashboard navigation.
+5. **Chunk 4 — Session completion and regression validation (implementation added; validation pending):** show due count, current/total progress, empty queue and completed session; verify schedule persistence, next-item progression, and existing A1/dashboard navigation. Current patch adds loading/error/retry/empty/wrong-answer/save-failure/completion/refresh tests and a route/dashboard feature-gate test run by CI both with default SRS and `FF_SRS=true`.
 6. **Content contract:** use only the already-bundled, reviewed A1 noun records with stable IDs. meaningEn is the only accepted answer in this phase; do not generate synonyms, translate content, or infer answers. The authored bilingual example is displayed only after the answer is revealed.
 7. **Scope boundary:** no archive imports, new vocabulary, semantic grading, Leitner algorithm changes, cloud sync, teacher assignment, progress analytics or full offline-app execution. Keep FF_SRS disabled by default for all builds.
 
@@ -400,3 +400,5 @@ A task is complete only when:
 
 
 **16 December 2026 — SRS Chunk 3 CI #210 formatting failure and correction:** Flutter CI #210 (`49790731221`) checked out PR #31 merge commit `9b3f9857c6b4cfebfc47bdf8fe61526b566b6212`. Dependency installation passed; Dart formatting failed only because `lib/core/routing/app_router.dart` needed the conditional dashboard tuple kept on one formatted line. Static analysis, Flutter tests, Android APK and Web build were skipped. Applied the formatter-only correction; no routing behavior or learning content was changed. Re-run CI #210-equivalent validation on the updated PR head before declaring Chunk 3 validated. PR #31 remains draft and unmerged. Web/Windows database-factory compatibility remains a separate Phase 1 closure blocker.
+
+**17 December 2026 — Chunk 4 implementation:** added session-state regression tests for loading, load error/retry, empty queue, wrong-answer feedback, save failure, completion and refresh. Added a route/dashboard feature-gate test and a CI step that reruns navigation tests with `FF_SRS=true`. Fixed the review screen so refresh resets the reviewed count, reveal state and answer field, and completion text uses singular “word” for one reviewed card. Validation is pending. Android device verification and Web/Windows database support remain open; PR #31 stays draft and Phase 1 remains open.

@@ -65,6 +65,9 @@ jobs:
       - name: Run tests
         run: flutter test
 
+      - name: Run navigation tests with SRS enabled
+        run: flutter test test/core/routing --dart-define=FF_SRS=true
+
       - name: Build Android debug APK
         if: hashFiles('android/app/build.gradle.kts') != ''
         run: flutter build apk --debug

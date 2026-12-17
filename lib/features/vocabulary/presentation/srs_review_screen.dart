@@ -46,6 +46,9 @@ class _SrsReviewScreenState extends ConsumerState<SrsReviewScreen> {
       setState(() {
         _cards = cards;
         _total = cards.length;
+        _completed = 0;
+        _revealed = false;
+        _answer.clear();
         _loading = false;
       });
     } catch (_) {
@@ -139,7 +142,8 @@ class _SrsReviewScreenState extends ConsumerState<SrsReviewScreen> {
         title: _total == 0 ? 'No cards due' : 'Review complete',
         message: _total == 0
             ? 'You are all caught up. Check back when more words are due.'
-            : 'You reviewed $_completed words. Great work!',
+            : 'You reviewed $_completed ${_completed == 1 ? 'word' : 'words'}. '
+                'Great work!',
         action: TextButton(
           onPressed: _load,
           child: const Text('Refresh due cards'),

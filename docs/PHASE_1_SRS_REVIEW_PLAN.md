@@ -180,7 +180,7 @@ Implementation:
 
 ### Chunk 4 — Completion, integration and regression validation
 
-**Status:** Next implementation chunk; start only after the Chunk 3 validation recorded above.
+**Status:** Implementation added to PR #31; validation pending.
 
 Implementation:
 1. Show the completed-session state once the loaded due queue is exhausted.
@@ -271,3 +271,6 @@ Phase 1 is complete only when:
 
 
 **Validation note (17 December 2026):** Flutter CI #49960824199 (`49960824199`) on commit `8387b3a29a40b468fb9ad532991bd0cc4b5b782a` completed successfully. Dependency installation, Dart formatting, static analysis, full Flutter tests, Android debug APK build/upload and Web build all passed. No configured steps were skipped. This supersedes the formatting-only failure in CI #210. This is Android-only route/dashboard validation; it does not resolve Web/Windows database compatibility or close Phase 1.
+
+
+**17 December 2026 — Chunk 4 implementation:** added session-state tests for loading, load error and retry, empty queue, wrong-answer feedback, save failure, completion and refresh. Added a route/demo-dashboard gate test, and CI now repeats routing tests with `FF_SRS=true`. Fixed two completion defects: refreshing retained the previous session's reviewed count, and a one-card session displayed the plural “words”. Validation is pending. Android device verification and Web/Windows database compatibility remain open; keep PR #31 draft.
