@@ -1,6 +1,6 @@
 # Phase 1 — SRS Vocabulary Review Implementation Plan
 
-**Status:** In progress — Chunks 0–2 complete and validated; Chunk 3 Android-only route/dashboard integration is implemented. Flutter CI #210 (`49790731221`) passed dependency installation but failed Dart formatting only in `lib/core/routing/app_router.dart`; analysis, tests and builds were skipped. A formatting-only correction is committed and fresh validation is pending. Web/Windows database-factory compatibility remains a separate Phase 1 closure blocker.  
+**Status:** In progress — Chunks 0–3 complete and validated in draft PR #31. Chunk 3 passed Flutter CI #49960824199 (`49960824199`) on commit `8387b3a29a40b468fb9ad532991bd0cc4b5b782a`: dependency installation, Dart formatting, static analysis, full Flutter tests, Android debug APK build/upload and Web build all passed. CI #210's formatting-only failure was corrected and superseded. Web/Windows database-factory compatibility remains a separate Phase 1 closure blocker.  
 **Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
 **Target branch:** feat/srs-review-ui  
 **Baseline:** main commit 5a08b84ebadf627552008ac0b6ba49309d35ca58 (16 December 2026)
@@ -161,7 +161,7 @@ UI rules:
 
 ### Chunk 3 — Android-only navigation and feature gating
 
-**Status:** Implemented in PR #31; CI pending — Android-only route/dashboard integration. Web and Windows database compatibility are explicitly excluded from this chunk and tracked as a separate prerequisite before Phase 1 closure.
+**Status:** Complete and validated by Flutter CI #49960824199 — Android-only route/dashboard integration. Web and Windows database compatibility are explicitly excluded from this chunk and remain a separate prerequisite before Phase 1 closure.
 
 Implemented in this branch:
 - Added a dedicated `/review` route that is registered only when the SRS feature flag is enabled and the runtime platform is Android.
@@ -180,7 +180,7 @@ Implementation:
 
 ### Chunk 4 — Completion, integration and regression validation
 
-**Status:** Planned.
+**Status:** Next implementation chunk; start only after the Chunk 3 validation recorded above.
 
 Implementation:
 1. Show the completed-session state once the loaded due queue is exhausted.
@@ -268,3 +268,6 @@ Phase 1 is complete only when:
 
 
 **16 December 2026 — CI #210 formatting failure and correction:** Flutter CI #210 (`49790731221`) checked out PR #31 merge commit `9b3f9857c6b4cfebfc47bdf8fe61526b566b6212`. Dependency installation passed; Dart formatting failed only in `lib/core/routing/app_router.dart`, where the conditional dashboard tuple needed formatter reflow. Analysis, Flutter tests, Android APK and Web build were skipped. Applied the formatting-only correction; behavior and educational content are unchanged. Fresh CI is required before Chunk 3 can be marked validated. PR #31 remains draft. Web/Windows database-factory compatibility remains a separate Phase 1 closure blocker.
+
+
+**Validation note (17 December 2026):** Flutter CI #49960824199 (`49960824199`) on commit `8387b3a29a40b468fb9ad532991bd0cc4b5b782a` completed successfully. Dependency installation, Dart formatting, static analysis, full Flutter tests, Android debug APK build/upload and Web build all passed. No configured steps were skipped. This supersedes the formatting-only failure in CI #210. This is Android-only route/dashboard validation; it does not resolve Web/Windows database compatibility or close Phase 1.
