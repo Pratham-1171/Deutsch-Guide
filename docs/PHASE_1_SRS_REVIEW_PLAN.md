@@ -1,6 +1,6 @@
 # Phase 1 — SRS Vocabulary Review Implementation Plan
 
-**Status:** In progress — Chunks 0–3 complete and validated in draft PR #31. Chunk 3 passed Flutter CI #49960824199 (`49960824199`) on commit `8387b3a29a40b468fb9ad532991bd0cc4b5b782a`: dependency installation, Dart formatting, static analysis, full Flutter tests, Android debug APK build/upload and Web build all passed. CI #210's formatting-only failure was corrected and superseded. Web/Windows database-factory compatibility remains a separate Phase 1 closure blocker.  
+**Status:** In progress — Chunks 0–4 validated by Flutter CI #214 (`49973152822`) on head `7a9a09db88eae591f049591809cf6c55ecba4f4e`. The additional Web/Windows database-factory extension is implemented in draft PR #31 and awaits CI, lockfile regeneration and manual platform persistence checks. Web SQLite support is experimental.  
 **Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
 **Target branch:** feat/srs-review-ui  
 **Baseline:** main commit 5a08b84ebadf627552008ac0b6ba49309d35ca58 (16 December 2026)
@@ -277,3 +277,10 @@ Phase 1 is complete only when:
 
 
 **17 December 2026 — Chunk 4 validation and signed-in dashboard test:** Flutter CI #212 (`49972059296`) passed on head `b55aec0c3d86f5af98d5561a88758b6dd13e6c26`: dependency installation, formatting, analysis, all Flutter tests, routing tests with `FF_SRS=true`, Android debug APK build/upload and Web build all passed, with no configured steps skipped. Added a dedicated signed-in learner-dashboard test for the SRS tile gate; this additional test still requires CI validation. This does not resolve Android device verification or Web/Windows database compatibility, and Phase 1 remains open. PR #31 remains draft and unmerged.
+
+
+**17 December 2026 — Signed-in dashboard regression validation:** Flutter CI #214 (`49973152822`) passed on head `7a9a09db88eae591f049591809cf6c55ecba4f4e`, including formatting, analysis, all Flutter tests, the additional `FF_SRS=true` routing suite, Android debug APK build/upload and Web build. The signed-in learner-dashboard feature-gate test is validated.
+
+**17 December 2026 — Web/Windows storage extension (implementation pending CI):** the review feature gate now allows Android, Web and Windows when `FF_SRS=true`. A conditional database-factory selector keeps the native sqflite factory on Android/iOS/macOS, initializes `sqflite_common_ffi` on Windows and stores its database under `LOCALAPPDATA/deutsch_guide`, and selects `databaseFactoryFfiWeb` on Web (IndexedDB/shared worker). Added `sqflite_common_ffi_web` and promoted `sqflite_common_ffi` to a runtime dependency. Added Web worker/WASM setup to CI and platform-scaffold workflows, plus a Windows debug build job with SRS enabled. The SDK minimum is now Dart 3.12.0 to match the selected Web package. Before local Web builds, run `dart run sqflite_common_ffi_web:setup --force`.
+
+**Remaining Phase 1 validation:** regenerate and commit `pubspec.lock`; pass Flutter CI including SRS-enabled Web and Windows builds; run a real review session and verify its schedule survives reload on Android, Web and Windows; confirm the browser worker/WASM assets are served correctly. Do not describe Web persistence as fully production-ready solely from a build: the package documents Web support as experimental. Full offline app execution, cloud sync and Linux/iOS/macOS SRS are out of scope. Keep PR #31 draft and unmerged until the acceptance criteria are met.
