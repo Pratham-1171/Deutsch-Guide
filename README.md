@@ -313,3 +313,6 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE).
 
 
 - **17 December 2026 — SRS Chunk 4 implementation:** added session-state tests for loading, load error/retry, empty queue, wrong-answer feedback, save failure, completion and refresh. Added a route/dashboard feature-gate test and a CI step that runs routing tests with `FF_SRS=true`. Fixed refresh to reset the reviewed count/reveal/answer state and corrected singular completion wording. Validation is pending. Android device verification and Web/Windows database compatibility remain open; PR #31 remains draft.
+
+
+- **17 December 2026 — Chunk 4 validated; signed-in dashboard test added:** Flutter CI #212 (`49972059296`) passed on `b55aec0c3d86f5af98d5561a88758b6dd13e6c26`, including formatting, analysis, full Flutter tests, the `FF_SRS=true` routing suite, Android debug APK build/upload and Web build. Added a signed-in learner-dashboard feature-gate regression test; validation of this new test is pending. Android device verification and Web/Windows database compatibility remain open; PR #31 remains draft and unmerged.
