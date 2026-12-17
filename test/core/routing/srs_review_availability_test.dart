@@ -3,58 +3,41 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  group('Android-only SRS navigation gate', () {
-    test('stays hidden when the SRS feature flag is disabled', () {
-      expect(
-        isSrsReviewAvailable(
-          enabled: false,
-          isWeb: false,
-          platform: TargetPlatform.android,
-        ),
-        isFalse,
-      );
-    });
+  bool available(
+    TargetPlatform platform, {
+    bool enabled = true,
+    bool isWeb = false,
+  }) {
+    return isSrsReviewAvailable(
+      enabled: enabled,
+      isWeb: isWeb,
+      platform: platform,
+    );
+  }
 
-    test('is available on Android only when explicitly enabled', () {
-      expect(
-        isSrsReviewAvailable(
-          enabled: true,
-          isWeb: false,
-          platform: TargetPlatform.android,
-        ),
-        isTrue,
-      );
-    });
+  test('stays hidden when the SRS feature flag is disabled', () {
+    for (final platform in TargetPlatform.values) {
+      expect(available(platform, enabled: false), isFalse);
+      expect(available(platform, enabled: false, isWeb: true), isFalse);
+    }
+  });
 
-    test('remains hidden on Web even when Android flag is enabled', () {
-      expect(
-        isSrsReviewAvailable(
-          enabled: true,
-          isWeb: true,
-          platform: TargetPlatform.android,
-        ),
-        isFalse,
-      );
-    });
+  test('is available on Android, Windows and Web when enabled', () {
+    expect(available(TargetPlatform.android), isTrue);
+    expect(available(TargetPlatform.windows), isTrue);
+    for (final platform in TargetPlatform.values) {
+      expect(available(platform, isWeb: true), isTrue);
+    }
+  });
 
-    test('remains hidden on non-Android native platforms', () {
-      for (final platform in [
-        TargetPlatform.iOS,
-        TargetPlatform.linux,
-        TargetPlatform.macOS,
-        TargetPlatform.windows,
-        TargetPlatform.fuchsia,
-      ]) {
-        expect(
-          isSrsReviewAvailable(
-            enabled: true,
-            isWeb: false,
-            platform: platform,
-          ),
-          isFalse,
-          reason: '$platform must not expose the Android-only SRS route',
-        );
-      }
-    });
+  test('remains hidden on platforms without configured storage', () {
+    for (final platform in [
+      TargetPlatform.iOS,
+      TargetPlatform.linux,
+      TargetPlatform.macOS,
+      TargetPlatform.fuchsia,
+    ]) {
+      expect(available(platform), isFalse, reason: '$platform');
+    }
   });
 }
