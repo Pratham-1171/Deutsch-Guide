@@ -274,3 +274,6 @@ Phase 1 is complete only when:
 
 
 **17 December 2026 — Chunk 4 implementation:** added session-state tests for loading, load error and retry, empty queue, wrong-answer feedback, save failure, completion and refresh. Added a route/demo-dashboard gate test, and CI now repeats routing tests with `FF_SRS=true`. Fixed two completion defects: refreshing retained the previous session's reviewed count, and a one-card session displayed the plural “words”. Validation is pending. Android device verification and Web/Windows database compatibility remain open; keep PR #31 draft.
+
+
+**17 December 2026 — Chunk 4 validation and signed-in dashboard test:** Flutter CI #212 (`49972059296`) passed on head `b55aec0c3d86f5af98d5561a88758b6dd13e6c26`: dependency installation, formatting, analysis, all Flutter tests, routing tests with `FF_SRS=true`, Android debug APK build/upload and Web build all passed, with no configured steps skipped. Added a dedicated signed-in learner-dashboard test for the SRS tile gate; this additional test still requires CI validation. This does not resolve Android device verification or Web/Windows database compatibility, and Phase 1 remains open. PR #31 remains draft and unmerged.
