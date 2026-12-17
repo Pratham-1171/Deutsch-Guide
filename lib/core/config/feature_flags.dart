@@ -14,7 +14,8 @@ class FeatureFlags {
   static const bool enableSRS =
       bool.fromEnvironment('FF_SRS', defaultValue: false);
 
-  /// SRS navigation is deliberately restricted to Android for this phase.
+  /// SRS review is offered where local database storage is configured:
+  /// Android, Web and Windows.
   static bool get showSrsReview => isSrsReviewAvailable(
         enabled: enableSRS,
         isWeb: kIsWeb,
@@ -22,11 +23,14 @@ class FeatureFlags {
       );
 }
 
-/// Pure platform gate so the Android-only policy can be regression-tested.
+/// Pure platform gate so the supported-platform policy can be tested.
 bool isSrsReviewAvailable({
   required bool enabled,
   required bool isWeb,
   required TargetPlatform platform,
 }) {
-  return enabled && !isWeb && platform == TargetPlatform.android;
+  return enabled &&
+      (isWeb ||
+          platform == TargetPlatform.android ||
+          platform == TargetPlatform.windows);
 }
