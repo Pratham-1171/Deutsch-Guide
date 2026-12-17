@@ -4,9 +4,11 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
 import 'core/config/env_config.dart';
+import 'core/database/database_factory_setup.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await configureDatabaseFactory();
 
   // Load non-secret client configuration before initializing Supabase.
   // Missing/empty config keeps the existing local demo mode available.
