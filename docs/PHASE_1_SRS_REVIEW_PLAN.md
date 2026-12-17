@@ -1,6 +1,6 @@
 # Phase 1 — SRS Vocabulary Review Implementation Plan
 
-**Status:** In progress — Chunks 0–2 complete and validated; Chunk 3 Android-only route/dashboard integration is implemented and awaiting CI. Flutter CI #209 (`49789608583`) passed formatting, analysis, tests, Android debug APK build/upload and Web build, including the previously timing-out widget test. Web/Windows database-factory compatibility remains a separate Phase 1 closure blocker.  
+**Status:** In progress — Chunks 0–2 complete and validated; Chunk 3 Android-only route/dashboard integration is implemented. Flutter CI #210 (`49790731221`) passed dependency installation but failed Dart formatting only in `lib/core/routing/app_router.dart`; analysis, tests and builds were skipped. A formatting-only correction is committed and fresh validation is pending. Web/Windows database-factory compatibility remains a separate Phase 1 closure blocker.  
 **Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
 **Target branch:** feat/srs-review-ui  
 **Baseline:** main commit 5a08b84ebadf627552008ac0b6ba49309d35ca58 (16 December 2026)
@@ -265,3 +265,6 @@ Phase 1 is complete only when:
 **16 December 2026 — Chunk 2 validation passed:** Flutter CI #209 (`49789608583`) passed dependency installation, formatting, analysis, all Flutter tests, Android debug APK build/upload and Web build on head `e12d443e69fc8a7cd4ac171a10a30b63894f4808`. The SRS review widget test, including its async SQLite/asset loading path, passed. CI #208 was cancelled during Flutter setup and is superseded by #209.
 
 **16 December 2026 — Chunk 3 implementation:** added the feature-gated Android-only `/review` route and dashboard entry in both dashboard variants, with tests for platform eligibility. The route and entry require `FF_SRS=true`, native Android platform detection, and are hidden on Web, Windows and other platforms. Existing vocabulary placeholder and A1/auth flows remain unchanged. Validation is pending; keep PR #31 draft. Web/Windows database-factory compatibility is separate and blocks Phase 1 closure.
+
+
+**16 December 2026 — CI #210 formatting failure and correction:** Flutter CI #210 (`49790731221`) checked out PR #31 merge commit `9b3f9857c6b4cfebfc47bdf8fe61526b566b6212`. Dependency installation passed; Dart formatting failed only in `lib/core/routing/app_router.dart`, where the conditional dashboard tuple needed formatter reflow. Analysis, Flutter tests, Android APK and Web build were skipped. Applied the formatting-only correction; behavior and educational content are unchanged. Fresh CI is required before Chunk 3 can be marked validated. PR #31 remains draft. Web/Windows database-factory compatibility remains a separate Phase 1 closure blocker.

@@ -201,8 +201,7 @@ class _DemoDashboardScreen extends ConsumerWidget {
     final entries = <(String, AppRoute)>[
       ('Grammar', AppRoutes.grammar),
       ('Vocabulary', AppRoutes.vocabulary),
-      if (FeatureFlags.showSrsReview)
-        ('Vocabulary review', AppRoutes.review),
+      if (FeatureFlags.showSrsReview) ('Vocabulary review', AppRoutes.review),
       ('Dictionary', AppRoutes.dictionary),
       ('Verbs', AppRoutes.verbs),
       ('Reading', AppRoutes.reading),
