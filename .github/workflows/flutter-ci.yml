@@ -81,6 +81,37 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Build Web
+      - name: Set up SQLite for Web
         if: hashFiles('web/index.html') != ''
-        run: flutter build web
+        run: dart run sqflite_common_ffi_web:setup --force
+
+      - name: Build Web with SRS enabled
+        if: hashFiles('web/index.html') != ''
+        run: flutter build web --dart-define=FF_SRS=true
+
+  build_windows:
+    name: Build Windows
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+          cache: false
+
+      - name: Prepare local environment files
+        run: |
+          Copy-Item .env.example config.env
+          Copy-Item .env.dev.example .env.dev
+          Copy-Item .env.prod.example .env.prod
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Windows with SRS enabled
+        run: flutter build windows --debug --dart-define=FF_SRS=true
