@@ -316,3 +316,8 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE).
 
 
 - **17 December 2026 — Chunk 4 validated; signed-in dashboard test added:** Flutter CI #212 (`49972059296`) passed on `b55aec0c3d86f5af98d5561a88758b6dd13e6c26`, including formatting, analysis, full Flutter tests, the `FF_SRS=true` routing suite, Android debug APK build/upload and Web build. Added a signed-in learner-dashboard feature-gate regression test; validation of this new test is pending. Android device verification and Web/Windows database compatibility remain open; PR #31 remains draft and unmerged.
+
+
+- **17 December 2026 — Signed-in dashboard test validated:** Flutter CI #214 (`49973152822`) passed formatting, analysis, all Flutter tests, the `FF_SRS=true` routing suite, Android debug APK build/upload and Web build on head `7a9a09db88eae591f049591809cf6c55ecba4f4e`. The signed-in dashboard SRS feature-gate test is validated.
+
+- **17 December 2026 — Web/Windows SRS storage extension:** added platform-specific database factories (Windows FFI in `%LOCALAPPDATA%\deutsch_guide`; Web IndexedDB via `sqflite_common_ffi_web`), enabled the SRS gate on Android/Web/Windows, added Web worker/WASM setup to CI, and added a Windows debug build job. The Web dependency requires Dart 3.12+, so the SDK minimum was raised. Local Web builds require `dart run sqflite_common_ffi_web:setup --force`. The implementation is awaiting CI and `pubspec.lock` regeneration; real Android/Web/Windows persistence checks remain required. This is not full offline-app support or cloud sync. PR #31 remains draft and unmerged.
