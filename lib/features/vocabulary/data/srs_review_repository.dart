@@ -16,9 +16,9 @@ class SrsReviewRepository {
     required VocabularyRepository vocabularyRepository,
     required SrsService srsService,
     Database? database,
-  })  : _vocabularyRepository = vocabularyRepository,
-        _srsService = srsService,
-        _database = database;
+  }) : _vocabularyRepository = vocabularyRepository,
+       _srsService = srsService,
+       _database = database;
 
   final VocabularyRepository _vocabularyRepository;
   final SrsService _srsService;
@@ -41,30 +41,22 @@ class SrsReviewRepository {
 
     await db.transaction((txn) async {
       for (final entry in catalog.entries) {
-        await txn.insert(
-          'vocab_cache',
-          {
-            'word': entry.id,
-            'payload': jsonEncode(_serialize(entry)),
-            'cached_at': initializedAt.toIso8601String(),
-          },
-          conflictAlgorithm: ConflictAlgorithm.replace,
-        );
+        await txn.insert('vocab_cache', {
+          'word': entry.id,
+          'payload': jsonEncode(_serialize(entry)),
+          'cached_at': initializedAt.toIso8601String(),
+        }, conflictAlgorithm: ConflictAlgorithm.replace);
 
-        await txn.insert(
-          'vocab_review_schedule',
-          {
-            'word_id': entry.id,
-            'next_review_date': initializedAt.toIso8601String(),
-            'ease_factor': 2.5,
-            'leitner_box': 1,
-            'interval_days': 1,
-            'review_count': 0,
-            'last_reviewed_at': null,
-            'last_quality': null,
-          },
-          conflictAlgorithm: ConflictAlgorithm.ignore,
-        );
+        await txn.insert('vocab_review_schedule', {
+          'word_id': entry.id,
+          'next_review_date': initializedAt.toIso8601String(),
+          'ease_factor': 2.5,
+          'leitner_box': 1,
+          'interval_days': 1,
+          'review_count': 0,
+          'last_reviewed_at': null,
+          'last_quality': null,
+        }, conflictAlgorithm: ConflictAlgorithm.ignore);
       }
     });
 
@@ -73,16 +65,16 @@ class SrsReviewRepository {
   }
 
   Map<String, Object?> _serialize(VocabularyEntry entry) => {
-        'id': entry.id,
-        'lemma': entry.lemma,
-        'article': entry.article.name,
-        'plural': entry.plural,
-        'meaningEn': entry.meaningEn,
-        'topicId': entry.topicId,
-        'exampleDe': entry.exampleDe,
-        'exampleEn': entry.exampleEn,
-        'level': entry.level,
-      };
+    'id': entry.id,
+    'lemma': entry.lemma,
+    'article': entry.article.name,
+    'plural': entry.plural,
+    'meaningEn': entry.meaningEn,
+    'topicId': entry.topicId,
+    'exampleDe': entry.exampleDe,
+    'exampleEn': entry.exampleEn,
+    'level': entry.level,
+  };
 
   VocabularyEntry _deserializeDueRow(Map<String, Object?> row) {
     final wordId = row['word_id'];

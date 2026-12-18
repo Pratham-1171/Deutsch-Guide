@@ -79,10 +79,9 @@ class _SrsReviewScreenState extends ConsumerState<SrsReviewScreen> {
       _error = null;
     });
     try {
-      final saved = await ref.read(srsServiceProvider).recordReview(
-            wordId: card.id,
-            quality: quality,
-          );
+      final saved = await ref
+          .read(srsServiceProvider)
+          .recordReview(wordId: card.id, quality: quality);
       if (saved == null) throw StateError('SRS is disabled.');
       if (!mounted) return;
       setState(() {
@@ -143,7 +142,7 @@ class _SrsReviewScreenState extends ConsumerState<SrsReviewScreen> {
         message: _total == 0
             ? 'You are all caught up. Check back when more words are due.'
             : 'You reviewed $_completed ${_completed == 1 ? 'word' : 'words'}. '
-                'Great work!',
+                  'Great work!',
         action: TextButton(
           onPressed: _load,
           child: const Text('Refresh due cards'),
@@ -164,10 +163,7 @@ class _SrsReviewScreenState extends ConsumerState<SrsReviewScreen> {
                 style: theme.textTheme.titleMedium,
               ),
             ),
-            Text(
-              '${_cards.length} due',
-              style: theme.textTheme.labelLarge,
-            ),
+            Text('${_cards.length} due', style: theme.textTheme.labelLarge),
           ],
         ),
         const SizedBox(height: 10),
@@ -309,10 +305,7 @@ class _Message extends StatelessWidget {
             Text(title, style: theme.textTheme.titleLarge),
             const SizedBox(height: 8),
             Text(message, textAlign: TextAlign.center),
-            if (action != null) ...[
-              const SizedBox(height: 16),
-              action!,
-            ],
+            if (action != null) ...[const SizedBox(height: 16), action!],
           ],
         ),
       ),

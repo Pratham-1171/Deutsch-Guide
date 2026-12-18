@@ -50,9 +50,11 @@ class CourseLevelScreen extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(course.description),
             const SizedBox(height: 20),
-            for (var unitIndex = 0;
-                unitIndex < course.units.length;
-                unitIndex++)
+            for (
+              var unitIndex = 0;
+              unitIndex < course.units.length;
+              unitIndex++
+            )
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
@@ -66,9 +68,11 @@ class CourseLevelScreen extends ConsumerWidget {
                       const SizedBox(height: 6),
                       Text(course.units[unitIndex].description),
                       const SizedBox(height: 8),
-                      for (var lessonIndex = 0;
-                          lessonIndex < course.units[unitIndex].lessons.length;
-                          lessonIndex++)
+                      for (
+                        var lessonIndex = 0;
+                        lessonIndex < course.units[unitIndex].lessons.length;
+                        lessonIndex++
+                      )
                         ListTile(
                           contentPadding: EdgeInsets.zero,
                           leading: CircleAvatar(

@@ -134,16 +134,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         name: AppRoutes.courseLevel.name,
         path: AppRoutes.courseLevel.path,
-        builder: (context, state) => CourseLevelScreen(
-          level: state.pathParameters['level']!,
-        ),
+        builder: (context, state) =>
+            CourseLevelScreen(level: state.pathParameters['level']!),
       ),
       GoRoute(
         name: AppRoutes.lesson.name,
         path: AppRoutes.lesson.path,
-        builder: (context, state) => LessonPlayerScreen(
-          lessonId: state.pathParameters['lessonId']!,
-        ),
+        builder: (context, state) =>
+            LessonPlayerScreen(lessonId: state.pathParameters['lessonId']!),
       ),
       if (FeatureFlags.showSrsReview)
         GoRoute(

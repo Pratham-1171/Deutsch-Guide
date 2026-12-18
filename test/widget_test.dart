@@ -4,9 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 void main() {
   testWidgets('dashboard loads and shows planned sections', (tester) async {
-    await tester.pumpWidget(
-      const ProviderScope(child: GermanLearningApp()),
-    );
+    await tester.pumpWidget(const ProviderScope(child: GermanLearningApp()));
 
     await tester.pumpAndSettle();
 

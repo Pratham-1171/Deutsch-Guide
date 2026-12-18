@@ -14,7 +14,9 @@ class LearnerDashboardScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return ref.watch(learnerProfileProvider).when(
+    return ref
+        .watch(learnerProfileProvider)
+        .when(
           loading: () => Scaffold(
             appBar: AppBar(title: Text('Deutsch Guide')),
             body: Center(child: CircularProgressIndicator()),
@@ -68,12 +70,7 @@ class _LearnerHome extends ConsumerWidget {
       Icons.menu_book_outlined,
       AppRoutes.vocabulary,
     ),
-    (
-      'Dictionary',
-      'Look up German words.',
-      Icons.search,
-      AppRoutes.dictionary,
-    ),
+    ('Dictionary', 'Look up German words.', Icons.search, AppRoutes.dictionary),
     (
       'Verbs',
       'Explore forms and conjugations.',
@@ -121,7 +118,8 @@ class _LearnerHome extends ConsumerWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-              content: Text('Could not sign out. Please try again.')),
+            content: Text('Could not sign out. Please try again.'),
+          ),
         );
       }
     }
@@ -212,8 +210,9 @@ class _LearnerHome extends ConsumerWidget {
                               },
                             ),
                             icon: const Icon(Icons.play_arrow),
-                            label:
-                                Text('Continue with ${profile.currentLevel}'),
+                            label: Text(
+                              'Continue with ${profile.currentLevel}',
+                            ),
                           ),
                         ),
                       ],
@@ -238,12 +237,12 @@ class _LearnerHome extends ConsumerWidget {
                     final columns = constraints.maxWidth >= 900
                         ? 3
                         : constraints.maxWidth >= 580
-                            ? 2
-                            : 1;
+                        ? 2
+                        : 1;
                     final spacing = 12.0;
                     final cardWidth =
                         (constraints.maxWidth - spacing * (columns - 1)) /
-                            columns;
+                        columns;
 
                     return Wrap(
                       spacing: spacing,

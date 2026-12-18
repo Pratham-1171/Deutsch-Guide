@@ -56,16 +56,16 @@ class _FakeService implements SrsService {
 
 // Test fixtures only; these are not curriculum content.
 VocabularyEntry _card(String id) => VocabularyEntry(
-      id: id,
-      lemma: 'Wort $id',
-      article: GermanArticle.das,
-      plural: null,
-      meaningEn: 'meaning $id',
-      topicId: 'test',
-      exampleDe: 'Beispiel $id',
-      exampleEn: 'Example $id',
-      level: 'A1',
-    );
+  id: id,
+  lemma: 'Wort $id',
+  article: GermanArticle.das,
+  plural: null,
+  meaningEn: 'meaning $id',
+  topicId: 'test',
+  exampleDe: 'Beispiel $id',
+  exampleEn: 'Example $id',
+  level: 'A1',
+);
 
 void main() {
   Future<void> open(

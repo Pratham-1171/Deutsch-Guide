@@ -6,7 +6,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 /// must be implemented with authenticated Supabase requests and RLS.
 class SyncManager {
   SyncManager({Connectivity? connectivity})
-      : _connectivity = connectivity ?? Connectivity();
+    : _connectivity = connectivity ?? Connectivity();
 
   final Connectivity _connectivity;
 

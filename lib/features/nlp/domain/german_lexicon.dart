@@ -5,16 +5,7 @@ import 'german_nlp_models.dart';
 class GermanLexicon {
   const GermanLexicon();
 
-  static const pronouns = {
-    'ich',
-    'du',
-    'er',
-    'sie',
-    'es',
-    'wir',
-    'ihr',
-    'Sie',
-  };
+  static const pronouns = {'ich', 'du', 'er', 'sie', 'es', 'wir', 'ihr', 'Sie'};
 
   static const articles = {
     'der',

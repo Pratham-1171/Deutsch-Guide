@@ -8,8 +8,9 @@ import 'package:material_ui/material_ui.dart';
 
 // Runs in both builds: CI repeats it with --dart-define=FF_SRS=true.
 void main() {
-  testWidgets('signed-in dashboard entry follows the feature gate',
-      (tester) async {
+  testWidgets('signed-in dashboard entry follows the feature gate', (
+    tester,
+  ) async {
     const profile = LearnerProfile(
       id: 'test-learner',
       displayName: 'Test Learner',

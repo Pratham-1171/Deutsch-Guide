@@ -10,8 +10,9 @@ class GermanGrammarScreen extends StatefulWidget {
 }
 
 class _GermanGrammarScreenState extends State<GermanGrammarScreen> {
-  final _controller =
-      TextEditingController(text: 'ich morgen gehe zur schule.');
+  final _controller = TextEditingController(
+    text: 'ich morgen gehe zur schule.',
+  );
   final _engine = const GermanNlpEngine();
   GermanAnalysis? _analysis;
 
@@ -97,7 +98,8 @@ class _GermanGrammarScreenState extends State<GermanGrammarScreen> {
                   leading: Icon(Icons.check_circle_outline),
                   title: Text('No issues found by the available rules.'),
                   subtitle: Text(
-                      'This is not a guarantee that the sentence is fully correct.'),
+                    'This is not a guarantee that the sentence is fully correct.',
+                  ),
                 ),
               )
             else

@@ -222,18 +222,15 @@ void main() {
       },
     );
 
-    test(
-      'requires exactly three practice items in each A1 lesson',
-      () async {
-        const repository = CurriculumRepository();
-        final curriculum = await repository.loadLevel('A1');
+    test('requires exactly three practice items in each A1 lesson', () async {
+      const repository = CurriculumRepository();
+      final curriculum = await repository.loadLevel('A1');
 
-        for (final unit in curriculum.units) {
-          for (final lesson in unit.lessons) {
-            expect(lesson.exercises, hasLength(3), reason: lesson.id);
-          }
+      for (final unit in curriculum.units) {
+        for (final lesson in unit.lessons) {
+          expect(lesson.exercises, hasLength(3), reason: lesson.id);
         }
-      },
-    );
+      }
+    });
   });
 }

@@ -15,10 +15,7 @@ class EnvConfig {
 
   /// Loads configuration once. An absent or empty file preserves demo mode.
   static Future<void> load({String fileName = 'config.env'}) {
-    return _loadFuture ??= dotenv.load(
-      fileName: fileName,
-      isOptional: true,
-    );
+    return _loadFuture ??= dotenv.load(fileName: fileName, isOptional: true);
   }
 
   static String _env(String key) {
@@ -39,10 +36,10 @@ class EnvConfig {
 
   /// Accepts the requested anon-key name and the newer publishable-key name.
   static String get supabaseAnonKey => _firstNonEmpty([
-        _env('SUPABASE_ANON_KEY'),
-        _env('SUPABASE_PUBLISHABLE_KEY'),
-        AppConfig.supabasePublishableKey,
-      ]);
+    _env('SUPABASE_ANON_KEY'),
+    _env('SUPABASE_PUBLISHABLE_KEY'),
+    AppConfig.supabasePublishableKey,
+  ]);
 
   /// True only when both values form a usable HTTP(S) client configuration.
   static bool get hasSupabase {

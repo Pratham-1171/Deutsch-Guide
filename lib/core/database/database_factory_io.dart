@@ -17,7 +17,5 @@ Future<void> configureDatabaseFactory() async {
   if (appData == null || appData.isEmpty) {
     throw StateError('LOCALAPPDATA is not available for the Windows database.');
   }
-  await databaseFactory.setDatabasesPath(
-    path.join(appData, 'deutsch_guide'),
-  );
+  await databaseFactory.setDatabasesPath(path.join(appData, 'deutsch_guide'));
 }

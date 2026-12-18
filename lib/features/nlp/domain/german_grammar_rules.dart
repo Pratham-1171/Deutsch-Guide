@@ -177,8 +177,7 @@ class GermanGrammarRules {
         GrammarFinding(
           ruleId: 'DE-CAP-001',
           message: 'Start the sentence with a capital letter.',
-          explanation:
-              'In German, the first word of a sentence begins with a capital letter.',
+          explanation: 'In German, the first word of a sentence begins with a capital letter.',
           severity: GrammarSeverity.warning,
           start: first.start,
           length: first.text.length,
@@ -229,8 +228,9 @@ class GermanGrammarRules {
       final actual = verb.text.toLowerCase();
       // Lowercase "sie" can mean singular or plural. Accept both forms;
       // only flag a form that matches neither reading.
-      final pluralForm =
-          subject == 'sie' && forms != null ? forms['wir'] : null;
+      final pluralForm = subject == 'sie' && forms != null
+          ? forms['wir']
+          : null;
       if (actual == expected || actual == pluralForm) continue;
 
       findings.add(
@@ -255,16 +255,7 @@ class GermanGrammarRules {
     // These sets list forms that can occur with each singular gender across
     // cases. Case is not guessed from the surrounding sentence.
     const validForms = <String, Set<String>>{
-      'der': {
-        'der',
-        'den',
-        'dem',
-        'des',
-        'ein',
-        'einen',
-        'einem',
-        'eines',
-      },
+      'der': {'der', 'den', 'dem', 'des', 'ein', 'einen', 'einem', 'eines'},
       'die': {'die', 'der', 'eine', 'einer'},
       'das': {'das', 'dem', 'des', 'ein', 'einem', 'eines'},
     };
@@ -308,8 +299,7 @@ class GermanGrammarRules {
     findings.add(
       GrammarFinding(
         ruleId: 'DE-WORD-ORDER-001',
-        message:
-            'In a simple main clause, the conjugated verb is usually in position two.',
+        message: 'In a simple main clause, the conjugated verb is usually in position two.',
         explanation:
             'Move the conjugated verb directly after the subject: "${tokens[0].text} ${verb.text} $adverb".',
         severity: GrammarSeverity.warning,

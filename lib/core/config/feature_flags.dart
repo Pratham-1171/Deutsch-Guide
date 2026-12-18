@@ -5,22 +5,30 @@ import 'package:flutter/foundation.dart'
 class FeatureFlags {
   const FeatureFlags._();
 
-  static const bool teacherWorkspace =
-      bool.fromEnvironment('FF_TEACHER', defaultValue: true);
-  static const bool speaking =
-      bool.fromEnvironment('FF_SPEAKING', defaultValue: false);
-  static const bool enableA2Lessons =
-      bool.fromEnvironment('FF_A2_LESSONS', defaultValue: false);
-  static const bool enableSRS =
-      bool.fromEnvironment('FF_SRS', defaultValue: false);
+  static const bool teacherWorkspace = bool.fromEnvironment(
+    'FF_TEACHER',
+    defaultValue: true,
+  );
+  static const bool speaking = bool.fromEnvironment(
+    'FF_SPEAKING',
+    defaultValue: false,
+  );
+  static const bool enableA2Lessons = bool.fromEnvironment(
+    'FF_A2_LESSONS',
+    defaultValue: false,
+  );
+  static const bool enableSRS = bool.fromEnvironment(
+    'FF_SRS',
+    defaultValue: false,
+  );
 
   /// SRS review is offered where local database storage is configured:
   /// Android, Web and Windows.
   static bool get showSrsReview => isSrsReviewAvailable(
-        enabled: enableSRS,
-        isWeb: kIsWeb,
-        platform: defaultTargetPlatform,
-      );
+    enabled: enableSRS,
+    isWeb: kIsWeb,
+    platform: defaultTargetPlatform,
+  );
 }
 
 /// Pure platform gate so the supported-platform policy can be tested.

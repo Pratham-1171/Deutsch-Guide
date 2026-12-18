@@ -38,9 +38,7 @@ void main() {
     await database.close();
   });
 
-  SrsReviewRepository buildRepository({
-    SrsService? service,
-  }) {
+  SrsReviewRepository buildRepository({SrsService? service}) {
     return SrsReviewRepository(
       vocabularyRepository: vocabularyRepository,
       srsService: service ?? srsService,
@@ -116,17 +114,13 @@ void main() {
     expect(after['interval_days'], before['interval_days']);
     expect(after['review_count'], before['review_count']);
     expect(after['next_review_date'], before['next_review_date']);
-    expect(
-      cards.any((entry) => entry.id == 'noun.family'),
-      isFalse,
-    );
+    expect(cards.any((entry) => entry.id == 'noun.family'), isFalse);
   });
 
   test('disabled SRS does not load or enroll vocabulary', () async {
     final disabled = SrsService(database: database, enabled: false);
-    final cards = await buildRepository(service: disabled).loadDueCards(
-      now: DateTime.utc(2026, 12, 16),
-    );
+    final cards = await buildRepository(service: disabled)
+        .loadDueCards(now: DateTime.utc(2026, 12, 16));
 
     expect(cards, isEmpty);
     expect(await database.query('vocab_cache'), isEmpty);

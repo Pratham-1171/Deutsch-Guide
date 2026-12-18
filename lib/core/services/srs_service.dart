@@ -20,9 +20,7 @@ class SrsAnswerGrader {
     final submitted = _normalize(submittedAnswer);
     if (submitted.isEmpty) return false;
 
-    return acceptedAnswers.any(
-      (answer) => _normalize(answer) == submitted,
-    );
+    return acceptedAnswers.any((answer) => _normalize(answer) == submitted);
   }
 
   static String _normalize(String value) =>
@@ -56,11 +54,9 @@ class SrsReviewSchedule {
 /// learner-reported recall quality remain separate: callers should record
 /// [SrsAnswerQuality.again] after an incorrect answer.
 class SrsService {
-  SrsService({
-    Database? database,
-    bool? enabled,
-  })  : _database = database,
-        _enabled = enabled ?? FeatureFlags.enableSRS;
+  SrsService({Database? database, bool? enabled})
+    : _database = database,
+      _enabled = enabled ?? FeatureFlags.enableSRS;
 
   static const List<int> _intervalDaysByBox = [1, 2, 4, 7, 14];
 
@@ -152,19 +148,15 @@ class SrsService {
       final nextReviewDate = reviewedAt.add(Duration(days: intervalDays));
       final reviewCount = currentReviewCount + 1;
 
-      await txn.insert(
-        'vocab_review_schedule',
-        {
-          'word_id': normalizedWordId,
-          'next_review_date': nextReviewDate.toIso8601String(),
-          'leitner_box': nextBox,
-          'interval_days': intervalDays,
-          'review_count': reviewCount,
-          'last_reviewed_at': reviewedAt.toIso8601String(),
-          'last_quality': quality.name,
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
+      await txn.insert('vocab_review_schedule', {
+        'word_id': normalizedWordId,
+        'next_review_date': nextReviewDate.toIso8601String(),
+        'leitner_box': nextBox,
+        'interval_days': intervalDays,
+        'review_count': reviewCount,
+        'last_reviewed_at': reviewedAt.toIso8601String(),
+        'last_quality': quality.name,
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
 
       return SrsReviewSchedule(
         wordId: normalizedWordId,

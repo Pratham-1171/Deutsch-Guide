@@ -56,20 +56,17 @@ void main() {
     final service = SrsService(database: database, enabled: true);
     final due = await service.getDueVocabulary(now: now);
 
-    expect(
-      due.map((row) => row['word_id']).toList(),
-      ['der-tisch', 'das-buch'],
-    );
+    expect(due.map((row) => row['word_id']).toList(), [
+      'der-tisch',
+      'das-buch',
+    ]);
     expect(due.first['payload'], '{"translation":"table"}');
   });
 
   test('disabled SRS does not read or write review data', () async {
     final service = SrsService(database: database, enabled: false);
 
-    expect(
-      await service.getDueVocabulary(now: DateTime.utc(2027)),
-      isEmpty,
-    );
+    expect(await service.getDueVocabulary(now: DateTime.utc(2027)), isEmpty);
     expect(
       await service.recordReview(
         wordId: 'der-tisch',
@@ -154,10 +151,7 @@ void main() {
       isFalse,
     );
     expect(
-      SrsAnswerGrader.isCorrect(
-        submittedAnswer: '   ',
-        acceptedAnswers: [''],
-      ),
+      SrsAnswerGrader.isCorrect(submittedAnswer: '   ', acceptedAnswers: ['']),
       isFalse,
     );
   });
@@ -166,10 +160,7 @@ void main() {
     final service = SrsService(database: database, enabled: true);
 
     expect(
-      () => service.recordReview(
-        wordId: '  ',
-        quality: SrsAnswerQuality.good,
-      ),
+      () => service.recordReview(wordId: '  ', quality: SrsAnswerQuality.good),
       throwsArgumentError,
     );
     expect(await database.query('vocab_review_schedule'), isEmpty);

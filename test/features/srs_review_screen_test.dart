@@ -21,8 +21,9 @@ void main() {
   });
 
   setUp(() async {
-    database =
-        await databaseFactoryFfiNoIsolate.openDatabase(inMemoryDatabasePath);
+    database = await databaseFactoryFfiNoIsolate.openDatabase(
+      inMemoryDatabasePath,
+    );
     await database.execute('''
       CREATE TABLE vocab_cache (
         word TEXT PRIMARY KEY,
