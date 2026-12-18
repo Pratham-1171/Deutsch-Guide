@@ -182,3 +182,8 @@ Phase 4 is complete only when:
 ## Next phase preview — Phase 5
 
 After Phase 4, design a versioned curriculum content format and implement the first complete A1 learning path: levels, units, lessons, lesson objectives, exercises and a reusable lesson player. Keep authored course content reviewable in the repository, and only introduce learner progress tables once the lesson-completion model is defined.
+
+
+### First CI attempt for the auth fix (2026-12-18)
+
+Flutter CI #230 (`50291367133`) installed dependencies but stopped at the Dart formatting gate because one `hasSession` declaration in `app_router.dart` required wrapping. Static analysis, widget tests (including the new dotenv-routing regression), Android build and Web build were skipped. The Windows build was cancelled after the PR head was advanced for a documentation correction. Applied the exact formatter-reported line wrap; rerun CI is required before treating the fix as validated.

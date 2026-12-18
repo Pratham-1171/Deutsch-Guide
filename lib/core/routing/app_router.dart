@@ -50,7 +50,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       final isOnboarding = path == AppRoutes.onboarding.path;
       final isPublicAuthRoute =
           isSignIn || isSignUp || isForgotPassword || isResetPassword;
-      final hasSession = ref.read(supabaseClientProvider).auth.currentSession != null;
+      final hasSession =
+          ref.read(supabaseClientProvider).auth.currentSession != null;
 
       if (authRefresh?.isPasswordRecovery == true) {
         return isResetPassword ? null : AppRoutes.resetPassword.path;
