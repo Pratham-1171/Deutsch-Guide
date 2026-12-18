@@ -108,7 +108,7 @@ Detailed execution record: [Phase 1 SRS review implementation plan](PHASE_1_SRS_
 - Windows SRS-enabled debug build.
 
 **Remaining closure gates — all required:**
-- Validate the committed resolver-generated `pubspec.lock` in a fresh full Flutter CI run on the lockfile commit. The exact CI #228 artifact lockfile is now checked in; it records `sqflite_common_ffi_web 1.3.2` and its resolved dependency graph.
+- The committed resolver-generated `pubspec.lock` was validated by Flutter CI #229 (`50287830196`) on commit `1b62ab4657f2b159afa3df1bf65f72f0ce5c4692`; no further lockfile check is pending.
 - On Android, complete an SRS review session, close/reopen the app, and confirm the reviewed item's schedule and due state persist without resetting.
 - On Web, complete a review, reload the deployed/served app, confirm IndexedDB-backed schedule persistence, and verify `sqlite3.wasm` plus the service-worker asset are fetched and registered correctly. A successful build alone is insufficient; the package documents Web support as experimental.
 - On Windows, complete a review session, close/reopen the app, and verify the SQLite schedule under `LOCALAPPDATA/deutsch_guide` persists.
