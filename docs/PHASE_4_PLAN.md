@@ -27,9 +27,9 @@ This phase establishes the data ownership and platform foundations needed before
 
 ## Authentication runtime configuration correction (2026-12-18)
 
-The CI debug APK showed the demo dashboard instead of the login page even though its build setup copied the configured `.env.example` file into the bundled `config.env` asset. The cause was a split configuration source: `main.dart` initialized Supabase from `EnvConfig`, while the router, authentication/profile providers and `AuthPageFrame` checked `AppConfig.hasSupabase`, which reads only compile-time `--dart-define` values. The CI APK does not pass those defines.
+The CI debug APK showed the demo dashboard. `main.dart` initialized Supabase from `config.env` through `EnvConfig`, while the router, authentication/profile providers and `AuthPageFrame` checked `AppConfig.hasSupabase`, which reads only compile-time `--dart-define` values that the CI APK did not pass. A follow-up check also confirmed `.env.example` contains placeholder values, not live Supabase credentials.
 
-The PR #31 branch now uses `EnvConfig.hasSupabase` consistently for auth routing, auth/profile repository availability and the sign-in form. Supabase client access is supplied through a shared Riverpod provider so the route can be regression-tested with a controlled client. A new widget test loads valid dotenv values without any compile-time defines, starts the application and expects the sign-in route and form rather than the demo dashboard. CI validation of this correction is pending. The no-Supabase demo mode remains available when the runtime URL/key are absent or invalid.
+The PR #31 branch now uses `EnvConfig.hasSupabase` consistently for auth routing, auth/profile repository availability and the sign-in form. Supabase client access is supplied through a shared Riverpod provider so the route can be regression-tested with a controlled client. A new widget test loads valid dotenv values without any compile-time defines, starts the application and expects the sign-in route and form rather than the demo dashboard. CI validation of this correction is pending. The configuration tests also verify that starter placeholders do not enable Supabase and that valid dotenv values are accepted. The no-Supabase demo mode remains available when runtime values are absent, invalid or template placeholders. `EnvConfig` now rejects common placeholder tokens and prefers valid build-time defines over dotenv. The Flutter CI debug APK workflow writes `config.env` from the existing `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` repository secrets and fails the artifact preparation step when either is missing. Values are not printed in logs; no service-role key is used.
 
 Physical-device sign-in, session restoration, sign-up confirmation and password-reset callback testing are still required; a passing widget test does not replace live-service verification.
 
@@ -187,3 +187,8 @@ After Phase 4, design a versioned curriculum content format and implement the fi
 ### First CI attempt for the auth fix (2026-12-18)
 
 Flutter CI #230 (`50291367133`) installed dependencies but stopped at the Dart formatting gate because one `hasSession` declaration in `app_router.dart` required wrapping. Static analysis, widget tests (including the new dotenv-routing regression), Android build and Web build were skipped. The Windows build was cancelled after the PR head was advanced for a documentation correction. Applied the exact formatter-reported line wrap; rerun CI is required before treating the fix as validated.
+
+
+### Authenticated CI artifact configuration correction (2026-12-18)
+
+The debug APK workflow now uses the same repository secrets as the production release workflow (`SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`) when creating `config.env`. It fails rather than produce an authenticated artifact if either secret is missing and never prints their values. `EnvConfig` ignores common template tokens and gives valid build-time defines precedence over dotenv, preventing placeholder assets from shadowing real values. Widget/config tests cover configured sign-in routing and placeholder rejection. CI validation is pending.

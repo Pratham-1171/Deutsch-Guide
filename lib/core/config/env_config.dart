@@ -5,9 +5,9 @@ import 'app_config.dart';
 /// Loads public client configuration from the bundled [config.env] asset.
 ///
 /// Create the local asset by copying the root `.env.example` file to
-/// `config.env`. The generated file is ignored by Git. Flutter assets are
-/// extractable from the application, so this must contain only public values
-/// such as a Supabase URL and anon/publishable key—never a service-role key.
+/// `config.env`, then replace its placeholders with real public client values.
+/// Flutter assets are extractable from the application, so never place a
+/// service-role key or other privileged secret in this file.
 class EnvConfig {
   EnvConfig._();
 
@@ -23,22 +23,38 @@ class EnvConfig {
     return (dotenv.env[key] ?? '').trim();
   }
 
-  static String _firstNonEmpty(Iterable<String> values) {
+  static bool _isPlaceholder(String value) {
+    final words = value.toLowerCase().split(RegExp(r'[^a-z0-9]+'));
+    const placeholders = {
+      'your',
+      'placeholder',
+      'example',
+      'replace',
+      'changeme',
+      'sample',
+    };
+    return words.any(placeholders.contains);
+  }
+
+  static String _firstConfigured(Iterable<String> values) {
     for (final value in values) {
-      if (value.isNotEmpty) return value;
+      final candidate = value.trim();
+      if (candidate.isNotEmpty && !_isPlaceholder(candidate)) {
+        return candidate;
+      }
     }
     return '';
   }
 
-  /// Supabase project URL from dotenv, with legacy dart-define fallback.
+  /// Valid build-time values take precedence over dotenv values.
   static String get supabaseUrl =>
-      _firstNonEmpty([_env('SUPABASE_URL'), AppConfig.supabaseUrl]);
+      _firstConfigured([AppConfig.supabaseUrl, _env('SUPABASE_URL')]);
 
-  /// Accepts the requested anon-key name and the newer publishable-key name.
-  static String get supabaseAnonKey => _firstNonEmpty([
-    _env('SUPABASE_ANON_KEY'),
-    _env('SUPABASE_PUBLISHABLE_KEY'),
+  /// Accepts the anon-key name and the newer publishable-key name.
+  static String get supabaseAnonKey => _firstConfigured([
     AppConfig.supabasePublishableKey,
+    _env('SUPABASE_PUBLISHABLE_KEY'),
+    _env('SUPABASE_ANON_KEY'),
   ]);
 
   /// True only when both values form a usable HTTP(S) client configuration.
