@@ -53,7 +53,7 @@ Build a reliable, cross-platform German-learning application covering CEFR A1–
 ### Current unmerged work and known gaps
 - **Draft PR #31** contains the SRS catalog-to-schedule bridge, review screen, feature-gated `/review` route/dashboard entry, conditional database factories, Web IndexedDB support and a Windows FFI database backend. None of this is shipped on `main` until PR #31 is merged.
 - Flutter CI #226 passed the complete configured matrix on PR #31 code commit `1bd144f488f25f8e3a7a2f988eb884717c9b94da`: formatting, analysis, full tests, SRS-enabled routing, Android debug APK, Web SQLite setup/build and Windows debug build.
-- Phase 1 remains open: the branch's `pubspec.lock` is identical to `main` and does not include `sqflite_common_ffi_web`; no manual review-and-reload persistence evidence is recorded for Android, Web or Windows; Web worker/WASM serving has not been verified in a browser deployment. Web SQLite support is experimental.
+- Phase 1 remains open: the CI #228 resolver-generated `pubspec.lock` is now committed on the PR branch (27,495 bytes; SHA-256 `f1210733aaa8db5b8ab5fe8ede44574ad94f808d061998431048ceb851c01674`), resolving `sqflite_common_ffi_web 1.3.2`, `sqflite_common_ffi 2.4.8` and `sqlite3 3.9.3`. CI must be rerun on the commit containing this lockfile. No manual review-and-reload persistence evidence is recorded for Android, Web or Windows; Web worker/WASM serving has not been verified in a browser deployment. Web SQLite support is experimental.
 - No complete, reliable cross-device learner progress synchronization. The connectivity-gated sync manager is not proof of remote sync.
 - The A2 implementation is a skeleton, not a curriculum. The reference archive contains A1/A2/B1 material but does not establish a complete B2–C2 curriculum.
 - Full offline-app execution remains intentionally out of scope.
@@ -105,7 +105,7 @@ Detailed execution record: [Phase 1 SRS review implementation plan](PHASE_1_SRS_
 - Windows SRS-enabled debug build.
 
 **Remaining closure gates — all required:**
-- Commit the resolver-generated `pubspec.lock` so it records `sqflite_common_ffi_web` and the exact transitive package versions; rerun CI on that committed lockfile.
+- Validate the committed resolver-generated `pubspec.lock` in a fresh full Flutter CI run on the lockfile commit. The exact CI #228 artifact lockfile is now checked in; it records `sqflite_common_ffi_web 1.3.2` and its resolved dependency graph.
 - On Android, complete an SRS review session, close/reopen the app, and confirm the reviewed item's schedule and due state persist without resetting.
 - On Web, complete a review, reload the deployed/served app, confirm IndexedDB-backed schedule persistence, and verify `sqlite3.wasm` plus the service-worker asset are fetched and registered correctly. A successful build alone is insufficient; the package documents Web support as experimental.
 - On Windows, complete a review session, close/reopen the app, and verify the SQLite schedule under `LOCALAPPDATA/deutsch_guide` persists.
@@ -432,3 +432,6 @@ A task is complete only when:
 
 
 **18 December 2026 — Documentation follow-up CI passed:** Flutter CI #227 (`50222494719`) passed on documentation commit `d8a1c173e1b37915646e94a0aeedec37d28b21be`. The Linux job passed dependency installation, Dart formatting, static analysis, full Flutter tests, SRS-enabled routing, Android debug APK build/upload, Web SQLite setup and SRS-enabled Web build. The Windows job passed the SRS-enabled debug build. The Android artifact includes the exact resolver-generated `pubspec.lock` (27,495 bytes; SHA-256 `f1210733aaa8db5b8ab5fe8ede44574ad94f808d061998431048ceb851c01674`) with `sqflite_common_ffi_web 1.3.2`, `sqflite_common_ffi 2.4.8` and `sqlite3 3.9.3`. The lockfile is inspected but remains uncommitted; the tracked branch lockfile is still identical to `main`. Phase 1 stays open pending lockfile commit and manual persistence/served-Web checks.
+
+
+**18 December 2026 — CI #228 passed and the dependency lockfile was committed:** CI #228 (`50224107446`) passed every configured Linux step (dependency install, formatting, analysis, full tests, SRS-enabled routing, Android debug APK upload, Web SQLite setup/build) and the Windows SRS-enabled debug build on documentation commit `c02f0ea70bf0bfce814e34e00ef1925e19353e19`. The exact 27,495-byte resolver-generated `pubspec.lock` was committed from the CI Android artifact. SHA-256: `f1210733aaa8db5b8ab5fe8ede44574ad94f808d061998431048ceb851c01674`. Resolved versions include `sqflite_common_ffi_web 1.3.2`, `sqflite_common_ffi 2.4.8`, `sqflite_common 2.5.18+1` and `sqlite3 3.9.3`; Dart SDK floor is 3.14.0. Run the full CI matrix again on this lockfile commit. Manual Android/Web/Windows review-and-reload persistence checks and served-Web worker/WASM verification remain the only non-lockfile Phase 1 closure blockers. Keep PR #31 draft until those checks pass.
