@@ -1,7 +1,6 @@
 # Phase 1 — SRS Vocabulary Review Implementation Plan
 
-**Status:** In progress — Chunks 0–4 validated by Flutter CI #214 (`49973152822`) on head `7a9a09db88eae591f049591809cf6c55ecba4f4e`. The additional Web/Windows database-factory extension is implemented in draft PR #31 and awaits CI, lockfile regeneration and manual platform persistence checks. Web SQLite support is experimental.  
-**Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
+**Status:** In progress — the implementation and test suite, including the Windows/Web storage extension, passed Flutter CI #226 (`50220945475`) on code commit `1bd144f488f25f8e3a7a2f988eb884717c9b94da`. Phase 1 remains open because the checked-in `pubspec.lock` is unchanged from `main` and does not include `sqflite_common_ffi_web`; manual SRS review/reload persistence checks on Android, Web and Windows and browser worker/WASM serving verification have not yet been recorded. Web SQLite support is experimental.**Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
 **Target branch:** feat/srs-review-ui  
 **Baseline:** main commit 5a08b84ebadf627552008ac0b6ba49309d35ca58 (16 December 2026)
 
@@ -236,8 +235,9 @@ Phase 1 is complete only when:
 - Due count, progress, empty state and completion state are correct.
 - The new route and dashboard entry remain hidden by default.
 - The existing A1 curriculum and NLP regressions pass.
-- Required CI/build checks pass.
-- The master roadmap and README accurately record the merged status, tests and known limitations.
+- Required CI/build checks pass on the final commit and the resolved `pubspec.lock` is committed.
+- A real review session and reload-persistence check pass on Android, Web and Windows; the Web worker/WASM assets are verified in a served browser build.
+- The master roadmap and README accurately record the merged status, tests, manual platform evidence and known limitations.
 
 **Validation note (16 December 2026):** Flutter CI #194–#197 failed formatting. CI #198 passed formatting but failed static analysis because `package:sqflite/sqflite.dart` was redundant; tests and builds were skipped. The redundant import was removed in commit `1db02a6c8e51b1172b21b8e261cbc33b2c20ea88`. Flutter CI #199 then passed dependency installation, Dart formatting, static analysis, all Flutter tests, Android debug APK build/upload and Web build. Chunk 1's CI gate is complete.
 
@@ -283,11 +283,15 @@ Phase 1 is complete only when:
 
 **17 December 2026 — Web/Windows storage extension (implementation pending CI):** the review feature gate now allows Android, Web and Windows when `FF_SRS=true`. A conditional database-factory selector keeps the native sqflite factory on Android/iOS/macOS, initializes `sqflite_common_ffi` on Windows and stores its database under `LOCALAPPDATA/deutsch_guide`, and selects `databaseFactoryFfiWeb` on Web (IndexedDB/shared worker). Added `sqflite_common_ffi_web` and promoted `sqflite_common_ffi` to a runtime dependency. Added Web worker/WASM setup to CI and platform-scaffold workflows, plus a Windows debug build job with SRS enabled. The SDK minimum is now Dart 3.14.0 to match the selected Web package. Before local Web builds, run `dart run sqflite_common_ffi_web:setup --force`.
 
-**Remaining Phase 1 validation:** regenerate and commit `pubspec.lock`; pass Flutter CI including SRS-enabled Web and Windows builds; run a real review session and verify its schedule survives reload on Android, Web and Windows; confirm the browser worker/WASM assets are served correctly. Do not describe Web persistence as fully production-ready solely from a build: the package documents Web support as experimental. Full offline app execution, cloud sync and Linux/iOS/macOS SRS are out of scope. Keep PR #31 draft and unmerged until the acceptance criteria are met.
+**Automated validation passed:** Flutter CI #226 (`50220945475`) passed formatting, analysis, all Flutter tests, SRS-enabled routing tests, Android debug APK build/upload, Web SQLite setup and SRS-enabled Web build, plus the Windows SRS-enabled debug build, on code commit `1bd144f488f25f8e3a7a2f988eb884717c9b94da`.
 
+**Remaining Phase 1 closure gates:** (1) commit the actual resolved `pubspec.lock` — current branch lockfile is byte-for-byte identical to `main` and does not contain `sqflite_common_ffi_web` — and rerun CI; (2) complete a real review, close/reopen and verify persisted schedule state on Android; (3) do the same on Web and verify the worker/WASM assets load and register in the served browser app; (4) do the same on Windows and verify the database under `LOCALAPPDATA/deutsch_guide`. Record device/browser/OS and results. Web SQLite remains experimental; a successful build is not runtime proof. Do not add a full offline-app run. Keep PR #31 draft and unmerged until every closure gate passes.
 
 **17 December 2026 — Dependency lockfile capture:** Flutter CI now includes the resolver-generated `pubspec.lock` in its Android build artifact. Commit the exact resolved lockfile from the artifact, then rerun validation against the committed lockfile. Until then, dependency locking remains pending.
 
 **18 December 2026 — Formatting CI correction:** CI #224 (`50039655856`) passed dependency installation, failed the Dart formatting gate because 35 files needed the Dart 3.14 formatter output, and did not run later Linux checks (analysis, tests, SRS-enabled routing, Android or Web build). The Windows SRS-enabled build passed. Applied the supplied formatting-only patch to all 35 affected Dart files. Rerun the CI workflow to validate; do not count skipped checks as passed. The project SDK minimum is 3.14.0. Lockfile commit and manual review/persistence checks on Android, Web and Windows remain required. Phase 1 stays open; PR #31 remains draft and unmerged.
 
 **18 December 2026 — SRS constructor lint correction:** CI #50220168944 passed Dart formatting, then failed static analysis on four `prefer_initializing_formals` diagnostics in `SrsService` and `SrsReviewRepository`. Updated both classes to delegate from their existing public constructors to private constructors that use initializing formals. This clears the lint pattern without changing the public named-parameter API used by tests and providers. The supplied patch's direct `_database`, `_vocabularyRepository` and `_srsService` named parameters would be private to the defining Dart library and inaccessible to test files. CI rerun is pending; test, Android and Web results from the failed run are skipped, not passed. Windows build passed.
+
+
+**18 December 2026 — Full CI matrix passed; Phase 1 remains open:** Flutter CI #226 (`50220945475`) completed successfully on code commit `1bd144f488f25f8e3a7a2f988eb884717c9b94da`. Both jobs passed. The main job passed dependency installation, formatting, static analysis, full Flutter tests, SRS-enabled routing tests, Android debug APK build/upload, Web SQLite setup and Web build. The Windows job passed its SRS-enabled debug build. This supersedes the analyzer failure recorded for CI #50220168944. The branch's `pubspec.lock` is still identical to `main` and lacks `sqflite_common_ffi_web`; real persistence checks on Android, Web and Windows and Web worker/WASM serving verification remain outstanding. Phase 1 is not complete; PR #31 remains draft/unmerged.

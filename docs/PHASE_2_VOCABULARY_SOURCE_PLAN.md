@@ -1,0 +1,223 @@
+# Phase 2 — Vocabulary Source Audit and Integration Plan
+
+**Status:** Planned — documentation only. Do not start Phase 2 implementation until Phase 1 is complete and merged.  
+**Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
+**Source index:** [GERMAN_REFERENCE_MASTER.md](GERMAN_REFERENCE_MASTER.md)  
+**Data contract baseline:** [LEARNING_CONTENT_FOUNDATION.md](LEARNING_CONTENT_FOUNDATION.md)  
+**Current app baseline:** `assets/learning_content/v1/a1_vocabulary.json`, `assets/curriculum/v1/a1.json`, `lib/features/vocabulary/data/vocabulary_repository.dart`, `lib/features/nlp/domain/german_lexicon.dart`.
+
+This document defines the next data phase. It is a plan, not an authorization to bulk-import the preserved archive or to rewrite existing learning content.
+
+---
+
+## 1. Outcome
+
+Build a reviewed, versioned and traceable vocabulary source for Deutsch Guide by comparing the preserved German reference materials against the app's current vocabulary, A1 curriculum and on-device NLP lexicon. Integrate approved records in small, testable slices.
+
+The source archive contains useful A1/A2/B1 vocabulary and language-engine material. Its labels and implementation do not automatically establish CEFR suitability, linguistic correctness or compatibility with the Flutter app.
+
+## 2. Entry conditions
+
+Phase 2 implementation may begin only after all Phase 1 closure gates are met and PR #31 is merged:
+
+- The resolver-generated `pubspec.lock` is committed and the final Phase 1 CI run passes.
+- SRS review, schedule persistence after reload and route/feature gating are verified on Android, Web and Windows.
+- The Web IndexedDB worker and WASM assets are verified in an actually served browser build; a compile-only Web build is insufficient.
+- Phase 1 README, roadmap and manual validation evidence are complete.
+
+Before any content comparison, obtain the exact original source snapshots and verify them against the checksums in the preserved reference archive. The Git repository contains the source index, not the complete original ZIP/RAR archive. Do not reconstruct a source file from a summary, snippet or filename alone.
+
+## 3. Scope and source policy
+
+### In scope
+
+- Inventory vocabulary records and word-reference data from the preserved source snapshots.
+- Compare candidates with the current A1 vocabulary asset, current A1 lesson chunks/answers and the existing Dart NLP lexicon.
+- Audit lemma, part of speech, article, plural, English sense, CEFR label, topic, example quality, source path and provenance.
+- Define stable identifiers and a versioned canonical data contract that can grow beyond nouns without breaking current A1/SRS consumers.
+- Produce exact-duplicate, likely-duplicate, conflict, missing-field, source-only and app-only reports.
+- Integrate a first owner-reviewed A1 vocabulary slice; prepare clear reports for A2/B1 candidates without silently promoting them into A1.
+- Derive supplemental NLP lexical metadata only where the canonical data is sufficient and regression tests prove existing behavior is preserved.
+
+### Approved source groups
+
+Use [GERMAN_REFERENCE_MASTER.md](GERMAN_REFERENCE_MASTER.md) to locate the original source material. The source index identifies, among others:
+
+- `course/vocabulary-data.js` — topic-based vocabulary candidates.
+- `course/word-reference-data.js` — pronunciation, word relations and word-reference candidates.
+- `course/phrase-reference-data.js` — phrases, collocations and verb/phrase metadata; inventory for traceability, but do not bulk-import it as noun vocabulary.
+- The self-authored vocabulary and verb PDFs listed in [LEARNING_CONTENT_FOUNDATION.md](LEARNING_CONTENT_FOUNDATION.md), which are approved project sources subject to editorial validation.
+
+The *German Visual Dictionary for Dummies* is reference-only for topic discovery. Do not copy its protected text, pages or illustrations. Do not copy the reference app's UI, LMS, authentication, backend migrations or course-engine implementation into this Flutter app.
+
+### Explicitly out of scope
+
+- Bulk import of every A1/A2/B1 record in one change.
+- Claiming A2 or B1 completeness, or promoting records based only on a source CEFR label.
+- Rewriting `assets/curriculum/v1/a1.json`, its lesson chunks, exercises or answer keys.
+- Replacing the existing Dart NLP engine, importing JavaScript engine code, or changing established NLP feedback without a separate tested migration.
+- Adding unreviewed synonyms or semantic answer grading to SRS.
+- New vocabulary UI, teacher features, analytics, cloud sync or Supabase schema changes.
+- Gujarati or any additional learner-facing interface language.
+- Full offline-app execution or offline-launch acceptance tests.
+
+## 4. Current data baseline and compatibility rules
+
+The current `a1_vocabulary.json` is a separate, versioned A1 noun catalog. Its v1 record contract includes:
+
+- Stable `id`, German singular `lemma`, `partOfSpeech`, CEFR `level`.
+- Nominative singular `article` (`der`, `die`, `das`) and `plural`.
+- `meaningEn`, `topicId`, paired `exampleDe` and `exampleEn`.
+
+The current `VocabularyRepository` only loads A1 and validates unique IDs and lemmas, one CEFR level per catalog, a supported article, and a non-empty plural when present. The SRS integration consumes approved A1 noun fields. Keep this contract stable for the first noun slice.
+
+The lesson curriculum is a separate asset. Treat `assets/curriculum/v1/a1.json` as protected source data: no content or answer-key changes during this phase unless a separate, owner-approved migration has a before/after report and regression tests.
+
+### Schema and ID policy
+
+1. Preserve every existing ID exactly. Never derive a new ID by changing an existing lemma spelling, translation or CEFR level.
+2. New IDs must be deterministic, unique and independent of the assigned CEFR level; use a part-of-speech namespace and a documented collision strategy.
+3. Match exact duplicates using Unicode-normalized text, part of speech and canonical lemma. Use conservative normalization; do not collapse umlaut spellings or `ß/ss` variants automatically.
+4. Distinguish homonyms and separate meanings with explicit sense records or stable sense suffixes; do not merge records solely because English meanings overlap.
+5. Keep original source level and reviewed app level as separate provenance values. A source tag is evidence, not an automatic CEFR decision.
+6. Keep source metadata (archive, relative path, source key, source version/checksum, review decision and review note) in a traceable source manifest. Do not overload the learner-facing English meaning or example fields with editorial notes.
+7. Do not expand the current v1 noun schema in place to fit verbs, phrases or other parts of speech. Define a compatible v2 schema/adapter before a wider record shape is introduced.
+
+## 5. Delivery chunks
+
+### Chunk 0 — Phase entry and baseline
+
+**Deliverables:** source manifest, data baseline and protected-content test plan.
+
+1. Confirm Phase 1 merge and inspect the merged main commit.
+2. Obtain the original reference snapshots and verify the supplied checksum manifest.
+3. Inventory current A1 vocabulary entries, A1 curriculum units/lessons/exercises, SRS-consumed fields and Dart NLP lexicon entries.
+4. Record file hashes, record counts and schema versions before modifying any asset.
+5. Define a no-change baseline for A1 lesson text, exercise prompts, options, answer keys and accepted answers.
+
+**Exit:** all inputs are available, checksums match, and the current app baseline is recorded. No production data changes.
+
+### Chunk 1 — Canonical schema, provenance and IDs
+
+**Deliverables:** documented canonical noun schema, source register and ID rules.
+
+1. Map every field from current app assets and each source archive to a canonical field or an explicit "not supported" decision.
+2. Define canonical lemma normalization, sense handling, POS values, CEFR evidence, topic identifiers and provenance.
+3. Preserve current A1 v1 record compatibility; document when a v2 asset/adapter is required.
+4. Add sample records and schema validation fixtures without replacing the production catalog.
+5. Document unresolved decisions instead of silently guessing.
+
+**Exit:** schema and ID policy are approved; all required fields and migration boundaries are testable.
+
+### Chunk 2 — Source comparison and conflict report
+
+**Deliverables:** reproducible comparison report with provenance.
+
+For each source record, compare it with app data and classify it as:
+
+- Exact duplicate.
+- Likely duplicate or orthographic variant requiring review.
+- Same lemma with a different sense.
+- Article or plural disagreement.
+- Meaning or usage disagreement.
+- Example/translation mismatch.
+- CEFR or topic disagreement.
+- Source-only candidate.
+- App-only record.
+
+Every report row must identify the source archive/path/key, source level, candidate canonical key and decision status. Do not automatically choose whichever source is newest or largest. Do not overwrite current app data with an unresolved conflict.
+
+**Exit:** every candidate in the first A1 import slice has an explicit reviewed decision; unresolved records are excluded.
+
+### Chunk 3 — First reviewed A1 noun slice
+
+**Deliverables:** small additive catalog update and regression tests.
+
+1. Select a coherent topic slice of high-value A1 nouns from the approved sources.
+2. Review gender/article, nominative plural, core English sense, topic, naturalness of examples and CEFR evidence.
+3. Preserve IDs and records already consumed by SRS. New records receive new stable IDs and are enrolled only through the existing idempotent catalog path.
+4. Increment `contentVersion` and include a source manifest/report with the change.
+5. Keep `assets/curriculum/v1/a1.json` and all its answer keys unchanged.
+6. Do not add guessed synonyms to the accepted SRS answer set.
+
+**Exit:** imported records pass human review and automated catalog validation; existing learner schedule rows remain stable.
+
+### Chunk 4 — NLP lexicon reconciliation
+
+**Deliverables:** a reviewed mapping from canonical vocabulary metadata to safe NLP lexical data.
+
+1. Compare catalog lemmas/articles/plurals against `GermanLexicon` and related NLP models/rules.
+2. Identify missing terms and conflicts; keep explicit hand-authored entries where the source catalog lacks needed inflections or POS evidence.
+3. Generate or update only a supplemental lexicon artifact from approved records. Do not replace verb-form, morphology or grammar-rule tables with noun data.
+4. Add regression tests for existing tokenization, POS hints, lemma behavior, article detection and established A1 lesson feedback.
+5. Prove that unknown words remain unknown rather than guessed from spelling.
+
+**Exit:** the supplemental lexicon is reproducible and regression tests show no removal or unintended behavior change.
+
+### Chunk 5 — CI, quality review and handoff
+
+**Deliverables:** auditable release slice and next-slice proposal.
+
+1. Run JSON/schema validation, duplicate and stable-ID checks, curriculum-preservation tests, vocabulary repository tests, NLP tests, formatting, analysis and Flutter CI.
+2. Review the generated diff and confirm no unrelated UI, backend, SRS algorithm or A1 lesson edits slipped into the slice.
+3. Update README, master roadmap, this plan, Learning Content Foundation and source manifest.
+4. Record source checksums, imported record IDs, decisions, tests and unresolved candidates.
+5. Propose the next slice only after this one passes all acceptance criteria.
+
+**Exit:** the approved A1 slice is merged with a complete audit trail and all checks pass.
+
+## 6. Automated and human validation
+
+### Automated validation
+
+- Valid JSON and supported schema version.
+- Non-empty required fields, supported part-of-speech/article values and valid CEFR labels.
+- Unique stable IDs and canonical lemma/sense keys.
+- Every imported record has source provenance and an approved review status.
+- A1-only asset has no accidental A2/B1 entries.
+- Existing A1 curriculum baseline and answer keys are unchanged.
+- Existing SRS records keep their IDs and schedule fields; repeated catalog initialization does not reset schedules.
+- Current NLP regression suite passes; generated lexicon does not silently remove existing terms or alter established output.
+- Flutter formatting, analysis and full tests pass.
+
+### Human review
+
+- Articles and plurals checked individually.
+- Meanings distinguish relevant senses and are natural in English.
+- German examples are grammatical, natural and level-appropriate; English examples faithfully match them.
+- CEFR placement is supported by teaching context, not merely copied from an archive label.
+- Topics and lesson links are pedagogically sensible.
+- Copyright/licence and source attribution are respected.
+
+## 7. Definition of done
+
+Phase 2 is complete only when:
+
+- Exact source snapshots and checksums are recorded.
+- A reproducible vocabulary inventory and duplicate/conflict report are committed.
+- Canonical schema, ID and provenance policies are documented.
+- Every imported record in the agreed A1 slice has passed human review and automated validation.
+- Existing A1 lesson content and answer keys remain unchanged, or any approved exception has its own migration evidence and tests.
+- SRS compatibility and NLP regression behavior are proven.
+- README, master roadmap and this plan reflect merged files, actual tests, imported record IDs and known limitations.
+
+## 8. Risks and controls
+
+| Risk | Control |
+|---|---|
+| Source archive is incomplete or a file is reconstructed from a snippet | Require original snapshot and checksum verification before comparison. |
+| CEFR source tags are treated as authoritative | Preserve source level separately and require editorial CEFR review. |
+| Duplicate matching merges distinct senses or spelling variants | Use conservative Unicode normalization and human conflict resolution. |
+| Article/plural conflicts enter the SRS queue | Exclude unresolved records from import; keep existing catalog unchanged. |
+| A1 exercise answers change accidentally | Protect the curriculum baseline and run lesson/answer-key regression tests. |
+| Generated lexicon alters existing NLP behavior | Generate only supplemental metadata and require behavior-parity tests. |
+| Archive engine/LMS code is copied into Flutter without design | Keep engine/UI/backend code out of scope; port only reviewed data contracts. |
+
+## 9. Work protocol
+
+- Follow [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md) before every chunk.
+- Work in small topic-based slices; never bulk-import a whole archive.
+- Update README, master roadmap, this plan and the relevant data/architecture document at every implementation step.
+- Record validation outcomes exactly; skipped checks are not passed.
+- Keep existing A1 material and NLP behavior protected.
+- Do not begin Phase 2 implementation until Phase 1 is closed and merged.

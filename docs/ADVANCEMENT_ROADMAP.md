@@ -1,8 +1,8 @@
 # Deutsch Guide — Master Product & Engineering Roadmap
 
-**Last updated:** 17 December 2026  
+**Last updated:** 18 December 2026  
 **Canonical branch:** `main`  
-**Status baseline:** PR #27, #29 and #30 merged; PR #30 merge commit `ff6d6202583ee0e07398dee836c4f6e24375ac8f`.  
+**Status baseline:** PRs #27, #29 and #30 are merged; PR #30 merge commit `ff6d6202583ee0e07398dee836c4f6e24375ac8f`. PR #31 is open and draft; its latest fully green Flutter CI is #226 on code commit `1bd144f488f25f8e3a7a2f988eb884717c9b94da`.  
 **Owner direction:** Online-first application. Do not spend roadmap effort on running or validating the app as a fully offline application.
 
 This is the single source of truth for the order, scope, constraints, acceptance criteria and status of future Deutsch Guide work. **Follow this file before starting every task. Update this file in every implementation step/PR/commit, however small, and update the README in the same change.** If a task changes the roadmap, update this document first in the same change set. Do not silently skip, reorder or broaden a phase. If a dependency or new issue requires a change, record the reason and obtain owner direction where product scope changes.
@@ -45,29 +45,24 @@ Build a reliable, cross-platform German-learning application covering CEFR A1–
 
 ### Merged work
 - **PR #26:** feature-flagged A2 lesson skeleton only; not a complete A2 curriculum.
-- **PR #27:** local vocabulary review schedule foundation, SQLite v1→v2 migration, due-vocabulary query; feature-flagged.
+- **PR #27:** local vocabulary review schedule foundation, SQLite v1→v2 migration and due-vocabulary query; feature-flagged.
 - **PR #29:** persistent-file test verifies the real v1→v2 migration preserves cached vocabulary and creates the schedule table/index.
 - **PR #30:** exact-answer grader, five-box Leitner scheduler, atomic local schedule writes, SQLite v2→v3 migration and tests. Merge commit: `ff6d6202583ee0e07398dee836c4f6e24375ac8f`. PR CI #185 passed formatting, analysis, tests, Android debug APK and Web build.
 - SRS remains disabled by default and is enabled with `--dart-define=FF_SRS=true`.
 
-### Known gaps — do not describe as completed
-- A learner-facing SRS review screen is implemented on PR #31; route/dashboard integration and full Phase 1 acceptance remain outstanding.
-- No completed integration of the reviewed reference vocabulary library into the review experience.
-- No complete, reliable cross-device learner progress synchronization.
-- The A2 implementation is a skeleton, not a curriculum.
-- The reference archive contains useful A1/A2/B1 source material but does not establish a complete B2–C2 curriculum.
-- The sync manager is not proof of working remote synchronization.
-- The full offline app run is intentionally out of scope.
+### Current unmerged work and known gaps
+- **Draft PR #31** contains the SRS catalog-to-schedule bridge, review screen, feature-gated `/review` route/dashboard entry, conditional database factories, Web IndexedDB support and a Windows FFI database backend. None of this is shipped on `main` until PR #31 is merged.
+- Flutter CI #226 passed the complete configured matrix on PR #31 code commit `1bd144f488f25f8e3a7a2f988eb884717c9b94da`: formatting, analysis, full tests, SRS-enabled routing, Android debug APK, Web SQLite setup/build and Windows debug build.
+- Phase 1 remains open: the branch's `pubspec.lock` is identical to `main` and does not include `sqflite_common_ffi_web`; no manual review-and-reload persistence evidence is recorded for Android, Web or Windows; Web worker/WASM serving has not been verified in a browser deployment. Web SQLite support is experimental.
+- No complete, reliable cross-device learner progress synchronization. The connectivity-gated sync manager is not proof of remote sync.
+- The A2 implementation is a skeleton, not a curriculum. The reference archive contains A1/A2/B1 material but does not establish a complete B2–C2 curriculum.
+- Full offline-app execution remains intentionally out of scope.
 
-### Validation note
-
-- Platform validation #68 ([run](https://github.com/Pratham-1171/Deutsch-Guide/actions/runs/49525177185)) passed Android debug APK, Web build, Windows desktop build, artifact uploads, platform generation, Android Supabase callback verification, dependency installation and code checks.
-- Platform validation #69 ([run](https://github.com/Pratham-1171/Deutsch-Guide/actions/runs/49525203525)) passed the same platform checks.
-- Flutter CI #188 was cancelled during setup; no Flutter checks ran in that workflow.
-- Newer Flutter CI #191 ([run](https://github.com/Pratham-1171/Deutsch-Guide/actions/runs/49703623973)) passed Dart formatting, static analysis, all 47 tests, Android debug APK build and Web build.
-- Newer platform validation #71 ([run](https://github.com/Pratham-1171/Deutsch-Guide/actions/runs/49703623981)) passed Android debug APK, Web and Windows builds, artifact uploads, platform generation and Supabase callback verification.
-- Earlier platform validation #70 failed at Android Gradle dependency resolution because Maven Central returned HTTP 429 (Too Many Requests) while downloading Kotlin artifacts. The failure was external dependency throttling, not a source compile/test failure; the subsequent #71 run passed.
-- **Current assessment:** latest main-branch Flutter CI #191 and platform validation #71 are both green. Phase 0 main-branch health gate is satisfied for these checks.
+### Main-branch validation baseline
+- Flutter CI #191 passed formatting, analysis, all 47 tests, Android debug APK build and Web build.
+- Platform validation #71 passed Android, Web and Windows builds, artifact uploads, platform generation and Supabase callback verification.
+- Platform validation #70 had a transient Maven Central HTTP 429 during Android dependency resolution; subsequent #71 passed.
+- Phase 0 main-branch health acceptance is satisfied for the checks above. The later PR #31 work remains unmerged and does not change that baseline.
 
 ---
 
@@ -76,7 +71,7 @@ Build a reliable, cross-platform German-learning application covering CEFR A1–
 Work in this order. Do not start a later phase while its stated prerequisite is unresolved unless the owner explicitly approves the exception.
 
 ### Phase 0 — Main-branch health and roadmap governance
-**Status:** In progress / first gate.
+**Status:** Satisfied — the main-branch Flutter CI #191 and platform validation #71 passed the required health checks. Later draft PR work is tracked separately and does not change the main baseline.
 
 Tasks:
 1. Recheck post-merge workflows for the current `main` commit.
@@ -90,47 +85,59 @@ Acceptance:
 - README links to this roadmap and reflects actual state.
 
 ### Phase 1 — Learner-facing vocabulary review
-**Status:** In progress — Chunks 0–4 validated by Flutter CI #214 (`49973152822`) on head `7a9a09db88eae591f049591809cf6c55ecba4f4e`; the new Web/Windows database-factory extension is implemented in draft PR #31 and awaits CI. Android, Web and Windows persistence checks remain required before Phase 1 closure. Web SQLite support is experimental.
+**Status:** In progress — draft PR #31. The full automated Flutter CI matrix passed as run #226 (`50220945475`) on code commit `1bd144f488f25f8e3a7a2f988eb884717c9b94da`. Phase 1 is not complete: `pubspec.lock` is unchanged from `main` and does not include `sqflite_common_ffi_web`; hands-on review-session persistence after reload on Android, Web and Windows, plus browser worker/WASM serving, remain unverified. Web SQLite support is experimental. Keep PR #31 draft and unmerged.
 
-Detailed execution plan: [Phase 1 SRS review implementation plan](PHASE_1_SRS_REVIEW_PLAN.md). The implementation is being delivered in small, independently reviewable chunks. Keep the SRS feature flag disabled by default throughout this phase.
+Detailed execution record: [Phase 1 SRS review implementation plan](PHASE_1_SRS_REVIEW_PLAN.md). SRS remains disabled by default.
 
-**Verified integration finding:** the A1 vocabulary asset already has stable IDs, articles, plural forms, English meanings, and approved German/English examples. The existing SRS query reads due rows joined to vocab_cache, but the current vocabulary repository did not enroll those A1 records into the cache or review schedule. Chunk 1 adds that bridge in the feature branch. Flutter CI #194 failed formatting in the repository and test files; #195–#197 flagged the test file. CI #198 passed formatting and dependency installation, then failed static analysis because `package:sqflite/sqflite.dart` duplicated exports already provided by `sqflite_common_ffi.dart`. The redundant import is removed. Flutter CI #199 then passed formatting, analysis, all Flutter tests, Android debug APK build/upload and Web build on the corrected branch head. This validates Chunk 1 only; the review UI is still not implemented. See PHASE_1_SRS_REVIEW_PLAN.md for implementation details.
+**Implemented on the PR branch:**
+1. An idempotent catalog-to-cache/schedule repository enrolls the approved A1 noun catalog under stable IDs and preserves existing schedules.
+2. A review session shows the German noun/article, accepts only the existing authored `meaningEn` answer through the deterministic grader, reveals approved content and records Again / Hard / Good / Easy through the existing SRS service.
+3. The dedicated `/review` route and dashboard entries are hidden unless `FF_SRS=true` and the platform is supported.
+4. Conditional storage setup keeps the native plugin factory on Android/iOS/macOS, initializes SQLite FFI on Windows, and uses IndexedDB through `sqflite_common_ffi_web` on Web.
+5. Session loading/error/empty/completion/refresh behavior and signed-in/demo dashboard feature gates have automated test coverage.
 
-Build the first usable SRS experience on top of PR #30:
-1. **Chunk 0 — Plan and audit (complete):** inspect the roadmap, SRS service, SQLite schema, feature flags, routing, theme, Riverpod usage, A1 vocabulary repository/asset, and current tests. Record the integration gap and implementation design in docs/PHASE_1_SRS_REVIEW_PLAN.md.
-2. **Chunk 1 — Vocabulary-to-SRS connection (implemented and validated by CI #199):** load the existing reviewed A1 catalog; cache each record under its stable vocabulary ID; enroll previously unseen records in the local due queue exactly once; deserialize only the approved article, lemma, plural, English meaning and example fields. Repeated screen visits must not reset reviewed schedules.
-3. **Chunk 2 — Review session UI (implemented and validated by Flutter CI #209):** show the German noun with its nominative article, capture an English answer, use the existing exact-match grader, reveal feedback/meaning/example, then offer Again / Hard / Good / Easy. Persist only through SrsService.recordReview.
-4. **Chunk 3 — Navigation and feature gate (Android implementation validated by Flutter CI #49960824199; Web/Windows extension pending CI):** add a dedicated `/review` route and dashboard entry only when FF_SRS is enabled and a configured storage backend is available: Android, Web or Windows. Keep iOS, Linux, macOS and Fuchsia excluded until their storage backends are explicitly configured and validated. The route must not replace or alter the existing vocabulary placeholder or A1 lesson flow while the flag is off.
-5. **Chunk 4 — Session completion and regression validation (validated by Flutter CI #214):** show due count, current/total progress, empty queue and completed session; verify schedule persistence, next-item progression, and existing A1/dashboard navigation. Tests cover loading/error/retry/empty/wrong-answer/save-failure/completion/refresh and route plus signed-in dashboard feature gates. CI runs navigation tests with `FF_SRS=true`.
-6. **Content contract:** use only the already-bundled, reviewed A1 noun records with stable IDs. meaningEn is the only accepted answer in this phase; do not generate synonyms, translate content, or infer answers. The authored bilingual example is displayed only after the answer is revealed.
-7. **Scope boundary:** no archive imports, new vocabulary, semantic grading, Leitner algorithm changes, cloud sync, teacher assignment, progress analytics or full offline-app execution. Keep FF_SRS disabled by default for all builds.
+**Automated validation passed in CI #226:**
+- Dependency installation and Dart formatting.
+- Static analysis and the full Flutter test suite.
+- Routing tests with `FF_SRS=true`.
+- Android debug APK build and artifact upload.
+- Web SQLite setup and SRS-enabled Web build.
+- Windows SRS-enabled debug build.
 
-Tests:
-- Chunk 1 repository tests prove first-time enrollment of approved A1 items, stable IDs/payload fields, no duplicate rows on repeated initialization, and schedule preservation after review.
-- Review screen states: disabled, loading, due items, empty queue, answer feedback and completed session.
-- Correct/incorrect answer boundaries; only the authored meaningEn value is accepted (case/whitespace normalization follows the existing grader).
-- Again / Hard / Good / Easy persistence and due-list refresh after an answer.
-- Navigation and regression tests prove the default feature flag keeps the review route/link hidden and existing A1 paths unchanged.
-- Formatting, static analysis, full Flutter tests, Android debug APK and Web build pass; Windows build passes in the platform workflow where supported.
+**Remaining closure gates — all required:**
+- Commit the resolver-generated `pubspec.lock` so it records `sqflite_common_ffi_web` and the exact transitive package versions; rerun CI on that committed lockfile.
+- On Android, complete an SRS review session, close/reopen the app, and confirm the reviewed item's schedule and due state persist without resetting.
+- On Web, complete a review, reload the deployed/served app, confirm IndexedDB-backed schedule persistence, and verify `sqlite3.wasm` plus the service-worker asset are fetched and registered correctly. A successful build alone is insufficient; the package documents Web support as experimental.
+- On Windows, complete a review session, close/reopen the app, and verify the SQLite schedule under `LOCALAPPDATA/deutsch_guide` persists.
+- Record the exact device/browser/Windows environment, outcome and any errors in the Phase 1 plan and README.
+- Keep `FF_SRS` disabled by default; preserve the existing A1 lesson routes, curriculum, answer keys and NLP behavior.
 
-Not included: cloud SRS sync, semantic grading, teacher assignment, or changing the Leitner algorithm.
+Out of scope: full offline-app execution, cloud SRS sync, semantic grading, teacher assignments, progress analytics, and SRS availability on Linux/iOS/macOS/Fuchsia.
 
 ### Phase 2 — Vocabulary source audit and integration
-**Status:** Planned; reference archive is available.
+**Status:** Planned — detailed plan added in [PHASE_2_VOCABULARY_SOURCE_PLAN.md](PHASE_2_VOCABULARY_SOURCE_PLAN.md). Planning may proceed now; implementation is blocked until Phase 1 is closed and merged.
 
-Tasks:
-1. Compare archive vocabulary records against current app assets and existing A1 curriculum.
-2. Record duplicates, conflicts, missing articles/plurals, CEFR labels, translations, examples and provenance.
-3. Approve a canonical, versioned vocabulary schema and stable IDs.
-4. Integrate reviewed records in small slices, preserving existing A1 content and answer keys.
-5. Link each approved word to CEFR level, topic/lesson and relevant grammar/verb metadata where evidence exists.
-6. Generate or update the NLP lexicon from the canonical data rather than maintaining competing dictionaries.
+**Outcome:** create a reviewed, versioned vocabulary source for Deutsch Guide by comparing the preserved German reference archive against the current A1 vocabulary asset, A1 lesson curriculum and Dart NLP lexicon. Integrate only reviewed records in small slices. The source archive is evidence for review, not permission for bulk import.
 
-Acceptance:
-- Automated unique-ID/schema/required-field validation.
-- Duplicate and conflict report included with each data import.
-- Human review for noun articles, plurals, verb forms, translations and examples.
-- Data tests prove existing A1 content is unchanged unless an explicitly reviewed migration says otherwise.
+**Execution chunks:**
+1. **Source inventory and baseline:** obtain the exact preserved source snapshots and checksums referenced by `GERMAN_REFERENCE_MASTER.md`; inventory vocabulary records and capture current app-data baselines without modifying content.
+2. **Canonical data contract:** confirm noun fields, CEFR/provenance metadata, stable-ID policy, duplicate/sense handling and versioning. Keep the existing A1 v1 reader/SRS contract backward-compatible; use a new schema version or adapter for any wider record shape.
+3. **Comparison report:** compare source candidates against `a1_vocabulary.json`, `a1.json` and `GermanLexicon`; report exact/near duplicates, conflicting articles/plurals, meanings, examples, CEFR differences, source-only and app-only records. Do not auto-resolve conflicts.
+4. **Reviewed A1 noun slice:** integrate only owner-approved, evidence-supported A1 nouns; preserve existing IDs and content; retain source provenance and increment the catalog content version.
+5. **NLP lexicon bridge:** derive only validated lexical metadata from the canonical catalog; keep current hand-authored rules/forms where evidence is absent and prove behavior parity with regression tests.
+6. **Validation and handoff:** run schema/ID/duplicate/CEFR checks, content regression tests, NLP tests and Flutter CI; publish the audit report and next small content slice.
+
+**Acceptance:**
+- A reproducible inventory and duplicate/conflict report identifies source path, archive/version, source CEFR and review decision.
+- Canonical schema and stable-ID policy are documented; existing IDs never change silently.
+- Human review approves articles, plurals, meanings, examples and CEFR placement for every imported record.
+- Automated checks validate required fields, supported levels, unique IDs/lemmas and source provenance.
+- Existing A1 lesson curriculum and answer keys are unchanged unless a separately approved migration is documented and tested.
+- SRS continues to use only approved records and the current exact-answer contract; no unreviewed synonyms are added.
+- NLP regression tests prove that derived lexicon changes do not remove existing terms or alter established feedback.
+- README, roadmap and this plan record each data-import chunk and its actual validation.
+
+Not included: bulk import of A2/B1 curricula, phrase-pattern and grammar lesson engines, copying the reference app/LMS/backend code, new learner UI, semantic grading, cross-device sync, or full offline-app execution.
 
 ### Phase 3 — Learner progress model and persistence
 **Status:** Planned.
@@ -409,7 +416,7 @@ A task is complete only when:
 
 **17 December 2026 — SRS dashboard regression validation:** Flutter CI #214 (`49973152822`) passed on PR #31 head `7a9a09db88eae591f049591809cf6c55ecba4f4e`: dependency installation, Dart formatting, static analysis, full Flutter tests, routing tests with `FF_SRS=true`, Android debug APK build/upload and Web build all passed. This validates the signed-in dashboard feature-gate test as well as prior Chunk 4 coverage.
 
-**17 December 2026 — Web and Windows SRS storage extension (implementation pending CI):** added a conditional database-factory selector. Android retains the sqflite plugin factory; Windows initializes `sqflite_common_ffi` and stores the database under the user's `LOCALAPPDATA/deutsch_guide`; Web selects `databaseFactoryFfiWeb` and uses IndexedDB. Added the Web worker/WASM setup command to CI and platform-scaffold workflows, added a Windows debug build job, and expanded the feature gate to Android, Web and Windows. The Web package requires Dart 3.14+, so the declared Dart SDK minimum is raised to 3.12.0. Run `dart run sqflite_common_ffi_web:setup --force` before local Web builds. This is local database persistence, not a promise of full offline app execution or cloud sync. CI, lockfile regeneration and real Android/Web/Windows persistence checks are pending. Phase 1 remains open; PR #31 remains draft/unmerged.
+**17 December 2026 — Web and Windows SRS storage extension (implementation pending CI):** added a conditional database-factory selector. Android retains the sqflite plugin factory; Windows initializes `sqflite_common_ffi` and stores the database under the user's `LOCALAPPDATA/deutsch_guide`; Web selects `databaseFactoryFfiWeb` and uses IndexedDB. Added the Web worker/WASM setup command to CI and platform-scaffold workflows, added a Windows debug build job, and expanded the feature gate to Android, Web and Windows. The Web package requires Dart 3.14+, so the declared Dart SDK minimum is raised to 3.14.0. Run `dart run sqflite_common_ffi_web:setup --force` before local Web builds. This is local database persistence, not a promise of full offline app execution or cloud sync. CI, lockfile regeneration and real Android/Web/Windows persistence checks are pending. Phase 1 remains open; PR #31 remains draft/unmerged.
 
 
 **17 December 2026 — Dependency lockfile capture:** the Flutter CI Android build artifact now includes the resolved `pubspec.lock`. This is a temporary handoff to regenerate the checked-in lockfile from the exact CI resolver output; do not consider dependency setup complete until that lockfile is committed and validated.
@@ -417,3 +424,8 @@ A task is complete only when:
 **18 December 2026 — PR #31 formatting correction prepared:** CI #224 (`50039655856`) failed at `dart format --output=none --set-exit-if-changed lib test`, which reported 35 files for reformatting. The Windows SRS-enabled debug build passed; static analysis, Flutter tests, SRS-enabled routing, Android APK and Web setup/build were skipped after the Linux formatting failure. Applied the supplied Dart 3.14 formatting-only patch to those 35 files; no behavior change is intended. Rerun CI before treating formatting as validated. The declared Dart SDK minimum is 3.14.0. `pubspec.lock` regeneration/commit and real Android/Web/Windows persistence checks are still pending; Phase 1 remains open and PR #31 remains draft/unmerged.
 
 **18 December 2026 — SRS analyzer lint correction prepared:** CI #50220168944 passed dependency installation and Dart formatting (`66 files, 0 changed`), then failed `flutter analyze` on four `prefer_initializing_formals` diagnostics: one in `SrsService` and three in `SrsReviewRepository`. The correction uses private initializing-formal constructors behind public redirecting constructors. This keeps existing public named arguments (`database`, `vocabularyRepository`, `srsService`) intact; the supplied patch's direct private named parameters would have broken test callers in separate Dart libraries. Windows SRS-enabled build passed. Tests, SRS routing, Android and Web builds were skipped. Rerun CI to validate the correction. Lockfile and manual persistence checks remain pending; Phase 1 remains open, PR #31 stays draft/unmerged.
+
+
+**18 December 2026 — PR #31 full automated validation passed:** Flutter CI #226 (`50220945475`) passed dependency installation, Dart formatting, static analysis, full Flutter tests, routing tests with `FF_SRS=true`, Android debug APK build/upload, Web SQLite setup and SRS-enabled Web build, and the Windows SRS-enabled debug build on code commit `1bd144f488f25f8e3a7a2f988eb884717c9b94da`. This is a green automated build/test matrix, not proof of runtime persistence. The checked-in `pubspec.lock` on the PR branch is byte-for-byte identical to `main` and lacks the newly declared Web SQLite package; Android/Web/Windows review-and-reload checks and browser worker/WASM serving verification remain open. Phase 1 stays in progress and PR #31 remains draft/unmerged.
+
+**18 December 2026 — Phase 2 plan prepared:** added [PHASE_2_VOCABULARY_SOURCE_PLAN.md](PHASE_2_VOCABULARY_SOURCE_PLAN.md). The plan begins with exact source inventory, provenance, schema/ID policy and a conflict report before any import. It protects the current A1 lesson curriculum, answer keys and Dart NLP behavior. This is documentation only; Phase 2 implementation is blocked until Phase 1 is closed and merged.
