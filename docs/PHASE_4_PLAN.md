@@ -192,3 +192,8 @@ Flutter CI #230 (`50291367133`) installed dependencies but stopped at the Dart f
 ### Authenticated CI artifact configuration correction (2026-12-18)
 
 The debug APK workflow now uses the same repository secrets as the production release workflow (`SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`) when creating `config.env`. It fails rather than produce an authenticated artifact if either secret is missing and never prints their values. `EnvConfig` ignores common template tokens and gives valid build-time defines precedence over dotenv, preventing placeholder assets from shadowing real values. Widget/config tests cover configured sign-in routing and placeholder rejection. CI validation is pending.
+
+
+### Auth regression-test lifecycle correction (2026-12-18)
+
+Flutter CI #232 (`50291898694`) passed the Windows debug build and Linux setup, dependency installation, Dart formatting and static analysis. The full Flutter test suite reported 63 passes and one failure: the new auth routing widget test created a `SupabaseClient` with auto-refresh enabled, which scheduled a periodic token-refresh timer in Flutter's fake-async test zone. Updated only the test client to set `AuthClientOptions(autoRefreshToken: false)` and register `client.dispose` as test teardown. The production Supabase client keeps automatic token refresh enabled. Fresh CI validation is required.

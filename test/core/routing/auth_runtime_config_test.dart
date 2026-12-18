@@ -23,7 +23,9 @@ SUPABASE_ANON_KEY=test-publishable-key
       final client = SupabaseClient(
         'https://auth-runtime-config.supabase.co',
         'test-publishable-key',
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
       );
+      addTearDown(client.dispose);
 
       await tester.pumpWidget(
         ProviderScope(
