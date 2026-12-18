@@ -54,9 +54,10 @@ class SrsReviewSchedule {
 /// learner-reported recall quality remain separate: callers should record
 /// [SrsAnswerQuality.again] after an incorrect answer.
 class SrsService {
-  SrsService({Database? database, bool? enabled})
-    : _database = database,
-      _enabled = enabled ?? FeatureFlags.enableSRS;
+  SrsService({Database? database, bool? enabled}) : this._(database, enabled);
+
+  SrsService._(this._database, bool? enabled)
+    : _enabled = enabled ?? FeatureFlags.enableSRS;
 
   static const List<int> _intervalDaysByBox = [1, 2, 4, 7, 14];
 

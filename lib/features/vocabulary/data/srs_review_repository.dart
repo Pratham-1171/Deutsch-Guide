@@ -16,9 +16,13 @@ class SrsReviewRepository {
     required VocabularyRepository vocabularyRepository,
     required SrsService srsService,
     Database? database,
-  }) : _vocabularyRepository = vocabularyRepository,
-       _srsService = srsService,
-       _database = database;
+  }) : this._(vocabularyRepository, srsService, database);
+
+  const SrsReviewRepository._(
+    this._vocabularyRepository,
+    this._srsService,
+    this._database,
+  );
 
   final VocabularyRepository _vocabularyRepository;
   final SrsService _srsService;
