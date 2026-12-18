@@ -25,6 +25,14 @@ This phase establishes the data ownership and platform foundations needed before
 - Profile model tests and structural database security assertions have been added.
 - Physical Android email-confirmation/password-recovery testing and real Web sign-in/session testing remain outstanding.
 
+## Authentication runtime configuration correction (2026-12-18)
+
+The CI debug APK showed the demo dashboard instead of the login page even though its build setup copied the configured `.env.example` file into the bundled `config.env` asset. The cause was a split configuration source: `main.dart` initialized Supabase from `EnvConfig`, while the router, authentication/profile providers and `AuthPageFrame` checked `AppConfig.hasSupabase`, which reads only compile-time `--dart-define` values. The CI APK does not pass those defines.
+
+The PR #31 branch now uses `EnvConfig.hasSupabase` consistently for auth routing, auth/profile repository availability and the sign-in form. Supabase client access is supplied through a shared Riverpod provider so the route can be regression-tested with a controlled client. A new widget test loads valid dotenv values without any compile-time defines, starts the application and expects the sign-in route and form rather than the demo dashboard. CI validation of this correction is pending. The no-Supabase demo mode remains available when the runtime URL/key are absent or invalid.
+
+Physical-device sign-in, session restoration, sign-up confirmation and password-reset callback testing are still required; a passing widget test does not replace live-service verification.
+
 ## Scope
 
 ### 4.1 — Generate and configure platform projects

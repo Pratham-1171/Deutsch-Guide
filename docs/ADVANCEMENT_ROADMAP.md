@@ -2,7 +2,7 @@
 
 **Last updated:** 18 December 2026  
 **Canonical branch:** `main`  
-**Status baseline:** PRs #27, #29 and #30 are merged; PR #30 merge commit `ff6d6202583ee0e07398dee836c4f6e24375ac8f`. PR #31 is open and draft; its latest fully green Flutter CI is #226 on code commit `1bd144f488f25f8e3a7a2f988eb884717c9b94da`.  
+**Status baseline:** PRs #27, #29 and #30 are merged; PR #30 merge commit `ff6d6202583ee0e07398dee836c4f6e24375ac8f`. PR #31 is open and draft; its latest fully green configured Flutter CI is #229 on lockfile commit `1b62ab4657f2b159afa3df1bf65f72f0ce5c4692`.  
 **Owner direction:** Online-first application. Do not spend roadmap effort on running or validating the app as a fully offline application.
 
 This is the single source of truth for the order, scope, constraints, acceptance criteria and status of future Deutsch Guide work. **Follow this file before starting every task. Update this file in every implementation step/PR/commit, however small, and update the README in the same change.** If a task changes the roadmap, update this document first in the same change set. Do not silently skip, reorder or broaden a phase. If a dependency or new issue requires a change, record the reason and obtain owner direction where product scope changes.
@@ -52,8 +52,11 @@ Build a reliable, cross-platform German-learning application covering CEFR A1–
 
 ### Current unmerged work and known gaps
 - **Draft PR #31** contains the SRS catalog-to-schedule bridge, review screen, feature-gated `/review` route/dashboard entry, conditional database factories, Web IndexedDB support and a Windows FFI database backend. None of this is shipped on `main` until PR #31 is merged.
-- Flutter CI #226 passed the complete configured matrix on PR #31 code commit `1bd144f488f25f8e3a7a2f988eb884717c9b94da`: formatting, analysis, full tests, SRS-enabled routing, Android debug APK, Web SQLite setup/build and Windows debug build.
-- Phase 1 remains open: the CI #228 resolver-generated `pubspec.lock` is now committed on the PR branch (27,495 bytes; SHA-256 `f1210733aaa8db5b8ab5fe8ede44574ad94f808d061998431048ceb851c01674`), resolving `sqflite_common_ffi_web 1.3.2`, `sqflite_common_ffi 2.4.8` and `sqlite3 3.9.3`. CI must be rerun on the commit containing this lockfile. No manual review-and-reload persistence evidence is recorded for Android, Web or Windows; Web worker/WASM serving has not been verified in a browser deployment. Web SQLite support is experimental.
+- Flutter CI #226 passed the initial complete configured matrix on implementation commit `1bd144f488f25f8e3a7a2f988eb884717c9b94da`.
+- Flutter CI #229 passed the committed lockfile head `1b62ab4657f2b159afa3df1bf65f72f0ce5c4692`: formatting, analysis, full tests, SRS-enabled routing, Android debug APK build/upload, Web SQLite setup/build and Windows SRS-enabled debug build. The run artifact includes `deutsch-guide-debug-apk`.
+- The resolver-generated `pubspec.lock` from CI #228 is committed (27,495 bytes; SHA-256 `f1210733aaa8db5b8ab5fe8ede44574ad94f808d061998431048ceb851c01674`) and validated by #229; it resolves `sqflite_common_ffi_web 1.3.2`, `sqflite_common_ffi 2.4.8` and `sqlite3 3.9.3`.
+- **Authentication defect found in the tested CI APK:** app startup loads `config.env` through `EnvConfig`, but route/auth/profile consumers previously used `AppConfig.hasSupabase` (compile-time `--dart-define` only). As the CI APK does not pass those defines, it treated a configured Supabase build as demo mode and bypassed sign-in. The PR branch now aligns those consumers with runtime `EnvConfig`, centralizes the injectable Supabase client and adds a dotenv-backed sign-in routing regression test. The fix is committed but awaits CI validation.
+- Phase 1 remains open: no manual SRS review-and-reload persistence evidence is recorded for Android, Web or Windows; Web worker/WASM serving has not been verified in a browser deployment. Web SQLite support is experimental.
 - No complete, reliable cross-device learner progress synchronization. The connectivity-gated sync manager is not proof of remote sync.
 - The A2 implementation is a skeleton, not a curriculum. The reference archive contains A1/A2/B1 material but does not establish a complete B2–C2 curriculum.
 - Full offline-app execution remains intentionally out of scope.
@@ -85,7 +88,7 @@ Acceptance:
 - README links to this roadmap and reflects actual state.
 
 ### Phase 1 — Learner-facing vocabulary review
-**Status:** In progress — draft PR #31. The full automated Flutter CI matrix passed as run #226 (`50220945475`) on code commit `1bd144f488f25f8e3a7a2f988eb884717c9b94da`. Phase 1 is not complete: `pubspec.lock` is unchanged from `main` and does not include `sqflite_common_ffi_web`; hands-on review-session persistence after reload on Android, Web and Windows, plus browser worker/WASM serving, remain unverified. Web SQLite support is experimental. Keep PR #31 draft and unmerged.
+**Status:** In progress — draft PR #31. The committed resolver lockfile has been validated by Flutter CI #229 (`50287830196`) on commit `1b62ab4657f2b159afa3df1bf65f72f0ce5c4692`; formatting, analysis, tests, SRS routing, Android APK, Web SQLite setup/build and Windows SRS build passed. Phase 1 is not complete: hands-on review-session persistence after reload on Android, Web and Windows, plus browser worker/WASM serving, remain unverified. Web SQLite support is experimental. Keep PR #31 draft and unmerged.
 
 Detailed execution record: [Phase 1 SRS review implementation plan](PHASE_1_SRS_REVIEW_PLAN.md). SRS remains disabled by default.
 
@@ -178,7 +181,7 @@ Acceptance:
 - Retry failures are visible and recover without data loss.
 
 ### Phase 5 — Authentication, security and platform readiness
-**Status:** Ongoing audit; close gaps alongside Phases 3–4.
+**Status:** Ongoing audit; the runtime configuration mismatch that bypassed sign-in on dotenv-configured builds has been corrected on the PR #31 branch, with a routing regression test awaiting CI. Physical-device sign-in/session restoration and callback checks remain open.
 
 Tasks:
 1. Verify registration, email confirmation, sign-in, password reset, sign-out and session restoration on supported platforms.
@@ -435,3 +438,10 @@ A task is complete only when:
 
 
 **18 December 2026 — CI #228 passed and the dependency lockfile was committed:** CI #228 (`50224107446`) passed every configured Linux step (dependency install, formatting, analysis, full tests, SRS-enabled routing, Android debug APK upload, Web SQLite setup/build) and the Windows SRS-enabled debug build on documentation commit `c02f0ea70bf0bfce814e34e00ef1925e19353e19`. The exact 27,495-byte resolver-generated `pubspec.lock` was committed from the CI Android artifact. SHA-256: `f1210733aaa8db5b8ab5fe8ede44574ad94f808d061998431048ceb851c01674`. Resolved versions include `sqflite_common_ffi_web 1.3.2`, `sqflite_common_ffi 2.4.8`, `sqflite_common 2.5.18+1` and `sqlite3 3.9.3`; Dart SDK floor is 3.14.0. Run the full CI matrix again on this lockfile commit. Manual Android/Web/Windows review-and-reload persistence checks and served-Web worker/WASM verification remain the only non-lockfile Phase 1 closure blockers. Keep PR #31 draft until those checks pass.
+
+
+### 18 December 2026 — Lockfile CI and authentication routing correction
+
+- Flutter CI #229 (`50287830196`) passed all configured Linux and Windows jobs on PR #31 lockfile commit `1b62ab4657f2b159afa3df1bf65f72f0ce5c4692`. The exact resolver-generated lockfile is now validated; Phase 1's remaining blockers are hands-on Android/Web/Windows SRS persistence and browser worker/WASM serving checks.
+- The tested APK exposed an auth configuration mismatch. `main.dart` loads Supabase from `config.env` using `EnvConfig`, while `app_router.dart`, auth/profile providers and `AuthPageFrame` previously checked `AppConfig.hasSupabase`, which only sees compile-time defines. CI's APK was therefore routed to demo mode despite bundled valid public Supabase configuration.
+- The PR branch now uses `EnvConfig.hasSupabase` consistently, shares the client through an injectable Riverpod provider, and adds a regression test that expects a configured dotenv build to redirect `/` to the sign-in screen. This change is committed; CI result is pending. It does not change the intended no-backend demo mode when valid runtime configuration is absent.

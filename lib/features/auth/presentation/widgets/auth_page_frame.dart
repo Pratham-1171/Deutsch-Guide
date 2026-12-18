@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/config/app_config.dart';
+import '../../../../core/config/env_config.dart';
 
 class AuthPageFrame extends StatelessWidget {
   const AuthPageFrame({
@@ -107,7 +107,7 @@ class AuthPageFrame extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 28),
-                            if (!AppConfig.hasSupabase) ...[
+                            if (!EnvConfig.hasSupabase) ...[
                               const Icon(Icons.cloud_off_outlined, size: 32),
                               const SizedBox(height: 12),
                               const Text(

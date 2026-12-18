@@ -1,6 +1,6 @@
 # Phase 1 — SRS Vocabulary Review Implementation Plan
 
-**Status:** In progress — the implementation and test suite, including the Windows/Web storage extension, passed Flutter CI #226 (`50220945475`) on code commit `1bd144f488f25f8e3a7a2f988eb884717c9b94da`. The CI #228 resolver-generated `pubspec.lock` is now committed on the PR branch (27,495 bytes; SHA-256 `f1210733aaa8db5b8ab5fe8ede44574ad94f808d061998431048ceb851c01674`), resolving `sqflite_common_ffi_web 1.3.2`, `sqflite_common_ffi 2.4.8` and `sqlite3 3.9.3`. CI must be rerun on the lockfile commit. Manual SRS review/reload persistence checks on Android, Web and Windows and browser worker/WASM serving verification have not yet been recorded. Web SQLite support is experimental.**Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
+**Status:** In progress — the implementation, test suite, Windows/Web storage extension and committed resolver lockfile passed Flutter CI #229 (`50287830196`) on commit `1b62ab4657f2b159afa3df1bf65f72f0ce5c4692`. The lockfile (27,495 bytes; SHA-256 `f1210733aaa8db5b8ab5fe8ede44574ad94f808d061998431048ceb851c01674`) resolves `sqflite_common_ffi_web 1.3.2`, `sqflite_common_ffi 2.4.8` and `sqlite3 3.9.3`. Manual SRS review/reload persistence checks on Android, Web and Windows and browser worker/WASM serving verification have not yet been recorded. Web SQLite support is experimental.**Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
 **Target branch:** feat/srs-review-ui  
 **Baseline:** main commit 5a08b84ebadf627552008ac0b6ba49309d35ca58 (16 December 2026)
 
@@ -301,3 +301,6 @@ Phase 1 is complete only when:
 
 
 **18 December 2026 — CI #228 passed; resolver-generated lockfile committed:** both CI #228 jobs passed on commit `c02f0ea70bf0bfce814e34e00ef1925e19353e19`. The exact lockfile from its Android build artifact is now added to this branch (27,495 bytes; SHA-256 `f1210733aaa8db5b8ab5fe8ede44574ad94f808d061998431048ceb851c01674`). It resolves `sqflite_common_ffi_web 1.3.2`, `sqflite_common_ffi 2.4.8`, `sqflite_common 2.5.18+1` and `sqlite3 3.9.3`, with Dart SDK constraint `>=3.14.0 <4.0.0`. Run CI again on this lockfile commit. Manual Android/Web/Windows review-and-reload checks and served Web worker/WASM verification remain outstanding; Phase 1 is still open.
+
+
+**18 December 2026 — Lockfile CI #229 passed:** the Linux job passed dependency installation, Dart formatting, static analysis, full Flutter tests, SRS-enabled routing, Android debug APK build/upload, Web SQLite setup and SRS-enabled Web build. The Windows job passed the SRS-enabled debug build. The `pubspec.lock` commit is validated. Manual Android/Web/Windows persistence and Web worker/WASM checks remain the Phase 1 closure blockers.
