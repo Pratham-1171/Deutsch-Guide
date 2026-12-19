@@ -90,7 +90,7 @@ Acceptance:
 ### Phase 1 — Learner-facing vocabulary review
 - **19 December 2026 post-merge validation:** PR #31 squash-merged as `a5df751b5317e41ababe3357748ed3637c1cb996`. Flutter CI #236 and platform validation #74 both passed on the merge commit. Automated validation is green; real Android/Windows restart persistence and served-Web IndexedDB/worker/WASM checks remain pending. See `docs/PHASE_1_SRS_REVIEW_PLAN.md` for the exact verification procedure.
 
-**Status:** In progress — draft PR #31. The committed resolver lockfile has been validated by Flutter CI #229 (`50287830196`) on commit `1b62ab4657f2b159afa3df1bf65f72f0ce5c4692`; formatting, analysis, tests, SRS routing, Android APK, Web SQLite setup/build and Windows SRS build passed. Phase 1 is not complete: hands-on review-session persistence after reload on Android, Web and Windows, plus browser worker/WASM serving, remain unverified. Web SQLite support is experimental. Keep PR #31 draft and unmerged.
+**Status:** Implementation merged in PR #31 on 19 December 2026 (merge commit `a5df751b5317e41ababe3357748ed3637c1cb996`). Flutter CI #235 passed on the PR head; post-merge Flutter CI #236 and platform validation #74 passed on `main`. The configured automated matrix passed formatting, analysis, all tests, SRS-enabled routing, Android APK, Web SQLite setup/build and Windows SRS build. **Runtime acceptance remains pending:** hands-on review/restart persistence on Android and Windows, and served-browser IndexedDB persistence plus worker/WASM registration on Web. Do not mark these as passed based on builds alone. Web SQLite support is experimental.
 
 Detailed execution record: [Phase 1 SRS review implementation plan](PHASE_1_SRS_REVIEW_PLAN.md). SRS remains disabled by default.
 
