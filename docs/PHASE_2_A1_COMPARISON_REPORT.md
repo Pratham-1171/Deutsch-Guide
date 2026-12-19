@@ -32,26 +32,33 @@ All 2,946 source keys are unique. The source record shape is source key, article
 
 ## 3. Comparison with the current app A1 noun catalog
 
-The existing app catalog contains 61 reviewed A1 noun records. 59 match a source lemma and article; two app entries have no matching record in this source snapshot. No article disagreement was found among the matching records.
+The existing app catalog contains 61 reviewed A1 noun records. 59 match a source lemma and article; two app entries have no matching record in this source snapshot. No article disagreement was found among the matching records. The meaning classification asks whether every English sense in the app gloss is represented by the source gloss; extra source senses are separately flagged.
 
 | Result | Count |
 |---|---:|
-| Same lemma/article and equivalent English gloss | 53 |
-| Meaning wording/sense-scope needs review | 5 |
-| Meaning nuance needs domain review | 1 |
+| Same lemma/article and app meaning covered by source gloss | 56 |
+| Meaning disagreement (app sense not covered by source) | 3 |
 | App-only | 2 |
 | Article disagreement | 0 |
 
+Additional review flags: 2 source records include additional senses beyond the narrower app gloss; 1 parenthetical meaning nuance (`Orange`); 4 provisional topic-map differences.
+
 ### Meaning / wording reviews
 
-| App ID | Existing app meaning | Source gloss | Review reason |
+| App ID | Existing app meaning | Source gloss | Classification / review note |
 |---|---|---|---|
-| `noun.freund` | friend (male) | friend / boyfriend | Source includes an additional relationship sense; confirm the intended catalog scope. |
-| `noun.freundin` | friend (female) | friend / girlfriend | Source includes an additional relationship sense; confirm the intended catalog scope. |
-| `noun.brot` | bread; loaf | bread | App gloss includes the countable loaf sense absent from the source gloss. |
-| `noun.rechnung` | bill; invoice | bill / check | Partial English wording overlap; confirm the intended regional and invoice senses. |
-| `noun.stunde` | hour; lesson | hour | App gloss includes the lesson/class-period sense absent from the source gloss. |
-| `noun.orange` | orange (fruit) | orange | Source gloss is not domain-specific; retain the app disambiguator unless independently reviewed. |
+| `noun.brot` | bread; loaf | bread | `meaning_disagreement`: app gloss adds the countable loaf sense not represented by the source. |
+| `noun.rechnung` | bill; invoice | bill / check | `meaning_disagreement`: app invoice sense is not represented by the source gloss. |
+| `noun.stunde` | hour; lesson | hour | `meaning_disagreement`: app lesson/class-period sense is not represented by the source. |
+
+### Covered app meanings with additional source senses
+
+| App ID | Existing app meaning | Source gloss | Flag |
+|---|---|---|---|
+| `noun.freund` | friend (male) | friend / boyfriend | `source_has_additional_senses` |
+| `noun.freundin` | friend (female) | friend / girlfriend | `source_has_additional_senses` |
+
+The app meanings are covered by the broader source glosses, but the additional source senses are disclosed for review. `noun.orange` is also covered (`orange (fruit)` → `orange`) and carries `meaning_nuance` because the source does not retain the app's parenthetical disambiguation.
 
 ### App-only entries
 
@@ -104,4 +111,4 @@ Examples:
 - No plural, part of speech or example is invented. No reference-only record is enrolled in SRS.
 - This report is reproducible from the supplied bundle and ZIP module snapshots. The ZIP module evidence is verified; the RAR and external checksum manifest remain unverified.
 
-**Reproducibility:** run `dart tool/phase2_compare.dart --write`. The pure-Dart comparator reads the same 11 checked-in source segments and `a1_vocabulary.json`; it writes a full Markdown report and machine-readable JSON under `docs/phase2/`. Gloss comparison splits both sides on `/`, `;` and `,`, removes parenthetical gloss notes for token comparison, and flags partial overlaps for review rather than treating them as equivalence. It never changes source/app records or makes approval decisions. `test/data/phase2_source_comparison_test.dart` protects the current comparison totals and review-state invariants.
+**Reproducibility:** run `dart tool/phase2_compare.dart --write`. The pure-Dart comparator reads the same 11 checked-in source segments and `a1_vocabulary.json`; it writes a full Markdown report and machine-readable JSON under `docs/phase2/`. Gloss comparison splits both sides on `/`, `;` and `,`, removes parenthetical gloss notes for token comparison, and classifies a record as a coverage match only when every app gloss component appears in the source gloss. Extra source senses and parenthetical nuance are separate flags; app senses missing from the source remain meaning disagreements. It never changes source/app records or makes approval decisions. `test/data/phase2_source_comparison_test.dart` protects the current comparison totals and review-state invariants.
