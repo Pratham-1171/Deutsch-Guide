@@ -475,3 +475,6 @@ A task is complete only when:
 
 
 **19 December 2026 — PR #35 test failures corrected:** normal CI #262 passed dependency resolution, Dart formatting and analysis; its test suite identified (1) a missing Flutter widget import for `ValueKey`, (2) a comparator that required app/source gloss sets to be identical rather than allowing the app gloss to be a covered subset of the source gloss, and (3) an asset-load timing dependency in the screen filter test. The missing import is added; comparison now requires every app gloss component to be present in the source gloss while parenthetical nuance is flagged only when normalized meaning sets match; the screen tests use a small injected fixture while repository tests continue validating the full source asset. The two temporary formatter workflows passed and were removed. PR #35 remains draft pending full CI on the latest head; no merge or runtime acceptance claim is made.
+
+
+**19 December 2026 — PR #35 analyzer-only correction:** CI #267 confirmed the latest comparator and deterministic UI fixture changes passed Dart formatting, but analysis reported that `material_ui` already exports `ValueKey`/widget symbols, making the explicit `flutter/widgets.dart` import redundant. Removed that import only. No application behavior or data changed; a fresh full CI run is pending.
