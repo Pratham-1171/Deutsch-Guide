@@ -61,7 +61,10 @@ const provisionalTopicMap = <String, Set<String>>{
     'Public Transport & Airport Detail',
   },
   'time_calendar': {'Time & Calendar', 'More Time & Frequency Expressions'},
-  'school_learning': {'School & Education', 'School Subjects & Academic Fields'},
+  'school_learning': {
+    'School & Education',
+    'School Subjects & Academic Fields',
+  },
   'personal_information': {
     'Pronouns, Question Words & Basics',
     'Everyday Expressions & Small Talk',
@@ -92,10 +95,7 @@ String variantKey(String value) {
 /// This is a comparison heuristic, not a semantic equivalence engine.
 List<String> meaningParts(String meaning) => meaning
     .split(RegExp(r'\s*[/;,]\s*'))
-    .map((part) => part
-        .replaceAll(RegExp(r'\(.*?\)'), '')
-        .trim()
-        .toLowerCase())
+    .map((part) => part.replaceAll(RegExp(r'\(.*?\)'), '').trim().toLowerCase())
     .where((part) => part.isNotEmpty)
     .toList();
 
@@ -126,20 +126,19 @@ bool _containsMeaningOverlap(String appMeaning, String sourceMeaning) {
 }
 
 bool _hasParentheticalNuance(String appMeaning, String sourceMeaning) {
-  final appHasParenthetical = appMeaning.contains('(') && appMeaning.contains(')');
+  final appHasParenthetical =
+      appMeaning.contains('(') && appMeaning.contains(')');
   final sourceHasParenthetical =
       sourceMeaning.contains('(') && sourceMeaning.contains(')');
   return appHasParenthetical &&
       !sourceHasParenthetical &&
-      meaningParts(appMeaning).toSet().difference(
-            meaningParts(sourceMeaning).toSet(),
-          ).isEmpty;
+      meaningParts(appMeaning)
+          .toSet()
+          .difference(meaningParts(sourceMeaning).toSet())
+          .isEmpty;
 }
 
-AppComparison compareAppRecord(
-  AppRecord app,
-  List<SourceRecord> source,
-) {
+AppComparison compareAppRecord(AppRecord app, List<SourceRecord> source) {
   final flags = <String>[];
   final sameLemma = source
       .where(
@@ -153,24 +152,26 @@ AppComparison compareAppRecord(
   var chosen = <SourceRecord>[];
 
   if (sameLemma.isNotEmpty) {
-    final sameArticle =
-        sameLemma.where((candidate) => candidate.article == app.article).toList();
+    final sameArticle = sameLemma
+        .where((candidate) => candidate.article == app.article)
+        .toList();
     if (sameArticle.isEmpty) {
       classification = classArticle;
       chosen = sameLemma;
     } else {
       chosen = sameArticle;
       final matching = sameArticle
-          .where((candidate) =>
-              meaningParts(candidate.en).toSet() ==
-              meaningParts(app.meaningEn).toSet())
+          .where(
+            (candidate) =>
+                meaningParts(candidate.en).toSet() ==
+                meaningParts(app.meaningEn).toSet(),
+          )
           .toList();
       if (matching.isNotEmpty) {
         classification = classExact;
         chosen = matching;
         if (matching.any(
-          (candidate) =>
-              _hasParentheticalNuance(app.meaningEn, candidate.en),
+          (candidate) => _hasParentheticalNuance(app.meaningEn, candidate.en),
         )) {
           flags.add('meaning_nuance');
         }
@@ -189,8 +190,7 @@ AppComparison compareAppRecord(
     final variants = source
         .where(
           (candidate) =>
-              candidate.hasSourceArticle &&
-              variantKey(candidate.de) == key,
+              candidate.hasSourceArticle && variantKey(candidate.de) == key,
         )
         .toList(growable: false);
     if (variants.isNotEmpty) {
@@ -232,9 +232,7 @@ List<SourceRecord> sourceOnlyCandidates(
         (record) =>
             record.hasSourceArticle &&
             record.level == level &&
-            !covered.contains(
-              '${record.article}|${record.de.toLowerCase()}',
-            ),
+            !covered.contains('${record.article}|${record.de.toLowerCase()}'),
       )
       .toList(growable: false);
 }

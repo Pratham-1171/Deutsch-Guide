@@ -53,24 +53,26 @@ class _ReferenceVocabularyScreenState
   }
 
   Widget _buildCatalogue(ReferenceVocabularyCatalog catalogue) {
-    final entries = catalogue.entries.where((entry) {
-      if (_level != 'All' && entry.topic.sourceLevel != _level) {
-        return false;
-      }
-      if (_topicIndex != 'All' &&
-          entry.topic != catalogue.topics[int.parse(_topicIndex)]) {
-        return false;
-      }
-      if (_onlyWithArticle && entry.article == null) {
-        return false;
-      }
-      final query = _search.trim().toLowerCase();
-      if (query.isEmpty) return true;
-      return entry.lemma.toLowerCase().contains(query) ||
-          entry.meaningEn.toLowerCase().contains(query) ||
-          entry.topic.name.toLowerCase().contains(query) ||
-          (entry.article?.contains(query) ?? false);
-    }).toList(growable: false);
+    final entries = catalogue.entries
+        .where((entry) {
+          if (_level != 'All' && entry.topic.sourceLevel != _level) {
+            return false;
+          }
+          if (_topicIndex != 'All' &&
+              entry.topic != catalogue.topics[int.parse(_topicIndex)]) {
+            return false;
+          }
+          if (_onlyWithArticle && entry.article == null) {
+            return false;
+          }
+          final query = _search.trim().toLowerCase();
+          if (query.isEmpty) return true;
+          return entry.lemma.toLowerCase().contains(query) ||
+              entry.meaningEn.toLowerCase().contains(query) ||
+              entry.topic.name.toLowerCase().contains(query) ||
+              (entry.article?.contains(query) ?? false);
+        })
+        .toList(growable: false);
 
     final theme = Theme.of(context);
     final screenWidth = MediaQuery.sizeOf(context).width;
@@ -85,10 +87,7 @@ class _ReferenceVocabularyScreenState
             children: [
               Row(
                 children: [
-                  Icon(
-                    Icons.info_outline,
-                    color: theme.colorScheme.primary,
-                  ),
+                  Icon(Icons.info_outline, color: theme.colorScheme.primary),
                   const SizedBox(width: 8),
                   Text(
                     'Reference vocabulary',
@@ -169,10 +168,7 @@ class _ReferenceVocabularyScreenState
                 border: OutlineInputBorder(),
               ),
               items: [
-                const DropdownMenuItem(
-                  value: 'All',
-                  child: Text('All topics'),
-                ),
+                const DropdownMenuItem(value: 'All', child: Text('All topics')),
                 for (var i = 0; i < catalogue.topics.length; i++)
                   DropdownMenuItem(
                     value: '$i',

@@ -5,10 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  Future<void> pumpUntil(
-    WidgetTester tester,
-    Finder finder,
-  ) async {
+  Future<void> pumpUntil(WidgetTester tester, Finder finder) async {
     for (var i = 0; i < 100 && finder.evaluate().isEmpty; i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 20)),

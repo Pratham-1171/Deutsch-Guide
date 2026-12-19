@@ -122,9 +122,7 @@ class ReferenceVocabularyCatalog {
     final sourceValue = json['source'];
     final topicsValue = json['topics'];
     final entriesValue = json['entries'];
-    if (sourceValue is! Map ||
-        topicsValue is! List ||
-        entriesValue is! List) {
+    if (sourceValue is! Map || topicsValue is! List || entriesValue is! List) {
       throw const FormatException('Invalid reference vocabulary catalogue.');
     }
 

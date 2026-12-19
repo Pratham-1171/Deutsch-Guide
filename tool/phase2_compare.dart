@@ -48,7 +48,9 @@ List<SourceRecord> loadSourceRecords(Map<String, Object?> snapshot) {
   final topicsValue = snapshot['topics'];
   final entriesValue = snapshot['entries'];
   if (topicsValue is! List || entriesValue is! List) {
-    throw const FormatException('Reference vocabulary topics or entries missing.');
+    throw const FormatException(
+      'Reference vocabulary topics or entries missing.',
+    );
   }
 
   final topics = <({String name, String level})>[];
@@ -86,14 +88,16 @@ List<SourceRecord> loadSourceRecords(Map<String, Object?> snapshot) {
     if (article != null && !{'der', 'die', 'das'}.contains(article)) {
       throw FormatException('Unsupported source article: $article.');
     }
-    records.add(SourceRecord(
-      n: key,
-      article: article,
-      de: value[2] as String,
-      en: value[3] as String,
-      topic: topics[topicIndex].name,
-      level: topics[topicIndex].level,
-    ));
+    records.add(
+      SourceRecord(
+        n: key,
+        article: article,
+        de: value[2] as String,
+        en: value[3] as String,
+        topic: topics[topicIndex].name,
+        level: topics[topicIndex].level,
+      ),
+    );
   }
   return records;
 }
@@ -103,20 +107,22 @@ List<AppRecord> loadAppRecords() {
   if (values is! List) {
     throw const FormatException('Curated A1 vocabulary entries missing.');
   }
-  return values.map((value) {
-    if (value is! Map) {
-      throw const FormatException('Invalid curated A1 vocabulary entry.');
-    }
-    final row = value.cast<String, Object?>();
-    return AppRecord(
-      id: row['id'] as String,
-      lemma: row['lemma'] as String,
-      article: row['article'] as String,
-      meaningEn: row['meaningEn'] as String,
-      topicId: row['topicId'] as String,
-      level: row['level'] as String,
-    );
-  }).toList(growable: false);
+  return values
+      .map((value) {
+        if (value is! Map) {
+          throw const FormatException('Invalid curated A1 vocabulary entry.');
+        }
+        final row = value.cast<String, Object?>();
+        return AppRecord(
+          id: row['id'] as String,
+          lemma: row['lemma'] as String,
+          article: row['article'] as String,
+          meaningEn: row['meaningEn'] as String,
+          topicId: row['topicId'] as String,
+          level: row['level'] as String,
+        );
+      })
+      .toList(growable: false);
 }
 
 class ComparisonReport {
@@ -151,8 +157,7 @@ ComparisonReport buildReport() {
   final counts = <String, int>{};
   final flagCounts = <String, int>{};
   for (final row in rows) {
-    counts.update(row.classification, (count) => count + 1,
-        ifAbsent: () => 1);
+    counts.update(row.classification, (count) => count + 1, ifAbsent: () => 1);
     for (final flag in row.flags) {
       flagCounts.update(flag, (count) => count + 1, ifAbsent: () => 1);
     }
@@ -160,8 +165,11 @@ ComparisonReport buildReport() {
 
   final candidatesByTopic = <String, int>{};
   for (final candidate in candidates) {
-    candidatesByTopic.update(candidate.topic, (count) => count + 1,
-        ifAbsent: () => 1);
+    candidatesByTopic.update(
+      candidate.topic,
+      (count) => count + 1,
+      ifAbsent: () => 1,
+    );
   }
 
   final sourceInfo = (snapshot['source']! as Map).cast<String, Object?>();
@@ -248,10 +256,12 @@ ComparisonReport buildReport() {
     final matches = row.sources.isEmpty
         ? '—'
         : row.sources
-            .map((record) =>
-                '${record.n} · ${record.article ?? '—'} · ${record.en} · '
-                '${record.level} · ${record.topic}')
-            .join('<br>');
+              .map(
+                (record) =>
+                    '${record.n} · ${record.article ?? '—'} · ${record.en} · '
+                    '${record.level} · ${record.topic}',
+              )
+              .join('<br>');
     md.writeln(
       '| `${row.app.id}` | ${row.app.lemma} | '
       '`${row.classification}` | '
@@ -272,9 +282,11 @@ ComparisonReport buildReport() {
     ..writeln('| Source topic | Rows |')
     ..writeln('|---|---:|');
   final topicRows = candidatesByTopic.entries.toList()
-    ..sort((a, b) => b.value != a.value
-        ? b.value.compareTo(a.value)
-        : a.key.compareTo(b.key));
+    ..sort(
+      (a, b) => b.value != a.value
+          ? b.value.compareTo(a.value)
+          : a.key.compareTo(b.key),
+    );
   for (final entry in topicRows) {
     md.writeln('| ${entry.key} | ${entry.value} |');
   }
@@ -324,12 +336,15 @@ void main(List<String> args) {
     return;
   }
 
-  final isCurrent = markdownFile.existsSync() &&
+  final isCurrent =
+      markdownFile.existsSync() &&
       jsonFile.existsSync() &&
       markdownFile.readAsStringSync() == report.markdown &&
       jsonFile.readAsStringSync() == report.json;
   stdout.writeln(
-    isCurrent ? 'Comparison report is current.' : 'Comparison report is stale or missing.',
+    isCurrent
+        ? 'Comparison report is current.'
+        : 'Comparison report is stale or missing.',
   );
   exit(isCurrent ? 0 : 1);
 }

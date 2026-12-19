@@ -6,10 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  Future<void> pumpUntil(
-    WidgetTester tester,
-    Finder finder,
-  ) async {
+  Future<void> pumpUntil(WidgetTester tester, Finder finder) async {
     for (var i = 0; i < 100 && finder.evaluate().isEmpty; i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 20)),
@@ -35,9 +32,7 @@ void main() {
       findsOneWidget,
     );
 
-    final search = find.byKey(
-      const ValueKey('reference-vocabulary-search'),
-    );
+    final search = find.byKey(const ValueKey('reference-vocabulary-search'));
     await tester.enterText(search, 'Küche');
     await tester.pump();
     expect(find.text('die Küche'), findsOneWidget);
@@ -58,9 +53,7 @@ void main() {
     );
     await pumpUntil(tester, find.text('2946 matching entries'));
 
-    await tester.tap(
-      find.byKey(const ValueKey('reference-vocabulary-level')),
-    );
+    await tester.tap(find.byKey(const ValueKey('reference-vocabulary-level')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('B1').last);
     await tester.pumpAndSettle();

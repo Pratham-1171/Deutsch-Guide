@@ -20,23 +20,11 @@ void main() {
     );
 
     expect(report.candidates, hasLength(654));
-    expect(
-      report.issues['same_lemma_and_article_repeated'],
-      hasLength(6),
-    );
-    expect(
-      report.issues['same_lemma_different_articles'],
-      hasLength(2),
-    );
-    expect(
-      report.issues['lemma_has_unusual_characters'],
-      hasLength(3),
-    );
+    expect(report.issues['same_lemma_and_article_repeated'], hasLength(6));
+    expect(report.issues['same_lemma_different_articles'], hasLength(2));
+    expect(report.issues['lemma_has_unusual_characters'], hasLength(3));
 
-    expect(
-      report.json,
-      contains('"decisionStatus": "needs_review"'),
-    );
+    expect(report.json, contains('"decisionStatus": "needs_review"'));
     expect(
       report.markdown,
       contains('These are candidates only, not approved noun records.'),
