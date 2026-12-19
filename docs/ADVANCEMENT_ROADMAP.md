@@ -1,8 +1,8 @@
 # Deutsch Guide — Master Product & Engineering Roadmap
 
-**Last updated:** 18 December 2026  
+**Last updated:** 19 December 2026  
 **Canonical branch:** `main`  
-**Status baseline:** PRs #27, #29 and #30 are merged; PR #30 merge commit `ff6d6202583ee0e07398dee836c4f6e24375ac8f`. PR #31 is open and draft; its latest fully green configured Flutter CI is #229 on lockfile commit `1b62ab4657f2b159afa3df1bf65f72f0ce5c4692`.  
+**Status baseline:** PRs #26–#31 are merged. PR #31 merge commit: `a5df751b5317e41ababe3357748ed3637c1cb996`. Post-merge Flutter CI #236 and platform scaffold/validation #74 both passed on the merge commit. Phase 1 implementation is merged; the remaining hands-on persistence checks on Android, served Web and Windows are not yet evidenced and must not be reported as passed.  
 **Owner direction:** Online-first application. Do not spend roadmap effort on running or validating the app as a fully offline application.
 
 This is the single source of truth for the order, scope, constraints, acceptance criteria and status of future Deutsch Guide work. **Follow this file before starting every task. Update this file in every implementation step/PR/commit, however small, and update the README in the same change.** If a task changes the roadmap, update this document first in the same change set. Do not silently skip, reorder or broaden a phase. If a dependency or new issue requires a change, record the reason and obtain owner direction where product scope changes.
@@ -50,13 +50,13 @@ Build a reliable, cross-platform German-learning application covering CEFR A1–
 - **PR #30:** exact-answer grader, five-box Leitner scheduler, atomic local schedule writes, SQLite v2→v3 migration and tests. Merge commit: `ff6d6202583ee0e07398dee836c4f6e24375ac8f`. PR CI #185 passed formatting, analysis, tests, Android debug APK and Web build.
 - SRS remains disabled by default and is enabled with `--dart-define=FF_SRS=true`.
 
-### Current unmerged work and known gaps
-- **Draft PR #31** contains the SRS catalog-to-schedule bridge, review screen, feature-gated `/review` route/dashboard entry, conditional database factories, Web IndexedDB support and a Windows FFI database backend. None of this is shipped on `main` until PR #31 is merged.
-- Flutter CI #226 passed the initial complete configured matrix on implementation commit `1bd144f488f25f8e3a7a2f988eb884717c9b94da`.
-- Flutter CI #229 passed the committed lockfile head `1b62ab4657f2b159afa3df1bf65f72f0ce5c4692`: formatting, analysis, full tests, SRS-enabled routing, Android debug APK build/upload, Web SQLite setup/build and Windows SRS-enabled debug build. The run artifact includes `deutsch-guide-debug-apk`.
-- The resolver-generated `pubspec.lock` from CI #228 is committed (27,495 bytes; SHA-256 `f1210733aaa8db5b8ab5fe8ede44574ad94f808d061998431048ceb851c01674`) and validated by #229; it resolves `sqflite_common_ffi_web 1.3.2`, `sqflite_common_ffi 2.4.8` and `sqlite3 3.9.3`.
-- **Authentication defect found in the tested CI APK:** app startup loads `config.env` through `EnvConfig`, but route/auth/profile consumers previously used `AppConfig.hasSupabase` (compile-time `--dart-define` only), so the CI APK used demo routing. A follow-up check also confirmed `.env.example` contains placeholders rather than live credentials. The PR branch now aligns consumers with runtime `EnvConfig`, rejects placeholder values, prefers valid build-time defines, centralizes the injectable Supabase client and adds sign-in/config regression tests. The Flutter CI debug APK workflow now writes `config.env` from the existing `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` repository secrets, failing when either is absent. The values are never printed in logs. CI validation is pending.
-- Phase 1 remains open: no manual SRS review-and-reload persistence evidence is recorded for Android, Web or Windows; Web worker/WASM serving has not been verified in a browser deployment. Web SQLite support is experimental.
+### Current known gaps
+- **PR #31 is merged** into `main` as `a5df751b5317e41ababe3357748ed3637c1cb996`. It delivers the A1 SRS catalog bridge, review screen, feature-gated `/review` route/dashboard entry, Android/Web/Windows database factories and the resolved Web SQLite dependency lockfile.
+- Flutter CI #235 passed on PR head `ab60c2efcf30b2fe151dc871c37068b29f7a59b2`; post-merge Flutter CI #236 also passed on `main` merge commit `a5df751b5317e41ababe3357748ed3637c1cb996`. Formatting, analysis, full tests, SRS-enabled routing, Android debug APK, Web SQLite setup/build and Windows SRS-enabled debug build all passed.
+- Post-merge platform scaffold/validation #74 passed Android, Web and Windows builds, platform generation, Supabase callback verification and artifact uploads on the same merge commit.
+- The resolver-generated `pubspec.lock` (27,495 bytes; SHA-256 `f1210733aaa8db5b8ab5fe8ede44574ad94f808d061998431048ceb851c01674`) resolves `sqflite_common_ffi_web 1.3.2`, `sqflite_common_ffi 2.4.8` and `sqlite3 3.9.3`.
+- The authentication runtime configuration correction is included in PR #31: auth/router/profile consumers use runtime `EnvConfig`, reject template placeholders, prefer valid build-time defines, share an injectable Supabase client, and the CI debug APK is configured from existing `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` secrets without logging their values. The hermetic regression tests passed in CI #235 and #236.
+- **Phase 1 implementation is merged, but runtime acceptance is not yet fully evidenced.** No hands-on review/restart persistence evidence is recorded for Android or Windows; no served-browser IndexedDB persistence or worker/WASM registration evidence is recorded for Web. Web SQLite support is experimental. These checks require running the app on a real Android device, a served browser deployment and Windows desktop; CI build success is not a substitute.
 - No complete, reliable cross-device learner progress synchronization. The connectivity-gated sync manager is not proof of remote sync.
 - The A2 implementation is a skeleton, not a curriculum. The reference archive contains A1/A2/B1 material but does not establish a complete B2–C2 curriculum.
 - Full offline-app execution remains intentionally out of scope.
@@ -88,7 +88,9 @@ Acceptance:
 - README links to this roadmap and reflects actual state.
 
 ### Phase 1 — Learner-facing vocabulary review
-**Status:** In progress — draft PR #31. The committed resolver lockfile has been validated by Flutter CI #229 (`50287830196`) on commit `1b62ab4657f2b159afa3df1bf65f72f0ce5c4692`; formatting, analysis, tests, SRS routing, Android APK, Web SQLite setup/build and Windows SRS build passed. Phase 1 is not complete: hands-on review-session persistence after reload on Android, Web and Windows, plus browser worker/WASM serving, remain unverified. Web SQLite support is experimental. Keep PR #31 draft and unmerged.
+- **19 December 2026 post-merge validation:** PR #31 squash-merged as `a5df751b5317e41ababe3357748ed3637c1cb996`. Flutter CI #236 and platform validation #74 both passed on the merge commit. Automated validation is green; real Android/Windows restart persistence and served-Web IndexedDB/worker/WASM checks remain pending. See `docs/PHASE_1_SRS_REVIEW_PLAN.md` for the exact verification procedure.
+
+**Status:** Implementation merged in PR #31 on 19 December 2026 (merge commit `a5df751b5317e41ababe3357748ed3637c1cb996`). Flutter CI #235 passed on the PR head; post-merge Flutter CI #236 and platform validation #74 passed on `main`. The configured automated matrix passed formatting, analysis, all tests, SRS-enabled routing, Android APK, Web SQLite setup/build and Windows SRS build. **Runtime acceptance remains pending:** hands-on review/restart persistence on Android and Windows, and served-browser IndexedDB persistence plus worker/WASM registration on Web. Do not mark these as passed based on builds alone. Web SQLite support is experimental.
 
 Detailed execution record: [Phase 1 SRS review implementation plan](PHASE_1_SRS_REVIEW_PLAN.md). SRS remains disabled by default.
 

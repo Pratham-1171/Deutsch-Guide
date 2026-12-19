@@ -1,7 +1,7 @@
 # Phase 1 — SRS Vocabulary Review Implementation Plan
 
-**Status:** In progress — the implementation, test suite, Windows/Web storage extension and committed resolver lockfile passed Flutter CI #229 (`50287830196`) on commit `1b62ab4657f2b159afa3df1bf65f72f0ce5c4692`. The lockfile (27,495 bytes; SHA-256 `f1210733aaa8db5b8ab5fe8ede44574ad94f808d061998431048ceb851c01674`) resolves `sqflite_common_ffi_web 1.3.2`, `sqflite_common_ffi 2.4.8` and `sqlite3 3.9.3`. Manual SRS review/reload persistence checks on Android, Web and Windows and browser worker/WASM serving verification have not yet been recorded. Web SQLite support is experimental.**Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
-**Target branch:** feat/srs-review-ui  
+**Status:** Implementation merged in PR #31 on 19 December 2026 (merge commit `a5df751b5317e41ababe3357748ed3637c1cb996`). Flutter CI #235 passed on the PR head; post-merge Flutter CI #236 and platform validation #74 passed on `main`. The resolved lockfile (27,495 bytes; SHA-256 `f1210733aaa8db5b8ab5fe8ede44574ad94f808d061998431048ceb851c01674`) is validated. **Runtime acceptance is still pending:** real Android and Windows review/restart persistence, plus served-Web IndexedDB persistence and worker/WASM registration. Web SQLite support is experimental.**Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
+**Merged into:** `main` (PR #31)  
 **Baseline:** main commit 5a08b84ebadf627552008ac0b6ba49309d35ca58 (16 December 2026)
 
 This document is the detailed execution plan for Phase 1. The master roadmap remains the source of truth for overall ordering and product constraints. Update this plan, the master roadmap and README as each chunk advances.
@@ -226,6 +226,15 @@ Chunk 3 navigation acceptance is Android-only. Web and Windows database-factory/
 | Feature accidentally appears in normal builds | Gate route and dashboard entry with default-off FF_SRS; test both states. |
 | A1 lesson flow regresses | Use a separate route and include navigation regression tests. |
 
+## 8. Post-merge validation record — 19 December 2026
+
+- PR #31 was squash-merged into `main` as `a5df751b5317e41ababe3357748ed3637c1cb996`.
+- Flutter CI #235 passed on PR head `ab60c2efcf30b2fe151dc871c37068b29f7a59b2`; Flutter CI #236 passed on the merge commit. Its Linux job passed dependency install, formatting, analysis, full tests, SRS-enabled routing, Android debug APK build/upload, Web SQLite setup and SRS-enabled Web build. Its Windows job passed the SRS-enabled Windows debug build.
+- Platform validation #74 passed platform generation, Android callback checks, Android APK build/upload, Web SQLite setup/build/upload and Windows build/upload on the merge commit.
+- These are automated build/test results only. They do not prove persistence after process/browser restart or successful worker/WASM registration in a deployed browser.
+- Outstanding runtime evidence: Android review then force-close/reopen and inspect the same item's box, review count and due date; Web review then reload and inspect the same IndexedDB schedule while confirming worker registration and successful `sqlite3.wasm` response; Windows review then exit/relaunch and inspect the same schedule in `%LOCALAPPDATA%\\deutsch_guide`.
+- Record platform/OS/browser versions and actual observed values only after these checks are performed. Do not mark a gate passed based on a build or a mocked/unit test.
+
 ## 7. Definition of done for Phase 1
 
 Phase 1 is complete only when:
@@ -236,7 +245,7 @@ Phase 1 is complete only when:
 - The new route and dashboard entry remain hidden by default.
 - The existing A1 curriculum and NLP regressions pass.
 - Required CI/build checks pass on the final commit and the resolved `pubspec.lock` is committed.
-- A real review session and reload-persistence check pass on Android, Web and Windows; the Web worker/WASM assets are verified in a served browser build.
+- A real review session and reload-persistence check pass on Android, Web and Windows; the Web worker/WASM assets are verified in a served browser build. **This item remains pending** until device/browser evidence is recorded; CI builds do not satisfy it.
 - The master roadmap and README accurately record the merged status, tests, manual platform evidence and known limitations.
 
 **Validation note (16 December 2026):** Flutter CI #194–#197 failed formatting. CI #198 passed formatting but failed static analysis because `package:sqflite/sqflite.dart` was redundant; tests and builds were skipped. The redundant import was removed in commit `1db02a6c8e51b1172b21b8e261cbc33b2c20ea88`. Flutter CI #199 then passed dependency installation, Dart formatting, static analysis, all Flutter tests, Android debug APK build/upload and Web build. Chunk 1's CI gate is complete.
