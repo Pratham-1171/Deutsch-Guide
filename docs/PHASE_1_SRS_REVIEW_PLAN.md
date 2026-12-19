@@ -179,7 +179,7 @@ Implementation:
 
 ### Chunk 4 — Completion, integration and regression validation
 
-**Status:** Implementation added to PR #31; validation pending.
+**Status:** Complete and merged in PR #31. Flutter CI #235 and post-merge CI #236 passed the complete configured validation matrix.
 
 Implementation:
 1. Show the completed-session state once the loaded due queue is exhausted.
@@ -294,7 +294,7 @@ Phase 1 is complete only when:
 
 **Automated validation passed:** Flutter CI #226 (`50220945475`) passed formatting, analysis, all Flutter tests, SRS-enabled routing tests, Android debug APK build/upload, Web SQLite setup and SRS-enabled Web build, plus the Windows SRS-enabled debug build, on code commit `1bd144f488f25f8e3a7a2f988eb884717c9b94da`.
 
-**Remaining Phase 1 closure gates:** (1) rerun the full CI matrix on the commit containing the newly committed CI #228 resolver-generated `pubspec.lock`; (2) complete a real review, close/reopen and verify persisted schedule state on Android; (3) do the same on Web and verify the worker/WASM assets load and register in the served browser app; (4) do the same on Windows and verify the database under `LOCALAPPDATA/deutsch_guide`. Record device/browser/OS and results. Web SQLite remains experimental; a successful build is not runtime proof. Do not add a full offline-app run. Keep PR #31 draft and unmerged until every closure gate passes.
+**Remaining Phase 1 runtime closure gates:** (1) Android: complete a real review, force-close/reopen and verify the same item's persisted schedule; (2) Web: complete a review, reload the served app, verify IndexedDB persistence and confirm worker/WASM assets load and register; (3) Windows: complete a review, exit/relaunch and verify the same schedule under `LOCALAPPDATA/deutsch_guide`. Record device/browser/OS and observed values. The lockfile and automated CI gates are already validated; Web SQLite remains experimental, and a successful build is not runtime proof. Do not add a full offline-app run. PR #31 is merged; Phase 1 must not be marked fully closed until these runtime gates are evidenced.
 
 **17 December 2026 — Dependency lockfile capture:** Flutter CI now includes the resolver-generated `pubspec.lock` in its Android build artifact. Commit the exact resolved lockfile from the artifact, then rerun validation against the committed lockfile. Until then, dependency locking remains pending.
 
