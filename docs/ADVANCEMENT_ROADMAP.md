@@ -484,3 +484,6 @@ A task is complete only when:
 
 
 **19 December 2026 — PR #35 formatting cleanup after comparison rename:** normal CI #271 reached the formatter and identified two modified Dart files. One-time Flutter 3.50.1 formatter workflow #5 passed and committed the formatting changes; its temporary workflow was removed immediately afterward. The next normal Flutter CI run must validate the fully formatted comparator, updated classification-count regression test, UI test fixture, Android/Web and Windows builds. PR #35 remains draft; no merge has occurred.
+
+
+**19 December 2026 — PR #35 reference dictionary validation passed:** Flutter CI #276 passed formatting, Flutter analysis, full tests, SRS-enabled navigation, Android APK build/upload, Web SQLite setup and SRS-enabled Web build, and Windows SRS build. The final A1 comparison totals are 56 `meaning_coverage_match`, 3 `meaning_disagreement` and 2 `app_only`, with separate flags for two extra-source-sense cases and one parenthetical nuance. PR #35 remains draft/open and unmerged while the separate PR #34 dependency is resolved. The feature is on `feat/reference-vocabulary-dictionary`, not `main`. This does not close the Phase 1 hands-on Android, served-Web or Windows persistence gates, and it does not authorize curated vocabulary import or SRS enrollment.
