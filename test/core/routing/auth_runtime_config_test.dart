@@ -7,6 +7,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+// A signed-out client with no network, timers or storage, so routing is tested
+// without real I/O inside the widget test's fake clock.
+class _SignedOutAuth extends Fake implements GoTrueClient {
+  @override
+  Session? get currentSession => null;
+
+  @override
+  Stream<AuthState> get onAuthStateChange => const Stream.empty();
+}
+
+class _SignedOutClient extends Fake implements SupabaseClient {
+  @override
+  final GoTrueClient auth = _SignedOutAuth();
+}
+
 void main() {
   setUp(() {
     dotenv.loadFromString(
@@ -20,20 +35,19 @@ SUPABASE_ANON_KEY=test-publishable-key
   testWidgets(
     'dotenv-configured build opens sign-in instead of the demo dashboard',
     (tester) async {
-      final client = SupabaseClient(
-        'https://auth-runtime-config.supabase.co',
-        'test-publishable-key',
-        authOptions: const AuthClientOptions(autoRefreshToken: false),
-      );
-      addTearDown(client.dispose);
-
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [supabaseClientProvider.overrideWithValue(client)],
+          overrides: [
+            supabaseClientProvider.overrideWithValue(_SignedOutClient()),
+          ],
           child: const GermanLearningApp(),
         ),
       );
-      await tester.pumpAndSettle();
+      // Bounded pumps: the async router redirect needs a few frames, and an
+      // unbounded settle could hide a hang.
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
 
       expect(find.text('Welcome back'), findsOneWidget);
       expect(find.byType(TextFormField), findsNWidgets(2));
