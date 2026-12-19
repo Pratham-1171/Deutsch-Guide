@@ -65,7 +65,7 @@ Build a reliable, cross-platform German-learning application covering CEFR A1–
 - Flutter CI #191 passed formatting, analysis, all 47 tests, Android debug APK build and Web build.
 - Platform validation #71 passed Android, Web and Windows builds, artifact uploads, platform generation and Supabase callback verification.
 - Platform validation #70 had a transient Maven Central HTTP 429 during Android dependency resolution; subsequent #71 passed.
-- Phase 0 main-branch health acceptance is satisfied for the checks above. The later PR #31 work remains unmerged and does not change that baseline.
+- Phase 0 main-branch health acceptance is satisfied. PR #31 is now merged; its post-merge checks are Flutter CI #236 and platform validation #74.
 
 ---
 
@@ -74,7 +74,7 @@ Build a reliable, cross-platform German-learning application covering CEFR A1–
 Work in this order. Do not start a later phase while its stated prerequisite is unresolved unless the owner explicitly approves the exception.
 
 ### Phase 0 — Main-branch health and roadmap governance
-**Status:** Satisfied — the main-branch Flutter CI #191 and platform validation #71 passed the required health checks. Later draft PR work is tracked separately and does not change the main baseline.
+**Status:** Satisfied — the main-branch Flutter CI #191 and platform validation #71 passed the original health checks; after PR #31 merged, Flutter CI #236 and platform validation #74 also passed on the merge commit. Phase 1 runtime persistence evidence is tracked separately below.
 
 Tasks:
 1. Recheck post-merge workflows for the current `main` commit.
@@ -94,7 +94,7 @@ Acceptance:
 
 Detailed execution record: [Phase 1 SRS review implementation plan](PHASE_1_SRS_REVIEW_PLAN.md). SRS remains disabled by default.
 
-**Implemented on the PR branch:**
+**Implemented and merged in PR #31:**
 1. An idempotent catalog-to-cache/schedule repository enrolls the approved A1 noun catalog under stable IDs and preserves existing schedules.
 2. A review session shows the German noun/article, accepts only the existing authored `meaningEn` answer through the deterministic grader, reveals approved content and records Again / Hard / Good / Easy through the existing SRS service.
 3. The dedicated `/review` route and dashboard entries are hidden unless `FF_SRS=true` and the platform is supported.
