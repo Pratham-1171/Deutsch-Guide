@@ -212,8 +212,9 @@ List<String> validateCatalog(
       errors.add('duplicate_senseGloss:$lemma');
     }
     final meanings = group.map((r) => r['meaningEn']).toSet();
-    if (meanings.length != group.length)
+    if (meanings.length != group.length) {
       errors.add('senses_not_distinct:$lemma');
+    }
   }
   return errors..sort();
 }
@@ -253,8 +254,9 @@ List<String> validateProvenanceRow(Map<String, Object?> row) {
               path.contains(r'\'))) {
         errors.add('source_path_not_relative');
       }
-      if (!sourceLevels.contains(s['sourceLevel']))
+      if (!sourceLevels.contains(s['sourceLevel'])) {
         errors.add('invalid_sourceLevel');
+      }
       if (s['sha256'] is! String || !_sha256.hasMatch(s['sha256'] as String)) {
         errors.add('invalid_sha256');
       }
@@ -272,8 +274,9 @@ List<String> validateProvenanceRow(Map<String, Object?> row) {
         !evidence.every(levelEvidence.contains)) {
       errors.add('approved_needs_levelEvidence');
     }
-    if (row['reviewedLevel'] == null)
+    if (row['reviewedLevel'] == null) {
       errors.add('approved_missing_reviewedLevel');
+    }
   }
   return errors..sort();
 }
