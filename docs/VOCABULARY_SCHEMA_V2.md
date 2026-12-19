@@ -115,3 +115,31 @@ Any of: a non-noun record, a sense/homonym record, a plural-only or singular-onl
 | Only `noun.family` breaks lemma-derived IDs | same |
 | 29 record cases, 8 catalog cases, 14 provenance cases, 15 slug cases | fixtures |
 | Baseline records unchanged | `phase2_baseline_test.dart` |
+
+## 15. Separate reference-only vocabulary payload (not learner schema v2)
+
+The owner-approved `/dictionary` reference payload is a different artifact. It is not a v2 learner catalogue, not eligible for SRS and not a source of inferred learner fields.
+
+### Expanded entry contract
+
+| Field | Type | Meaning |
+|---|---|---|
+| `sourceKey` | integer | Original unique key from `course/vocabulary-data.js`; retained for traceability, not used as a learner/SRS ID |
+| `article` | `der` / `die` / `das` / null | Source article marker; source `-` is represented by null |
+| `lemma` | string | German source text, retained exactly |
+| `meaningEn` | string | English source gloss, retained exactly |
+| `topic` | topic object | Topic name and `sourceLevel` from the source module |
+
+Each topic has `name` and `sourceLevel` (`A1`, `A2` or `B1`). The compact JSON representation stores topics as `[name, sourceLevel]` and entries as `[sourceKey, article|null, lemma, meaningEn, topicIndex]`; the Dart repository expands these into typed read-only objects.
+
+### Required safeguards
+
+- Root payload must set `schemaVersion: 1` and `referenceOnly: true`.
+- Declared topic and record counts must equal parsed counts; source keys must be unique; topic indices and article values must be valid.
+- Preserve all original source fields; do not create POS, plural, example, reviewed CEFR, stable learner ID or SRS fields.
+- Keep this asset and `ReferenceVocabularyRepository` separate from `VocabularyRepository`, `a1_vocabulary.json`, the curriculum and NLP lexicon.
+- The `/dictionary` screen filters/searches only; it does not edit records or persist review state.
+- The source CEFR is displayed explicitly as a source label. An article-bearing row is not a substitute for POS review.
+- Integrity metadata is in `assets/learning_content/v1/reference_vocabulary_v1.manifest.json`; the concatenated base64 is split across eleven assets so the runtime can decode gzip JSON using `dart:convert`.
+
+This reference contract is intentionally lossy only in representation (compact arrays); it retains the source meaning/topic/level/article/key data. Any future promotion to the curated A1 catalog must be a separate reviewed transformation with complete plural/POS/example/provenance validation and A1 baseline tests.
