@@ -9,11 +9,15 @@ void main() {
     final report = buildReport();
 
     expect(report.rows, hasLength(61));
-    expect(report.counts, containsPair('exact_duplicate', 53));
-    expect(report.counts, containsPair('meaning_disagreement', 5));
+    expect(report.counts, containsPair('meaning_coverage_match', 56));
+    expect(report.counts, containsPair('meaning_disagreement', 3));
     expect(report.counts, containsPair('app_only', 2));
     expect(report.counts.containsKey('article_disagreement'), isFalse);
     expect(report.flagCounts, containsPair('meaning_nuance', 1));
+    expect(
+      report.flagCounts,
+      containsPair('source_has_additional_senses', 2),
+    );
     expect(
       report.flagCounts,
       containsPair('topic_differs_from_provisional_map', 4),
