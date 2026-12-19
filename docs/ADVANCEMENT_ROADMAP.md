@@ -478,3 +478,6 @@ A task is complete only when:
 
 
 **19 December 2026 — PR #35 analyzer-only correction:** CI #267 confirmed the latest comparator and deterministic UI fixture changes passed Dart formatting, but analysis reported that `material_ui` already exports `ValueKey`/widget symbols, making the explicit `flutter/widgets.dart` import redundant. Removed that import only. No application behavior or data changed; a fresh full CI run is pending.
+
+
+**19 December 2026 — PR #35 comparator classification corrected:** CI #269 passed formatting and analysis; the test failure was a stale count expectation. The comparison now labels 56 records `meaning_coverage_match`, 3 `meaning_disagreement`, and 2 `app_only`; two coverage matches have `source_has_additional_senses` flags and one has `meaning_nuance`. The static comparison report, regression test and Phase 2 plan reflect these totals. The UI filter tests use a fixed in-memory fixture; the repository test still validates the actual full reference bundle. Latest normal CI is pending. No candidate has been promoted into curated A1 content or SRS.
