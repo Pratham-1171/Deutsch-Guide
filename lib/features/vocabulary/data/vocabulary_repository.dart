@@ -81,12 +81,16 @@ class VocabularyCatalog {
       contentVersion: contentVersion,
       schemaVersion: schemaVersion as int,
       level: _requiredText(json, 'level'),
-      entries: rawEntries.map((item) {
-        if (item is! Map<String, dynamic>) {
-          throw const FormatException('Vocabulary entry must be an object.');
-        }
-        return VocabularyEntry.fromJson(item);
-      }).toList(growable: false),
+      entries: rawEntries
+          .map((item) {
+            if (item is! Map<String, dynamic>) {
+              throw const FormatException(
+                'Vocabulary entry must be an object.',
+              );
+            }
+            return VocabularyEntry.fromJson(item);
+          })
+          .toList(growable: false),
     );
     catalog.validate();
     return catalog;
@@ -147,5 +151,5 @@ final vocabularyRepositoryProvider = Provider<VocabularyRepository>(
 
 final vocabularyCatalogProvider =
     FutureProvider.family<VocabularyCatalog, String>((ref, level) {
-  return ref.watch(vocabularyRepositoryProvider).loadLevel(level);
-});
+      return ref.watch(vocabularyRepositoryProvider).loadLevel(level);
+    });

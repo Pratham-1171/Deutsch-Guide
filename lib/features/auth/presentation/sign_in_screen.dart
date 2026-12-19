@@ -88,7 +88,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               textInputAction: TextInputAction.next,
               autofillHints: const [
                 AutofillHints.username,
-                AutofillHints.email
+                AutofillHints.email,
               ],
               decoration: const InputDecoration(
                 labelText: 'Email address',

@@ -25,6 +25,14 @@ This phase establishes the data ownership and platform foundations needed before
 - Profile model tests and structural database security assertions have been added.
 - Physical Android email-confirmation/password-recovery testing and real Web sign-in/session testing remain outstanding.
 
+## Authentication runtime configuration correction (2026-12-18)
+
+The CI debug APK showed the demo dashboard. `main.dart` initialized Supabase from `config.env` through `EnvConfig`, while the router, authentication/profile providers and `AuthPageFrame` checked `AppConfig.hasSupabase`, which reads only compile-time `--dart-define` values that the CI APK did not pass. A follow-up check also confirmed `.env.example` contains placeholder values, not live Supabase credentials.
+
+The PR #31 branch now uses `EnvConfig.hasSupabase` consistently for auth routing, auth/profile repository availability and the sign-in form. Supabase client access is supplied through a shared Riverpod provider so the route can be regression-tested with a controlled client. A new widget test loads valid dotenv values without any compile-time defines, starts the application and expects the sign-in route and form rather than the demo dashboard. CI validation of this correction is pending. The configuration tests also verify that starter placeholders do not enable Supabase and that valid dotenv values are accepted. The no-Supabase demo mode remains available when runtime values are absent, invalid or template placeholders. `EnvConfig` now rejects common placeholder tokens and prefers valid build-time defines over dotenv. The Flutter CI debug APK workflow writes `config.env` from the existing `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` repository secrets and fails the artifact preparation step when either is missing. Values are not printed in logs; no service-role key is used.
+
+Physical-device sign-in, session restoration, sign-up confirmation and password-reset callback testing are still required; a passing widget test does not replace live-service verification.
+
 ## Scope
 
 ### 4.1 — Generate and configure platform projects
@@ -174,3 +182,18 @@ Phase 4 is complete only when:
 ## Next phase preview — Phase 5
 
 After Phase 4, design a versioned curriculum content format and implement the first complete A1 learning path: levels, units, lessons, lesson objectives, exercises and a reusable lesson player. Keep authored course content reviewable in the repository, and only introduce learner progress tables once the lesson-completion model is defined.
+
+
+### First CI attempt for the auth fix (2026-12-18)
+
+Flutter CI #230 (`50291367133`) installed dependencies but stopped at the Dart formatting gate because one `hasSession` declaration in `app_router.dart` required wrapping. Static analysis, widget tests (including the new dotenv-routing regression), Android build and Web build were skipped. The Windows build was cancelled after the PR head was advanced for a documentation correction. Applied the exact formatter-reported line wrap; rerun CI is required before treating the fix as validated.
+
+
+### Authenticated CI artifact configuration correction (2026-12-18)
+
+The debug APK workflow now uses the same repository secrets as the production release workflow (`SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`) when creating `config.env`. It fails rather than produce an authenticated artifact if either secret is missing and never prints their values. `EnvConfig` ignores common template tokens and gives valid build-time defines precedence over dotenv, preventing placeholder assets from shadowing real values. Widget/config tests cover configured sign-in routing and placeholder rejection. CI validation is pending.
+
+
+### Auth regression-test lifecycle correction (2026-12-18)
+
+Flutter CI #232 (`50291898694`) passed the Windows debug build and Linux setup, dependency installation, Dart formatting and static analysis. The full Flutter test suite reported 63 passes and one failure: the new auth routing widget test created a `SupabaseClient` with auto-refresh enabled, which scheduled a periodic token-refresh timer in Flutter's fake-async test zone. Updated only the test client to set `AuthClientOptions(autoRefreshToken: false)` and register `client.dispose` as test teardown. The production Supabase client keeps automatic token refresh enabled. Fresh CI validation is required.

@@ -9,12 +9,11 @@ const _unconfiguredMessage =
     'correctly configured app build.';
 
 void main() {
-  testWidgets('sign-in explains when account access is unavailable',
-      (tester) async {
+  testWidgets('sign-in explains when account access is unavailable', (
+    tester,
+  ) async {
     await tester.pumpWidget(
-      const ProviderScope(
-        child: MaterialApp(home: SignInScreen()),
-      ),
+      const ProviderScope(child: MaterialApp(home: SignInScreen())),
     );
 
     expect(find.text('Welcome back'), findsOneWidget);
@@ -22,12 +21,11 @@ void main() {
     expect(find.text('Sign in'), findsNothing);
   });
 
-  testWidgets('sign-up explains when account access is unavailable',
-      (tester) async {
+  testWidgets('sign-up explains when account access is unavailable', (
+    tester,
+  ) async {
     await tester.pumpWidget(
-      const ProviderScope(
-        child: MaterialApp(home: SignUpScreen()),
-      ),
+      const ProviderScope(child: MaterialApp(home: SignUpScreen())),
     );
 
     expect(find.text('Create your account'), findsOneWidget);

@@ -11,16 +11,19 @@ class GermanTokenizer {
   );
 
   List<GermanToken> tokenize(String text, GermanLexicon lexicon) {
-    return _pattern.allMatches(text).map((match) {
-      final value = match.group(0)!;
-      final lower = value.toLowerCase();
-      return GermanToken(
-        text: value,
-        lemma: lexicon.lemmaFor(lower),
-        partOfSpeech: lexicon.partOfSpeechFor(value),
-        start: match.start,
-        end: match.end,
-      );
-    }).toList(growable: false);
+    return _pattern
+        .allMatches(text)
+        .map((match) {
+          final value = match.group(0)!;
+          final lower = value.toLowerCase();
+          return GermanToken(
+            text: value,
+            lemma: lexicon.lemmaFor(lower),
+            partOfSpeech: lexicon.partOfSpeechFor(value),
+            start: match.start,
+            end: match.end,
+          );
+        })
+        .toList(growable: false);
   }
 }

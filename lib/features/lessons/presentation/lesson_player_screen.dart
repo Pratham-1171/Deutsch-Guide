@@ -94,15 +94,15 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
         final isCorrect = _hasChecked && exercise.isCorrect(response);
         final grammarFindings =
             _hasChecked && !isCorrect && exercise.grammarRuleIds.isNotEmpty
-                ? const GermanNlpEngine()
-                    .analyze(response)
-                    .findings
-                    .where(
-                      (finding) =>
-                          exercise.grammarRuleIds.contains(finding.ruleId),
-                    )
-                    .toList(growable: false)
-                : const <GrammarFinding>[];
+            ? const GermanNlpEngine()
+                  .analyze(response)
+                  .findings
+                  .where(
+                    (finding) =>
+                        exercise.grammarRuleIds.contains(finding.ruleId),
+                  )
+                  .toList(growable: false)
+            : const <GrammarFinding>[];
         return Scaffold(
           appBar: AppBar(title: Text(lesson.title)),
           body: SafeArea(
@@ -239,12 +239,12 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                 FilledButton(
                   onPressed: !_hasChecked
                       ? (exercise.type == ExerciseType.singleChoice
-                          ? (_selectedOption == null
-                              ? null
-                              : () => setState(() => _hasChecked = true))
-                          : (_answerController.text.trim().isEmpty
-                              ? null
-                              : () => setState(() => _hasChecked = true)))
+                            ? (_selectedOption == null
+                                  ? null
+                                  : () => setState(() => _hasChecked = true))
+                            : (_answerController.text.trim().isEmpty
+                                  ? null
+                                  : () => setState(() => _hasChecked = true)))
                       : () {
                           if (_exerciseIndex + 1 == lesson!.exercises.length) {
                             setState(() => _complete = true);
@@ -259,8 +259,8 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                     !_hasChecked
                         ? 'Check answer'
                         : (_exerciseIndex + 1 == lesson.exercises.length
-                            ? 'Finish lesson'
-                            : 'Next activity'),
+                              ? 'Finish lesson'
+                              : 'Next activity'),
                   ),
                 ),
               ],

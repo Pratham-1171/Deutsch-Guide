@@ -154,9 +154,9 @@ class LearningChunk {
   final String english;
 
   factory LearningChunk.fromJson(Map<String, dynamic> json) => LearningChunk(
-        german: _requiredString(json, 'de'),
-        english: _requiredString(json, 'en'),
-      );
+    german: _requiredString(json, 'de'),
+    english: _requiredString(json, 'en'),
+  );
 }
 
 @immutable

@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../core/config/app_config.dart';
+import '../../core/config/env_config.dart';
 import '../../core/config/feature_flags.dart';
 import '../../features/auth/providers/auth_providers.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
@@ -11,6 +10,7 @@ import '../../features/auth/presentation/reset_password_screen.dart';
 import '../../features/auth/presentation/sign_in_screen.dart';
 import '../../features/auth/presentation/sign_up_screen.dart';
 import '../../features/profile/presentation/learner_dashboard_screen.dart';
+import '../../features/vocabulary/presentation/srs_review_screen.dart';
 import '../../features/curriculum/presentation/course_level_screen.dart';
 import '../../features/lessons/presentation/lesson_player_screen.dart';
 import '../../features/lessons/a2/presentation/a2_lessons_screen.dart';
@@ -19,6 +19,7 @@ import '../../features/profile/presentation/profile_form_screen.dart';
 import '../../features/profile/providers/profile_providers.dart';
 import '../../shared/widgets/placeholder_screen.dart';
 import 'app_routes.dart';
+import '../services/supabase_client_provider.dart';
 import 'auth_refresh_notifier.dart';
 
 GoRoute _simple(AppRoute route, String title) {
@@ -30,8 +31,8 @@ GoRoute _simple(AppRoute route, String title) {
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
-  final authRefresh = AppConfig.hasSupabase
-      ? AuthRefreshNotifier(Supabase.instance.client)
+  final authRefresh = EnvConfig.hasSupabase
+      ? AuthRefreshNotifier(ref.read(supabaseClientProvider))
       : null;
 
   final router = GoRouter(
@@ -39,7 +40,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     refreshListenable: authRefresh,
     redirect: (context, state) async {
       // Keep the original demo experience when no Supabase config is passed.
-      if (!AppConfig.hasSupabase) return null;
+      if (!EnvConfig.hasSupabase) return null;
 
       final path = state.matchedLocation;
       final isSignIn = path == AppRoutes.signIn.path;
@@ -49,7 +50,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       final isOnboarding = path == AppRoutes.onboarding.path;
       final isPublicAuthRoute =
           isSignIn || isSignUp || isForgotPassword || isResetPassword;
-      final hasSession = Supabase.instance.client.auth.currentSession != null;
+      final hasSession =
+          ref.read(supabaseClientProvider).auth.currentSession != null;
 
       if (authRefresh?.isPasswordRecovery == true) {
         return isResetPassword ? null : AppRoutes.resetPassword.path;
@@ -114,7 +116,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         name: AppRoutes.dashboard.name,
         path: AppRoutes.dashboard.path,
-        builder: (context, state) => AppConfig.hasSupabase
+        builder: (context, state) => EnvConfig.hasSupabase
             ? const LearnerDashboardScreen()
             : const _DemoDashboardScreen(),
       ),
@@ -133,17 +135,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         name: AppRoutes.courseLevel.name,
         path: AppRoutes.courseLevel.path,
-        builder: (context, state) => CourseLevelScreen(
-          level: state.pathParameters['level']!,
-        ),
+        builder: (context, state) =>
+            CourseLevelScreen(level: state.pathParameters['level']!),
       ),
       GoRoute(
         name: AppRoutes.lesson.name,
         path: AppRoutes.lesson.path,
-        builder: (context, state) => LessonPlayerScreen(
-          lessonId: state.pathParameters['lessonId']!,
-        ),
+        builder: (context, state) =>
+            LessonPlayerScreen(lessonId: state.pathParameters['lessonId']!),
       ),
+      if (FeatureFlags.showSrsReview)
+        GoRoute(
+          name: AppRoutes.review.name,
+          path: AppRoutes.review.path,
+          builder: (context, state) => const SrsReviewScreen(),
+        ),
       if (FeatureFlags.enableA2Lessons)
         GoRoute(
           name: AppRoutes.a2Lessons.name,
@@ -194,6 +200,7 @@ class _DemoDashboardScreen extends ConsumerWidget {
     final entries = <(String, AppRoute)>[
       ('Grammar', AppRoutes.grammar),
       ('Vocabulary', AppRoutes.vocabulary),
+      if (FeatureFlags.showSrsReview) ('Vocabulary review', AppRoutes.review),
       ('Dictionary', AppRoutes.dictionary),
       ('Verbs', AppRoutes.verbs),
       ('Reading', AppRoutes.reading),

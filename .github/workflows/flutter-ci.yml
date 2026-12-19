@@ -48,8 +48,18 @@ jobs:
             ${{ runner.os }}-gradle-
 
       - name: Prepare local environment files
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
         run: |
-          cp .env.example config.env
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY repository secrets are required for an authenticated debug APK."
+            exit 1
+          fi
+          {
+            echo "SUPABASE_URL=$SUPABASE_URL"
+            echo "SUPABASE_PUBLISHABLE_KEY=$SUPABASE_PUBLISHABLE_KEY"
+          } > config.env
           cp .env.dev.example .env.dev
           cp .env.prod.example .env.prod
 
@@ -65,6 +75,9 @@ jobs:
       - name: Run tests
         run: flutter test
 
+      - name: Run navigation tests with SRS enabled
+        run: flutter test test/core/routing --dart-define=FF_SRS=true
+
       - name: Build Android debug APK
         if: hashFiles('android/app/build.gradle.kts') != ''
         run: flutter build apk --debug
@@ -74,10 +87,43 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: deutsch-guide-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          path: |
+            build/app/outputs/flutter-apk/app-debug.apk
+            pubspec.lock
           if-no-files-found: error
           retention-days: 14
 
-      - name: Build Web
+      - name: Set up SQLite for Web
         if: hashFiles('web/index.html') != ''
-        run: flutter build web
+        run: dart run sqflite_common_ffi_web:setup --force
+
+      - name: Build Web with SRS enabled
+        if: hashFiles('web/index.html') != ''
+        run: flutter build web --dart-define=FF_SRS=true
+
+  build_windows:
+    name: Build Windows
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+          cache: false
+
+      - name: Prepare local environment files
+        run: |
+          Copy-Item .env.example config.env
+          Copy-Item .env.dev.example .env.dev
+          Copy-Item .env.prod.example .env.prod
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Windows with SRS enabled
+        run: flutter build windows --debug --dart-define=FF_SRS=true

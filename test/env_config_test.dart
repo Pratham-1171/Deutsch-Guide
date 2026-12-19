@@ -11,12 +11,12 @@ void main() {
   test('reads Supabase URL and anon key from dotenv', () {
     dotenv.loadFromString(
       envString: '''
-SUPABASE_URL=https://example.supabase.co
+SUPABASE_URL=https://learner-test.supabase.co
 SUPABASE_ANON_KEY=public-anon-key
 ''',
     );
 
-    expect(EnvConfig.supabaseUrl, 'https://example.supabase.co');
+    expect(EnvConfig.supabaseUrl, 'https://learner-test.supabase.co');
     expect(EnvConfig.supabaseAnonKey, 'public-anon-key');
     expect(EnvConfig.hasSupabase, isTrue);
   });
@@ -24,7 +24,7 @@ SUPABASE_ANON_KEY=public-anon-key
   test('supports the publishable-key variable name', () {
     dotenv.loadFromString(
       envString: '''
-SUPABASE_URL=https://example.supabase.co
+SUPABASE_URL=https://learner-test.supabase.co
 SUPABASE_PUBLISHABLE_KEY=public-publishable-key
 ''',
     );

@@ -7,10 +7,7 @@ import '../domain/learner_profile.dart';
 import '../providers/profile_providers.dart';
 
 class ProfileFormScreen extends ConsumerStatefulWidget {
-  const ProfileFormScreen({
-    required this.isOnboarding,
-    super.key,
-  });
+  const ProfileFormScreen({required this.isOnboarding, super.key});
 
   final bool isOnboarding;
 
@@ -65,8 +62,7 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
     } catch (_) {
       if (mounted) {
         setState(() {
-          _errorMessage =
-              'Your profile could not be saved. Check your connection and try again.';
+          _errorMessage = 'Your profile could not be saved. Check your connection and try again.';
         });
       }
     } finally {
@@ -79,9 +75,8 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
     final profileState = ref.watch(learnerProfileProvider);
 
     return profileState.when(
-      loading: () => const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      ),
+      loading: () =>
+          const Scaffold(body: Center(child: CircularProgressIndicator())),
       error: (error, stackTrace) => Scaffold(
         appBar: AppBar(
           title: Text(widget.isOnboarding ? 'Set up your profile' : 'Profile'),
@@ -207,9 +202,7 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
                           const SizedBox(height: 16),
                           Text(
                             _errorMessage!,
-                            style: TextStyle(
-                              color: theme.colorScheme.error,
-                            ),
+                            style: TextStyle(color: theme.colorScheme.error),
                           ),
                         ],
                         const SizedBox(height: 24),
@@ -228,8 +221,8 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
                             _isSaving
                                 ? 'Saving…'
                                 : widget.isOnboarding
-                                    ? 'Start learning'
-                                    : 'Save changes',
+                                ? 'Start learning'
+                                : 'Save changes',
                           ),
                         ),
                       ],

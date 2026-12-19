@@ -8,10 +8,12 @@ void main() {
   group('Offline German NLP', () {
     test('tokenizes and identifies a known verb', () {
       final result = engine.analyze('Ich lerne Deutsch.');
-      expect(
-        result.tokens.map((token) => token.text),
-        ['Ich', 'lerne', 'Deutsch', '.'],
-      );
+      expect(result.tokens.map((token) => token.text), [
+        'Ich',
+        'lerne',
+        'Deutsch',
+        '.',
+      ]);
       expect(result.tokens[1].lemma, 'lernen');
       expect(result.tokens[1].partOfSpeech, GermanPartOfSpeech.verb);
     });
@@ -35,9 +37,10 @@ void main() {
         'Wir sprecht Deutsch.': 'sprechen',
       };
       for (final entry in cases.entries) {
-        final finding = engine.analyze(entry.key).findings.firstWhere(
-              (f) => f.ruleId == 'DE-VERB-001',
-            );
+        final finding = engine
+            .analyze(entry.key)
+            .findings
+            .firstWhere((f) => f.ruleId == 'DE-VERB-001');
         expect(finding.suggestion, entry.value, reason: entry.key);
       }
     });

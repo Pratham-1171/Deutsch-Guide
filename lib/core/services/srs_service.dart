@@ -20,9 +20,7 @@ class SrsAnswerGrader {
     final submitted = _normalize(submittedAnswer);
     if (submitted.isEmpty) return false;
 
-    return acceptedAnswers.any(
-      (answer) => _normalize(answer) == submitted,
-    );
+    return acceptedAnswers.any((answer) => _normalize(answer) == submitted);
   }
 
   static String _normalize(String value) =>
@@ -56,16 +54,18 @@ class SrsReviewSchedule {
 /// learner-reported recall quality remain separate: callers should record
 /// [SrsAnswerQuality.again] after an incorrect answer.
 class SrsService {
-  SrsService({
-    Database? database,
-    bool? enabled,
-  })  : _database = database,
-        _enabled = enabled ?? FeatureFlags.enableSRS;
+  SrsService({Database? database, bool? enabled}) : this._(database, enabled);
+
+  SrsService._(this._database, bool? enabled)
+    : _enabled = enabled ?? FeatureFlags.enableSRS;
 
   static const List<int> _intervalDaysByBox = [1, 2, 4, 7, 14];
 
   final Database? _database;
   final bool _enabled;
+
+  /// Whether SRS operations are enabled for this service instance.
+  bool get isEnabled => _enabled;
 
   Future<Database> get _db async =>
       _database ?? await DatabaseHelper.instance.database;
@@ -94,7 +94,7 @@ class SrsService {
       LEFT JOIN vocab_cache AS cache
         ON cache.word = schedule.word_id
       WHERE schedule.next_review_date <= ?
-      ORDER BY schedule.next_review_date ASC
+      ORDER BY schedule.next_review_date ASC, schedule.word_id ASC
       ''',
       [cutoff],
     );
@@ -149,19 +149,15 @@ class SrsService {
       final nextReviewDate = reviewedAt.add(Duration(days: intervalDays));
       final reviewCount = currentReviewCount + 1;
 
-      await txn.insert(
-        'vocab_review_schedule',
-        {
-          'word_id': normalizedWordId,
-          'next_review_date': nextReviewDate.toIso8601String(),
-          'leitner_box': nextBox,
-          'interval_days': intervalDays,
-          'review_count': reviewCount,
-          'last_reviewed_at': reviewedAt.toIso8601String(),
-          'last_quality': quality.name,
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
+      await txn.insert('vocab_review_schedule', {
+        'word_id': normalizedWordId,
+        'next_review_date': nextReviewDate.toIso8601String(),
+        'leitner_box': nextBox,
+        'interval_days': intervalDays,
+        'review_count': reviewCount,
+        'last_reviewed_at': reviewedAt.toIso8601String(),
+        'last_quality': quality.name,
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
 
       return SrsReviewSchedule(
         wordId: normalizedWordId,

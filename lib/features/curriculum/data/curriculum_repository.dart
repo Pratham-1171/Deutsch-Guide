@@ -13,9 +13,7 @@ class CurriculumRepository {
     if (normalised != 'a1') {
       throw UnsupportedError('The $level curriculum is not available yet.');
     }
-    final source = await rootBundle.loadString(
-      'assets/curriculum/v1/a1.json',
-    );
+    final source = await rootBundle.loadString('assets/curriculum/v1/a1.json');
     final decoded = jsonDecode(source);
     if (decoded is! Map<String, dynamic>) {
       throw const FormatException('Curriculum root must be an object.');
@@ -28,7 +26,9 @@ final curriculumRepositoryProvider = Provider<CurriculumRepository>(
   (ref) => const CurriculumRepository(),
 );
 
-final curriculumProvider =
-    FutureProvider.family<Curriculum, String>((ref, level) {
+final curriculumProvider = FutureProvider.family<Curriculum, String>((
+  ref,
+  level,
+) {
   return ref.watch(curriculumRepositoryProvider).loadLevel(level);
 });
