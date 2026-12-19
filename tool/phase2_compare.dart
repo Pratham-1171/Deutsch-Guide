@@ -251,7 +251,7 @@ ComparisonReport buildReport() {
     )
     ..writeln('|---|---|---|---|---|');
   for (final row in rows.where(
-    (row) => row.classification != classExact || row.flags.isNotEmpty,
+    (row) => row.classification != classMeaningCovered || row.flags.isNotEmpty,
   )) {
     final matches = row.sources.isEmpty
         ? '—'
