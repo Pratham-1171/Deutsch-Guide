@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Read-only vocabulary imported from the preserved reference course bundle.
 ///
-/// This catalogue is deliberately separate from [VocabularyRepository]. It
+/// This catalogue is deliberately separate from the curated learner catalogue. It
 /// does not provide POS, plural forms or examples and must not be enrolled in
 /// the curated A1 catalogue or SRS.
 class ReferenceVocabularyTopic {
@@ -107,7 +107,8 @@ class ReferenceVocabularyCatalog {
   final List<ReferenceVocabularyTopic> topics;
   final List<ReferenceVocabularyEntry> entries;
 
-  int get countWithArticle => entries.where((entry) => entry.article != null).length;
+  int get countWithArticle =>
+      entries.where((entry) => entry.article != null).length;
 
   factory ReferenceVocabularyCatalog.fromJson(Map<String, dynamic> json) {
     if (json['schemaVersion'] != 1 || json['referenceOnly'] != true) {
