@@ -481,3 +481,6 @@ A task is complete only when:
 
 
 **19 December 2026 — PR #35 comparator classification corrected:** CI #269 passed formatting and analysis; the test failure was a stale count expectation. The comparison now labels 56 records `meaning_coverage_match`, 3 `meaning_disagreement`, and 2 `app_only`; two coverage matches have `source_has_additional_senses` flags and one has `meaning_nuance`. The static comparison report, regression test and Phase 2 plan reflect these totals. The UI filter tests use a fixed in-memory fixture; the repository test still validates the actual full reference bundle. Latest normal CI is pending. No candidate has been promoted into curated A1 content or SRS.
+
+
+**19 December 2026 — PR #35 formatting cleanup after comparison rename:** normal CI #271 reached the formatter and identified two modified Dart files. One-time Flutter 3.50.1 formatter workflow #5 passed and committed the formatting changes; its temporary workflow was removed immediately afterward. The next normal Flutter CI run must validate the fully formatted comparator, updated classification-count regression test, UI test fixture, Android/Web and Windows builds. PR #35 remains draft; no merge has occurred.
