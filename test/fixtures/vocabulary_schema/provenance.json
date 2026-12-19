@@ -1,0 +1,354 @@
+[
+  {
+    "name": "approved row",
+    "row": {
+      "recordId": "noun.haus",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "editorial_judgement"
+      ],
+      "reviewer": "owner",
+      "reviewedAt": "2026-12-19",
+      "sources": [
+        {
+          "archive": "02_FOR_MORE_INFO_ZIP",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "home.haus",
+          "sourceLevel": "A1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "note": ""
+    },
+    "errors": []
+  },
+  {
+    "name": "needs_review without reviewer",
+    "row": {
+      "recordId": "noun.haus",
+      "decision": "needs_review",
+      "reviewedLevel": null,
+      "levelEvidence": [],
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "archive": "02_FOR_MORE_INFO_ZIP",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "home.haus",
+          "sourceLevel": "A1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "note": ""
+    },
+    "errors": []
+  },
+  {
+    "name": "rejected row keeps source",
+    "row": {
+      "recordId": "noun.haus",
+      "decision": "rejected",
+      "reviewedLevel": "A1",
+      "levelEvidence": [],
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "archive": "02_FOR_MORE_INFO_ZIP",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "home.haus",
+          "sourceLevel": "A1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "note": ""
+    },
+    "errors": []
+  },
+  {
+    "name": "approved without reviewer",
+    "row": {
+      "recordId": "noun.haus",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "editorial_judgement"
+      ],
+      "reviewedAt": "2026-12-19",
+      "sources": [
+        {
+          "archive": "02_FOR_MORE_INFO_ZIP",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "home.haus",
+          "sourceLevel": "A1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "note": ""
+    },
+    "errors": [
+      "approved_missing_reviewer"
+    ]
+  },
+  {
+    "name": "approved without level evidence",
+    "row": {
+      "recordId": "noun.haus",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [],
+      "reviewer": "owner",
+      "reviewedAt": "2026-12-19",
+      "sources": [
+        {
+          "archive": "02_FOR_MORE_INFO_ZIP",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "home.haus",
+          "sourceLevel": "A1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "note": ""
+    },
+    "errors": [
+      "approved_needs_levelEvidence"
+    ]
+  },
+  {
+    "name": "approved without reviewed level",
+    "row": {
+      "recordId": "noun.haus",
+      "decision": "approved",
+      "reviewedLevel": null,
+      "levelEvidence": [
+        "source_label",
+        "editorial_judgement"
+      ],
+      "reviewer": "owner",
+      "reviewedAt": "2026-12-19",
+      "sources": [
+        {
+          "archive": "02_FOR_MORE_INFO_ZIP",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "home.haus",
+          "sourceLevel": "A1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "note": ""
+    },
+    "errors": [
+      "approved_missing_reviewedLevel"
+    ]
+  },
+  {
+    "name": "no sources",
+    "row": {
+      "recordId": "noun.haus",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "editorial_judgement"
+      ],
+      "reviewer": "owner",
+      "reviewedAt": "2026-12-19",
+      "sources": [],
+      "note": ""
+    },
+    "errors": [
+      "sources_empty"
+    ]
+  },
+  {
+    "name": "source level B1 kept separate from reviewed A1",
+    "row": {
+      "recordId": "noun.haus",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "editorial_judgement"
+      ],
+      "reviewer": "owner",
+      "reviewedAt": "2026-12-19",
+      "sources": [
+        {
+          "archive": "02_FOR_MORE_INFO_ZIP",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "home.haus",
+          "sourceLevel": "B1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "note": ""
+    },
+    "errors": []
+  },
+  {
+    "name": "source level invalid",
+    "row": {
+      "recordId": "noun.haus",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "editorial_judgement"
+      ],
+      "reviewer": "owner",
+      "reviewedAt": "2026-12-19",
+      "sources": [
+        {
+          "archive": "02_FOR_MORE_INFO_ZIP",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "home.haus",
+          "sourceLevel": "A3",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "note": ""
+    },
+    "errors": [
+      "invalid_sourceLevel"
+    ]
+  },
+  {
+    "name": "absolute source path",
+    "row": {
+      "recordId": "noun.haus",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "editorial_judgement"
+      ],
+      "reviewer": "owner",
+      "reviewedAt": "2026-12-19",
+      "sources": [
+        {
+          "archive": "02_FOR_MORE_INFO_ZIP",
+          "path": "/etc/x.js",
+          "key": "home.haus",
+          "sourceLevel": "A1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "note": ""
+    },
+    "errors": [
+      "source_path_not_relative"
+    ]
+  },
+  {
+    "name": "parent-dir source path",
+    "row": {
+      "recordId": "noun.haus",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "editorial_judgement"
+      ],
+      "reviewer": "owner",
+      "reviewedAt": "2026-12-19",
+      "sources": [
+        {
+          "archive": "02_FOR_MORE_INFO_ZIP",
+          "path": "../x.js",
+          "key": "home.haus",
+          "sourceLevel": "A1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "note": ""
+    },
+    "errors": [
+      "source_path_not_relative"
+    ]
+  },
+  {
+    "name": "bad checksum",
+    "row": {
+      "recordId": "noun.haus",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "editorial_judgement"
+      ],
+      "reviewer": "owner",
+      "reviewedAt": "2026-12-19",
+      "sources": [
+        {
+          "archive": "02_FOR_MORE_INFO_ZIP",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "home.haus",
+          "sourceLevel": "A1",
+          "sha256": "XYZ"
+        }
+      ],
+      "note": ""
+    },
+    "errors": [
+      "invalid_sha256"
+    ]
+  },
+  {
+    "name": "missing source key",
+    "row": {
+      "recordId": "noun.haus",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "editorial_judgement"
+      ],
+      "reviewer": "owner",
+      "reviewedAt": "2026-12-19",
+      "sources": [
+        {
+          "archive": "02_FOR_MORE_INFO_ZIP",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "",
+          "sourceLevel": "A1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "note": ""
+    },
+    "errors": [
+      "source_missing_key"
+    ]
+  },
+  {
+    "name": "invalid decision",
+    "row": {
+      "recordId": "noun.haus",
+      "decision": "maybe",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "editorial_judgement"
+      ],
+      "reviewer": "owner",
+      "reviewedAt": "2026-12-19",
+      "sources": [
+        {
+          "archive": "02_FOR_MORE_INFO_ZIP",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "home.haus",
+          "sourceLevel": "A1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "note": ""
+    },
+    "errors": [
+      "invalid_decision"
+    ]
+  }
+]

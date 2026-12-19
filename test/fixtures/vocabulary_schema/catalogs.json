@@ -1,0 +1,255 @@
+[
+  {
+    "name": "clean catalog",
+    "level": "A1",
+    "errors": [],
+    "records": [
+      {
+        "id": "noun.haus",
+        "lemma": "Haus",
+        "partOfSpeech": "noun",
+        "level": "A1",
+        "article": "das",
+        "plural": "Häuser",
+        "meaningEn": "house",
+        "topicId": "home",
+        "exampleDe": "Das Haus ist groß.",
+        "exampleEn": "The house is big."
+      },
+      {
+        "id": "noun.kueche",
+        "lemma": "Küche",
+        "partOfSpeech": "noun",
+        "level": "A1",
+        "article": "die",
+        "plural": "Küchen",
+        "meaningEn": "kitchen",
+        "topicId": "home",
+        "exampleDe": "Das Haus ist groß.",
+        "exampleEn": "The house is big."
+      }
+    ]
+  },
+  {
+    "name": "duplicate id",
+    "level": "A1",
+    "errors": [
+      "duplicate_id:noun.haus",
+      "sense_group_needs_one_primary:Haus",
+      "senses_not_distinct:Haus"
+    ],
+    "records": [
+      {
+        "id": "noun.haus",
+        "lemma": "Haus",
+        "partOfSpeech": "noun",
+        "level": "A1",
+        "article": "das",
+        "plural": "Häuser",
+        "meaningEn": "house",
+        "topicId": "home",
+        "exampleDe": "Das Haus ist groß.",
+        "exampleEn": "The house is big."
+      },
+      {
+        "id": "noun.haus",
+        "lemma": "Haus",
+        "partOfSpeech": "noun",
+        "level": "A1",
+        "article": "das",
+        "plural": "Häuser",
+        "meaningEn": "house",
+        "topicId": "home",
+        "exampleDe": "Das Haus ist groß.",
+        "exampleEn": "The house is big."
+      }
+    ]
+  },
+  {
+    "name": "mixed levels",
+    "level": "A1",
+    "errors": [
+      "mixed_level:noun.haus"
+    ],
+    "records": [
+      {
+        "id": "noun.haus",
+        "lemma": "Haus",
+        "partOfSpeech": "noun",
+        "level": "A2",
+        "article": "das",
+        "plural": "Häuser",
+        "meaningEn": "house",
+        "topicId": "home",
+        "exampleDe": "Das Haus ist groß.",
+        "exampleEn": "The house is big."
+      }
+    ]
+  },
+  {
+    "name": "umlaut spelling collision",
+    "level": "A1",
+    "errors": [
+      "slug_collision:kaese"
+    ],
+    "records": [
+      {
+        "id": "noun.kaese",
+        "lemma": "Käse",
+        "partOfSpeech": "noun",
+        "level": "A1",
+        "article": "der",
+        "plural": "Käse",
+        "meaningEn": "cheese",
+        "topicId": "home",
+        "exampleDe": "Das Haus ist groß.",
+        "exampleEn": "The house is big."
+      },
+      {
+        "id": "noun.kaese2",
+        "lemma": "Kaese",
+        "partOfSpeech": "noun",
+        "level": "A1",
+        "article": "der",
+        "plural": "Kaese",
+        "meaningEn": "cheese variant",
+        "topicId": "home",
+        "exampleDe": "Das Haus ist groß.",
+        "exampleEn": "The house is big."
+      }
+    ]
+  },
+  {
+    "name": "homonym without sense ids",
+    "level": "A1",
+    "errors": [
+      "duplicate_id:noun.see",
+      "sense_group_needs_one_primary:See"
+    ],
+    "records": [
+      {
+        "id": "noun.see",
+        "lemma": "See",
+        "partOfSpeech": "noun",
+        "level": "A1",
+        "article": "der",
+        "plural": "Seen",
+        "meaningEn": "lake",
+        "topicId": "home",
+        "exampleDe": "Das Haus ist groß.",
+        "exampleEn": "The house is big."
+      },
+      {
+        "id": "noun.see",
+        "lemma": "See",
+        "partOfSpeech": "noun",
+        "level": "A1",
+        "article": "die",
+        "plural": "Seen",
+        "meaningEn": "sea",
+        "topicId": "home",
+        "exampleDe": "Das Haus ist groß.",
+        "exampleEn": "The house is big."
+      }
+    ]
+  },
+  {
+    "name": "homonym with sense ids",
+    "level": "A1",
+    "errors": [],
+    "records": [
+      {
+        "id": "noun.see",
+        "lemma": "See",
+        "partOfSpeech": "noun",
+        "level": "A1",
+        "article": "der",
+        "plural": "Seen",
+        "meaningEn": "lake",
+        "topicId": "home",
+        "exampleDe": "Das Haus ist groß.",
+        "exampleEn": "The house is big."
+      },
+      {
+        "id": "noun.see.sea",
+        "lemma": "See",
+        "partOfSpeech": "noun",
+        "level": "A1",
+        "article": "die",
+        "plural": null,
+        "meaningEn": "sea",
+        "topicId": "home",
+        "exampleDe": "Das Haus ist groß.",
+        "exampleEn": "The house is big.",
+        "senseGloss": "sea"
+      }
+    ]
+  },
+  {
+    "name": "homonym with two bare ids",
+    "level": "A1",
+    "errors": [
+      "sense_group_needs_one_primary:Bank"
+    ],
+    "records": [
+      {
+        "id": "noun.bank",
+        "lemma": "Bank",
+        "partOfSpeech": "noun",
+        "level": "A1",
+        "article": "die",
+        "plural": "Bänke",
+        "meaningEn": "bench",
+        "topicId": "home",
+        "exampleDe": "Das Haus ist groß.",
+        "exampleEn": "The house is big."
+      },
+      {
+        "id": "noun.bank-b",
+        "lemma": "Bank",
+        "partOfSpeech": "noun",
+        "level": "A1",
+        "article": "die",
+        "plural": "Banken",
+        "meaningEn": "bank",
+        "topicId": "home",
+        "exampleDe": "Das Haus ist groß.",
+        "exampleEn": "The house is big."
+      }
+    ]
+  },
+  {
+    "name": "homonym with duplicate meaning",
+    "level": "A1",
+    "errors": [
+      "senses_not_distinct:See"
+    ],
+    "records": [
+      {
+        "id": "noun.see",
+        "lemma": "See",
+        "partOfSpeech": "noun",
+        "level": "A1",
+        "article": "der",
+        "plural": "Seen",
+        "meaningEn": "lake",
+        "topicId": "home",
+        "exampleDe": "Das Haus ist groß.",
+        "exampleEn": "The house is big."
+      },
+      {
+        "id": "noun.see.lake",
+        "lemma": "See",
+        "partOfSpeech": "noun",
+        "level": "A1",
+        "article": "der",
+        "plural": "Seen",
+        "meaningEn": "lake",
+        "topicId": "home",
+        "exampleDe": "Das Haus ist groß.",
+        "exampleEn": "The house is big.",
+        "senseGloss": "lake"
+      }
+    ]
+  }
+]

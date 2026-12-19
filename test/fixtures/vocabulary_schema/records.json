@@ -1,0 +1,550 @@
+[
+  {
+    "name": "v1 valid noun",
+    "version": 1,
+    "record": {
+      "id": "noun.haus",
+      "lemma": "Haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big."
+    },
+    "errors": []
+  },
+  {
+    "name": "v1 valid umlaut id",
+    "version": 1,
+    "record": {
+      "id": "noun.kueche",
+      "lemma": "Küche",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "die",
+      "plural": "Küchen",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big."
+    },
+    "errors": []
+  },
+  {
+    "name": "v1 legacy English-derived id",
+    "version": 1,
+    "record": {
+      "id": "noun.family",
+      "lemma": "Familie",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "die",
+      "plural": "Familien",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big."
+    },
+    "errors": []
+  },
+  {
+    "name": "v1 missing id",
+    "version": 1,
+    "record": {
+      "lemma": "Haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big."
+    },
+    "errors": [
+      "missing_id"
+    ]
+  },
+  {
+    "name": "v1 bad article",
+    "version": 1,
+    "record": {
+      "id": "noun.haus",
+      "lemma": "Haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "dem",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big."
+    },
+    "errors": [
+      "invalid_article"
+    ]
+  },
+  {
+    "name": "v1 empty plural",
+    "version": 1,
+    "record": {
+      "id": "noun.haus",
+      "lemma": "Haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": " ",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big."
+    },
+    "errors": [
+      "invalid_plural"
+    ]
+  },
+  {
+    "name": "v1 null plural allowed",
+    "version": 1,
+    "record": {
+      "id": "noun.haus",
+      "lemma": "Haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": null,
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big."
+    },
+    "errors": []
+  },
+  {
+    "name": "v1 level not CEFR",
+    "version": 1,
+    "record": {
+      "id": "noun.haus",
+      "lemma": "Haus",
+      "partOfSpeech": "noun",
+      "level": "easy",
+      "article": "das",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big."
+    },
+    "errors": [
+      "invalid_level"
+    ]
+  },
+  {
+    "name": "v1 extra field rejected",
+    "version": 1,
+    "record": {
+      "id": "noun.haus",
+      "lemma": "Haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big.",
+      "numberBehavior": "countable"
+    },
+    "errors": [
+      "unknown_field_numberBehavior"
+    ]
+  },
+  {
+    "name": "v1 lemma with article",
+    "version": 1,
+    "record": {
+      "id": "noun.haus",
+      "lemma": "das Haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big."
+    },
+    "errors": [
+      "lemma_has_article",
+      "id_not_from_lemma",
+      "lemma_not_capitalized"
+    ]
+  },
+  {
+    "name": "v1 lowercase lemma",
+    "version": 1,
+    "record": {
+      "id": "noun.haus",
+      "lemma": "haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big."
+    },
+    "errors": [
+      "lemma_not_capitalized"
+    ]
+  },
+  {
+    "name": "v1 decomposed umlaut",
+    "version": 1,
+    "record": {
+      "id": "noun.kueche",
+      "lemma": "Küche",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big."
+    },
+    "errors": [
+      "lemma_not_composed",
+      "id_not_from_lemma"
+    ]
+  },
+  {
+    "name": "v1 id not from lemma",
+    "version": 1,
+    "record": {
+      "id": "noun.house",
+      "lemma": "Haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big."
+    },
+    "errors": [
+      "id_not_from_lemma"
+    ]
+  },
+  {
+    "name": "v1 id wrong namespace",
+    "version": 1,
+    "record": {
+      "id": "verb.haus",
+      "lemma": "Haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big."
+    },
+    "errors": [
+      "invalid_id_format"
+    ]
+  },
+  {
+    "name": "v1 id uppercase",
+    "version": 1,
+    "record": {
+      "id": "noun.Haus",
+      "lemma": "Haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big."
+    },
+    "errors": [
+      "invalid_id_format"
+    ]
+  },
+  {
+    "name": "v1 bad topic id",
+    "version": 1,
+    "record": {
+      "id": "noun.haus",
+      "lemma": "Haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "Home Life",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big."
+    },
+    "errors": [
+      "invalid_topicId"
+    ]
+  },
+  {
+    "name": "v1 empty example",
+    "version": 1,
+    "record": {
+      "id": "noun.haus",
+      "lemma": "Haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "",
+      "exampleEn": "The house is big."
+    },
+    "errors": [
+      "empty_exampleDe"
+    ]
+  },
+  {
+    "name": "v1 verb rejected",
+    "version": 1,
+    "record": {
+      "id": "noun.haus",
+      "lemma": "Haus",
+      "partOfSpeech": "verb",
+      "level": "A1",
+      "article": "das",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big."
+    },
+    "errors": [
+      "unsupported_partOfSpeech"
+    ]
+  },
+  {
+    "name": "v1 sense suffix needs v2",
+    "version": 1,
+    "record": {
+      "id": "noun.haus.building",
+      "lemma": "Haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big."
+    },
+    "errors": [
+      "sense_suffix_needs_v2"
+    ]
+  },
+  {
+    "name": "v2 valid countable",
+    "version": 2,
+    "record": {
+      "id": "noun.haus",
+      "lemma": "Haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big.",
+      "numberBehavior": "countable"
+    },
+    "errors": []
+  },
+  {
+    "name": "v2 valid singular only",
+    "version": 2,
+    "record": {
+      "id": "noun.wasser",
+      "lemma": "Wasser",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": null,
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big.",
+      "numberBehavior": "singular_only"
+    },
+    "errors": []
+  },
+  {
+    "name": "v2 valid plural only",
+    "version": 2,
+    "record": {
+      "id": "noun.eltern",
+      "lemma": "Eltern",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "die",
+      "plural": "Eltern",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big.",
+      "numberBehavior": "plural_only"
+    },
+    "errors": []
+  },
+  {
+    "name": "v2 valid sense with gloss",
+    "version": 2,
+    "record": {
+      "id": "noun.see.lake",
+      "lemma": "See",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "der",
+      "plural": "Seen",
+      "meaningEn": "lake",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big.",
+      "numberBehavior": "countable",
+      "senseGloss": "lake"
+    },
+    "errors": []
+  },
+  {
+    "name": "v2 missing numberBehavior",
+    "version": 2,
+    "record": {
+      "id": "noun.haus",
+      "lemma": "Haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big."
+    },
+    "errors": [
+      "missing_numberBehavior"
+    ]
+  },
+  {
+    "name": "v2 countable without plural",
+    "version": 2,
+    "record": {
+      "id": "noun.haus",
+      "lemma": "Haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": null,
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big.",
+      "numberBehavior": "countable"
+    },
+    "errors": [
+      "countable_without_plural"
+    ]
+  },
+  {
+    "name": "v2 singular only with plural",
+    "version": 2,
+    "record": {
+      "id": "noun.haus",
+      "lemma": "Haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big.",
+      "numberBehavior": "singular_only"
+    },
+    "errors": [
+      "singular_only_with_plural"
+    ]
+  },
+  {
+    "name": "v2 plural only with wrong article",
+    "version": 2,
+    "record": {
+      "id": "noun.eltern",
+      "lemma": "Eltern",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Eltern",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big.",
+      "numberBehavior": "plural_only"
+    },
+    "errors": [
+      "plural_only_needs_plural_and_die"
+    ]
+  },
+  {
+    "name": "v2 sense suffix without gloss",
+    "version": 2,
+    "record": {
+      "id": "noun.see.lake",
+      "lemma": "See",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "der",
+      "plural": "Seen",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big.",
+      "numberBehavior": "countable"
+    },
+    "errors": [
+      "sense_suffix_without_gloss"
+    ]
+  },
+  {
+    "name": "v2 invalid numberBehavior",
+    "version": 2,
+    "record": {
+      "id": "noun.haus",
+      "lemma": "Haus",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Häuser",
+      "meaningEn": "house",
+      "topicId": "home",
+      "exampleDe": "Das Haus ist groß.",
+      "exampleEn": "The house is big.",
+      "numberBehavior": "mass"
+    },
+    "errors": [
+      "invalid_numberBehavior"
+    ]
+  }
+]

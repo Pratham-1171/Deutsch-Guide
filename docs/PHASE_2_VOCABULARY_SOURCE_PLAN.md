@@ -1,6 +1,6 @@
 # Phase 2 — Vocabulary Source Audit and Integration Plan
 
-**Status:** Planned — documentation only. Do not start Phase 2 implementation until Phase 1 is complete and merged.  
+**Status:** Chunk 0 in progress — app baseline recorded; source verification blocked. See [PHASE_2_BASELINE.md](PHASE_2_BASELINE.md). Do not start content comparison until the entry conditions are met.  
 **Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
 **Source index:** [GERMAN_REFERENCE_MASTER.md](GERMAN_REFERENCE_MASTER.md)  
 **Data contract baseline:** [LEARNING_CONTENT_FOUNDATION.md](LEARNING_CONTENT_FOUNDATION.md)  
@@ -221,3 +221,22 @@ Phase 2 is complete only when:
 - Record validation outcomes exactly; skipped checks are not passed.
 - Keep existing A1 material and NLP behavior protected.
 - Do not begin Phase 2 implementation until Phase 1 is closed and merged.
+
+**19 December 2026 — Phase 2 Chunk 0 started:** recorded the app baseline in `docs/PHASE_2_BASELINE.md` and added a frozen baseline fixture, `tool/phase2_baseline.dart` and `test/data/phase2_baseline_test.dart` to protect A1 vocabulary IDs, the A1 curriculum and the NLP lexicon. Chunk 0 is not complete: the original source archives and checksum manifest have not been supplied, and the Android, Web and Windows Phase 1 manual checks are still open. CI validation of the new test is pending.
+
+**19 December 2026 — Phase 2 Chunk 1 drafted:** proposed the canonical vocabulary schema, ID policy, provenance manifest and source register (`docs/VOCABULARY_SCHEMA_V2.md`, `docs/PHASE_2_SOURCE_REGISTER.md`) with executable validators and fixtures (`test/support/vocabulary_schema.dart`, `test/data/vocabulary_schema_test.dart`). Production data is unchanged and all 61 current records satisfy the frozen v1 contract. Awaiting owner approval; archive field mapping and seven editorial decisions remain open. CI validation pending.
+
+## 10. Next planned phase: Chunk 2 — source verification and field mapping
+
+**Status:** Blocked until the original source archives and checksum manifest are supplied.
+
+1. Verify the exact original archives against `02_REFERENCE_INDEX/SHA256SUMS.txt`; stop for any mismatch.
+2. Inventory only the verified `vocabulary-data.js`, `word-reference-data.js`, `phrase-reference-data.js`, vocabulary PDFs and verb PDFs.
+3. Build a read-only field map for candidate lemma, meaning, article, plural, pronunciation, topic and source-level fields.
+4. Update `PHASE_2_SOURCE_REGISTER.md` with verified hashes, extracted relative paths and verification results.
+5. Record the owner decisions for mass nouns, sense suffixes, variable articles, capitalisation, plural-only nouns and topic expansion.
+6. Produce no production data and change no existing ID or curriculum record.
+
+**Chunk 2 exit gate:** Chunk 1 approved, every consumed source verified, field mappings reviewed, unresolved decisions resolved or explicitly deferred, and the frozen baseline tests remain green.
+
+**Next implementation chunk after Chunk 2:** Chunk 3 will import one small reviewed A1 noun slice through a schema-compatible repository adapter, with a source-manifest row for every record and rollback coverage.
