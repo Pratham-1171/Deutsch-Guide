@@ -78,9 +78,7 @@ void main() {
       findsOneWidget,
     );
 
-    final search = find.byKey(
-      const ValueKey('reference-vocabulary-search'),
-    );
+    final search = find.byKey(const ValueKey('reference-vocabulary-search'));
     await tester.enterText(search, 'Küche');
     await tester.pump();
     expect(find.text('die Küche'), findsOneWidget);
@@ -98,9 +96,7 @@ void main() {
 
     expect(find.text('4 matching entries'), findsOneWidget);
 
-    await tester.tap(
-      find.byKey(const ValueKey('reference-vocabulary-level')),
-    );
+    await tester.tap(find.byKey(const ValueKey('reference-vocabulary-level')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('B1').last);
     await tester.pumpAndSettle();
