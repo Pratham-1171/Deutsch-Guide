@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:archive/archive.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -190,7 +192,7 @@ class ReferenceVocabularyRepository {
       _referenceVocabularyParts.map(rootBundle.loadString),
     );
     final compressed = base64.decode(parts.join());
-    final jsonBytes = gzip.decode(compressed);
+    final jsonBytes = GZipDecoder().decodeBytes(compressed, verify: true);
     final decoded = jsonDecode(utf8.decode(jsonBytes));
     if (decoded is! Map<String, dynamic>) {
       throw const FormatException(
