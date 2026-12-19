@@ -178,7 +178,10 @@ AppComparison compareAppRecord(AppRecord app, List<SourceRecord> source) {
         final appParts = meaningParts(app.meaningEn).toSet();
         if (matching.any(
           (candidate) =>
-              meaningParts(candidate.en).toSet().difference(appParts).isNotEmpty,
+              meaningParts(candidate.en)
+                  .toSet()
+                  .difference(appParts)
+                  .isNotEmpty,
         )) {
           flags.add('source_has_additional_senses');
         }
