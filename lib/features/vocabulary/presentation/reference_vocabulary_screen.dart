@@ -76,172 +76,179 @@ class _ReferenceVocabularyScreenState
     final screenWidth = MediaQuery.sizeOf(context).width;
     final filterWidth = screenWidth > 720 ? 300.0 : screenWidth - 48;
 
+    final headerItems = <Widget>[
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    Icons.info_outline,
+                    color: theme.colorScheme.primary,
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    'Reference vocabulary',
+                    style: theme.textTheme.titleMedium,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'This is a read-only reference from the source course '
+                'modules. A1, A2 and B1 are the source labels, not '
+                'editorially certified CEFR levels. The source does not '
+                'supply part of speech, plural forms or example '
+                'sentences. An article is shown only when the source '
+                'provided one.',
+              ),
+              const SizedBox(height: 8),
+              Text(
+                '${catalogue.entries.length} words · '
+                '${catalogue.topics.length} topics · '
+                '${catalogue.countWithArticle} with an article',
+                style: theme.textTheme.bodySmall,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'This reference data is separate from the curated A1 '
+                'catalogue and is not used by vocabulary review or SRS.',
+                style: theme.textTheme.bodySmall,
+              ),
+            ],
+          ),
+        ),
+      ),
+      const SizedBox(height: 16),
+      TextField(
+        key: const ValueKey('reference-vocabulary-search'),
+        decoration: const InputDecoration(
+          labelText: 'Search German or English',
+          hintText: 'e.g. Haus, food, teacher',
+          prefixIcon: Icon(Icons.search),
+          border: OutlineInputBorder(),
+        ),
+        onChanged: (value) => setState(() => _search = value),
+      ),
+      const SizedBox(height: 12),
+      Wrap(
+        spacing: 12,
+        runSpacing: 12,
+        children: [
+          SizedBox(
+            width: filterWidth,
+            child: DropdownButtonFormField<String>(
+              key: const ValueKey('reference-vocabulary-level'),
+              initialValue: _level,
+              decoration: const InputDecoration(
+                labelText: 'Source level',
+                border: OutlineInputBorder(),
+              ),
+              items: const [
+                DropdownMenuItem(value: 'All', child: Text('All levels')),
+                DropdownMenuItem(value: 'A1', child: Text('A1')),
+                DropdownMenuItem(value: 'A2', child: Text('A2')),
+                DropdownMenuItem(value: 'B1', child: Text('B1')),
+              ],
+              onChanged: (value) {
+                if (value != null) setState(() => _level = value);
+              },
+            ),
+          ),
+          SizedBox(
+            width: filterWidth,
+            child: DropdownButtonFormField<String>(
+              key: const ValueKey('reference-vocabulary-topic'),
+              initialValue: _topicIndex,
+              isExpanded: true,
+              decoration: const InputDecoration(
+                labelText: 'Topic',
+                border: OutlineInputBorder(),
+              ),
+              items: [
+                const DropdownMenuItem(
+                  value: 'All',
+                  child: Text('All topics'),
+                ),
+                for (var i = 0; i < catalogue.topics.length; i++)
+                  DropdownMenuItem(
+                    value: '$i',
+                    child: Text(
+                      '${catalogue.topics[i].name} '
+                      '· ${catalogue.topics[i].sourceLevel}',
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+              ],
+              onChanged: (value) {
+                if (value != null) setState(() => _topicIndex = value);
+              },
+            ),
+          ),
+        ],
+      ),
+      SwitchListTile(
+        key: const ValueKey('reference-vocabulary-article-filter'),
+        contentPadding: EdgeInsets.zero,
+        title: const Text('Only entries with an article'),
+        value: _onlyWithArticle,
+        onChanged: (value) => setState(() => _onlyWithArticle = value),
+      ),
+      const SizedBox(height: 4),
+      Text(
+        '${entries.length} matching ${entries.length == 1 ? 'entry' : 'entries'}',
+        style: theme.textTheme.titleSmall,
+      ),
+      const SizedBox(height: 8),
+    ];
+
+    if (entries.isEmpty) {
+      headerItems.add(
+        const Padding(
+          padding: EdgeInsets.symmetric(vertical: 32),
+          child: Center(child: Text('No matching vocabulary found.')),
+        ),
+      );
+    }
+
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 1050),
-        child: ListView(
+        child: ListView.builder(
           padding: const EdgeInsets.all(20),
-          children: [
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.info_outline,
-                          color: theme.colorScheme.primary,
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          'Reference vocabulary',
-                          style: theme.textTheme.titleMedium,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'This is a read-only reference from the source course '
-                      'modules. A1, A2 and B1 are the source labels, not '
-                      'editorially certified CEFR levels. The source does not '
-                      'supply part of speech, plural forms or example '
-                      'sentences. An article is shown only when the source '
-                      'provided one.',
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      '${catalogue.entries.length} words · '
-                      '${catalogue.topics.length} topics · '
-                      '${catalogue.countWithArticle} with an article',
-                      style: theme.textTheme.bodySmall,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'This reference data is separate from the curated A1 '
-                      'catalogue and is not used by vocabulary review or SRS.',
-                      style: theme.textTheme.bodySmall,
-                    ),
-                  ],
+          itemCount: headerItems.length + entries.length,
+          itemBuilder: (context, index) {
+            if (index < headerItems.length) return headerItems[index];
+            final entry = entries[index - headerItems.length];
+            return Card(
+              child: ListTile(
+                title: Text(
+                  entry.displayLemma,
+                  style: theme.textTheme.titleMedium,
                 ),
-              ),
-            ),
-            const SizedBox(height: 16),
-            TextField(
-              key: const ValueKey('reference-vocabulary-search'),
-              decoration: const InputDecoration(
-                labelText: 'Search German or English',
-                hintText: 'e.g. Haus, food, teacher',
-                prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(),
-              ),
-              onChanged: (value) => setState(() => _search = value),
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              children: [
-                SizedBox(
-                  width: filterWidth,
-                  child: DropdownButtonFormField<String>(
-                    key: const ValueKey('reference-vocabulary-level'),
-                    value: _level,
-                    decoration: const InputDecoration(
-                      labelText: 'Source level',
-                      border: OutlineInputBorder(),
-                    ),
-                    items: const [
-                      DropdownMenuItem(value: 'All', child: Text('All levels')),
-                      DropdownMenuItem(value: 'A1', child: Text('A1')),
-                      DropdownMenuItem(value: 'A2', child: Text('A2')),
-                      DropdownMenuItem(value: 'B1', child: Text('B1')),
-                    ],
-                    onChanged: (value) {
-                      if (value != null) setState(() => _level = value);
-                    },
-                  ),
-                ),
-                SizedBox(
-                  width: filterWidth,
-                  child: DropdownButtonFormField<String>(
-                    key: const ValueKey('reference-vocabulary-topic'),
-                    value: _topicIndex,
-                    isExpanded: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Topic',
-                      border: OutlineInputBorder(),
-                    ),
-                    items: [
-                      const DropdownMenuItem(
-                        value: 'All',
-                        child: Text('All topics'),
+                subtitle: Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(entry.meaningEn),
+                      const SizedBox(height: 4),
+                      Text(
+                        '${entry.topic.name} · '
+                        '${entry.topic.sourceLevel} · '
+                        'Source #${entry.sourceKey}',
+                        style: theme.textTheme.bodySmall,
                       ),
-                      for (var i = 0; i < catalogue.topics.length; i++)
-                        DropdownMenuItem(
-                          value: '$i',
-                          child: Text(
-                            '${catalogue.topics[i].name} '
-                            '· ${catalogue.topics[i].sourceLevel}',
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
                     ],
-                    onChanged: (value) {
-                      if (value != null) setState(() => _topicIndex = value);
-                    },
                   ),
                 ),
-              ],
-            ),
-            SwitchListTile(
-              key: const ValueKey('reference-vocabulary-article-filter'),
-              contentPadding: EdgeInsets.zero,
-              title: const Text('Only entries with an article'),
-              value: _onlyWithArticle,
-              onChanged: (value) =>
-                  setState(() => _onlyWithArticle = value),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              '${entries.length} matching entries',
-              style: theme.textTheme.titleSmall,
-            ),
-            const SizedBox(height: 8),
-            if (entries.isEmpty)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 32),
-                child: Center(child: Text('No matching vocabulary found.')),
-              )
-            else
-              for (final entry in entries)
-                Card(
-                  child: ListTile(
-                    title: Text(
-                      entry.displayLemma,
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    subtitle: Padding(
-                      padding: const EdgeInsets.only(top: 4),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(entry.meaningEn),
-                          const SizedBox(height: 4),
-                          Text(
-                            '${entry.topic.name} · '
-                            '${entry.topic.sourceLevel} · '
-                            'Source #${entry.sourceKey}',
-                            style: theme.textTheme.bodySmall,
-                          ),
-                        ],
-                      ),
-                    ),
-                    isThreeLine: true,
-                  ),
-                ),
-          ],
+                isThreeLine: true,
+              ),
+            );
+          },
         ),
       ),
     );
