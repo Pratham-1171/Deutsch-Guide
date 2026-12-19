@@ -107,7 +107,7 @@ class _ReferenceVocabularyScreenState
               ),
               const SizedBox(height: 8),
               Text(
-                '${catalogue.entries.length} words · '
+                '${catalogue.entries.length} entries · '
                 '${catalogue.topics.length} topics · '
                 '${catalogue.countWithArticle} with an article',
                 style: theme.textTheme.bodySmall,
