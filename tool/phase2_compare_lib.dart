@@ -125,17 +125,23 @@ bool _containsMeaningOverlap(String appMeaning, String sourceMeaning) {
   return appParts.intersection(sourceParts).isNotEmpty;
 }
 
+bool _appMeaningCoveredBySource(String appMeaning, String sourceMeaning) {
+  final appParts = meaningParts(appMeaning).toSet();
+  final sourceParts = meaningParts(sourceMeaning).toSet();
+  return appParts.isNotEmpty && appParts.every(sourceParts.contains);
+}
+
 bool _hasParentheticalNuance(String appMeaning, String sourceMeaning) {
   final appHasParenthetical =
       appMeaning.contains('(') && appMeaning.contains(')');
   final sourceHasParenthetical =
       sourceMeaning.contains('(') && sourceMeaning.contains(')');
+  final appParts = meaningParts(appMeaning).toSet();
+  final sourceParts = meaningParts(sourceMeaning).toSet();
   return appHasParenthetical &&
       !sourceHasParenthetical &&
-      meaningParts(appMeaning)
-          .toSet()
-          .difference(meaningParts(sourceMeaning).toSet())
-          .isEmpty;
+      appParts.difference(sourceParts).isEmpty &&
+      sourceParts.difference(appParts).isEmpty;
 }
 
 AppComparison compareAppRecord(AppRecord app, List<SourceRecord> source) {
@@ -163,8 +169,7 @@ AppComparison compareAppRecord(AppRecord app, List<SourceRecord> source) {
       final matching = sameArticle
           .where(
             (candidate) =>
-                meaningParts(candidate.en).toSet() ==
-                meaningParts(app.meaningEn).toSet(),
+                _appMeaningCoveredBySource(app.meaningEn, candidate.en),
           )
           .toList();
       if (matching.isNotEmpty) {
