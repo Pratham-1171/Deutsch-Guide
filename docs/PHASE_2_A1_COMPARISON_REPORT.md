@@ -104,4 +104,4 @@ Examples:
 - No plural, part of speech or example is invented. No reference-only record is enrolled in SRS.
 - This report is reproducible from the supplied bundle and ZIP module snapshots. The ZIP module evidence is verified; the RAR and external checksum manifest remain unverified.
 
-**Reproducibility:** the comparison normalization splits both sides on `/`, `;` and `,`, removes parenthetical gloss notes for token comparison, and classifies scope differences separately. It never changes source/app records or makes approval decisions.
+**Reproducibility:** run `dart tool/phase2_compare.dart --write`. The pure-Dart comparator reads the same 11 checked-in source segments and `a1_vocabulary.json`; it writes a full Markdown report and machine-readable JSON under `docs/phase2/`. Gloss comparison splits both sides on `/`, `;` and `,`, removes parenthetical gloss notes for token comparison, and flags partial overlaps for review rather than treating them as equivalence. It never changes source/app records or makes approval decisions. `test/data/phase2_source_comparison_test.dart` protects the current comparison totals and review-state invariants.
