@@ -74,6 +74,8 @@ The roadmap explicitly adopts an online-first product model. A fully offline app
 
 ## README update log and maintenance rule
 
+- **19 December 2026 — Phase 1 status wording aligned:** clarified that Chunk 4 and the lockfile/automated validation are complete and merged, while only the three hands-on runtime persistence/served-Web gates remain open. Removed stale present-tense wording that described PR #31 as unmerged. No application code or learning content changed.
+
 - **19 December 2026 — PR #31 merged and post-merge validation passed:** squash-merged as `a5df751b5317e41ababe3357748ed3637c1cb996`. Flutter CI #236 passed all configured Linux and Windows steps; platform validation #74 passed Android, Web and Windows build/callback/artifact checks. Updated this README, the master roadmap and Phase 1 plan. Runtime persistence checks on Android/Windows and served-Web IndexedDB plus worker/WASM verification remain pending; no manual result is claimed.
 
 Keep this log current with short, dated entries. **Every repository change, including a small bug fix, formatting correction, CI adjustment or documentation-only change, must update this README and [docs/ADVANCEMENT_ROADMAP.md](docs/ADVANCEMENT_ROADMAP.md) in the same PR/commit. Follow the roadmap before every task and update it at every implementation step.** Record what changed, the affected area, validation actually run, and any outstanding follow-up. Update the relevant phase/architecture document too when its scope changes. Never describe pending work as shipped or pending CI as passed.
