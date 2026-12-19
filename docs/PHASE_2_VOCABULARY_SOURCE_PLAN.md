@@ -29,7 +29,7 @@ Still blocked / not authorized by this exception:
 - Claiming Phase 1 is closed, or that the full Phase 2 audit/integration is complete.
 - Declaring the entire ZIP/RAR archive set checksum-verified. No external checksum manifest was supplied and the RAR inner module was not extracted.
 
-Evidence and comparison are recorded in `PHASE_2_BASELINE.md`, `PHASE_2_SOURCE_REGISTER.md` and `PHASE_2_A1_COMPARISON_REPORT.md`. The reference dictionary implementation is a separate branch/PR and must pass its own CI before merge.
+Evidence and comparison are recorded in `PHASE_2_BASELINE.md`, `PHASE_2_SOURCE_REGISTER.md` and `PHASE_2_A1_COMPARISON_REPORT.md`. The reference dictionary implementation is in draft PR #35 (stacked on PR #34) and must pass its own CI before merge.
 
 ## 1. Outcome
 
@@ -271,4 +271,4 @@ Phase 2 is complete only when:
 - Corrected app comparison: 53 equivalent meaning matches, 5 wording/sense-scope reviews, 1 meaning nuance review, 2 app-only entries and no article disagreement among the 59 lemma/article matches. There are 654 unmatched A1 article-bearing source rows (653 distinct lemma/article pairs); these are candidates only.
 - Source-internal flags: six repeated lemma/article rows (Übung, Text, Niveau groups), two same-lemma/different-article rows (Verlobte), and three multi-word/unusual lemma rows. No automatic merging or approval.
 - A compressed read-only reference asset, integrity manifest, `/dictionary` UI, repository, search/level/topic/article filters and tests are on the feature branch. This data does not replace the existing 61-record A1 catalog and does not enter SRS.
-- Validation on the feature branch is pending. Full curated-import work remains blocked by Phase 1 runtime acceptance and complete archive provenance.
+- Draft PR #35 is open; feature-branch Flutter CI is pending. Full curated-import work remains blocked by Phase 1 runtime acceptance and complete archive provenance.
