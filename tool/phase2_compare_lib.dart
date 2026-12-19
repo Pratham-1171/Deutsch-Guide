@@ -99,7 +99,7 @@ List<String> meaningParts(String meaning) => meaning
     .where((part) => part.isNotEmpty)
     .toList();
 
-const classExact = 'exact_duplicate';
+const classMeaningCovered = 'meaning_coverage_match';
 const classArticle = 'article_disagreement';
 const classMeaning = 'meaning_disagreement';
 const classVariant = 'possible_orthographic_variant';
@@ -173,8 +173,15 @@ AppComparison compareAppRecord(AppRecord app, List<SourceRecord> source) {
           )
           .toList();
       if (matching.isNotEmpty) {
-        classification = classExact;
+        classification = classMeaningCovered;
         chosen = matching;
+        final appParts = meaningParts(app.meaningEn).toSet();
+        if (matching.any(
+          (candidate) =>
+              meaningParts(candidate.en).toSet().difference(appParts).isNotEmpty,
+        )) {
+          flags.add('source_has_additional_senses');
+        }
         if (matching.any(
           (candidate) => _hasParentheticalNuance(app.meaningEn, candidate.en),
         )) {
