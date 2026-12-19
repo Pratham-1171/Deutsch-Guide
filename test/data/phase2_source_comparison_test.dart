@@ -12,7 +12,7 @@ void main() {
     expect(report.counts, containsPair('exact_duplicate', 53));
     expect(report.counts, containsPair('meaning_disagreement', 5));
     expect(report.counts, containsPair('app_only', 2));
-    expect(report.counts, isNot(contains('article_disagreement')));
+    expect(report.counts.containsKey('article_disagreement'), isFalse);
     expect(report.flagCounts, containsPair('meaning_nuance', 1));
     expect(
       report.flagCounts,
