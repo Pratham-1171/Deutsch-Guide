@@ -1,6 +1,5 @@
 import 'package:deutsch_guide/features/vocabulary/data/reference_vocabulary_repository.dart';
 import 'package:deutsch_guide/features/vocabulary/presentation/reference_vocabulary_screen.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
