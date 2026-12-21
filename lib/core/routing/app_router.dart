@@ -11,6 +11,7 @@ import '../../features/auth/presentation/sign_in_screen.dart';
 import '../../features/auth/presentation/sign_up_screen.dart';
 import '../../features/profile/presentation/learner_dashboard_screen.dart';
 import '../../features/vocabulary/presentation/srs_review_screen.dart';
+import '../../features/vocabulary/presentation/reference_vocabulary_screen.dart';
 import '../../features/curriculum/presentation/course_level_screen.dart';
 import '../../features/lessons/presentation/lesson_player_screen.dart';
 import '../../features/lessons/a2/presentation/a2_lessons_screen.dart';
@@ -162,7 +163,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const GermanGrammarScreen(),
       ),
       _simple(AppRoutes.vocabulary, 'Vocabulary'),
-      _simple(AppRoutes.dictionary, 'Dictionary'),
+      GoRoute(
+        name: AppRoutes.dictionary.name,
+        path: AppRoutes.dictionary.path,
+        builder: (context, state) => const ReferenceVocabularyScreen(),
+      ),
       _simple(AppRoutes.verbs, 'Verbs'),
       _simple(AppRoutes.reading, 'Reading'),
       _simple(AppRoutes.listening, 'Listening'),

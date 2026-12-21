@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "assetType": "reference-only compressed JSON split into base64 segments",
+  "jsonSha256": "dcc79005f4fae4136838372f47ab0f1948baab43e8fcaa616b7d47adeed47ec0",
+  "jsonBytes": 114935,
+  "gzipSha256": "9a92f650e744f67344f8a31bd08a90bf46ff61883b67136710648c44e0be3baa",
+  "gzipBytes": 40177,
+  "base64Characters": 53572,
+  "segments": [
+    {"path": "reference_vocabulary_v1.segment00.b64", "characters": 5000, "sha256": "9aae4b4d9f62ca5ea65ae5763aeeb889d0d680049bbf00747788e7c326432672"},
+    {"path": "reference_vocabulary_v1.segment01.b64", "characters": 5000, "sha256": "4303cad9e98c96fda0821224e023ad10b659aa9ed24cc938c35fb74969c6f374"},
+    {"path": "reference_vocabulary_v1.segment02.b64", "characters": 5000, "sha256": "fe0d2c8bbb9a97107b8d4c7b793c2d9471f5451d2bd946baade0b11c361d90e5"},
+    {"path": "reference_vocabulary_v1.segment03.b64", "characters": 5000, "sha256": "5a17296d1e9a992d3efed6d8504e9b69e2836a0f31316960fb88cf9aa5efdb36"},
+    {"path": "reference_vocabulary_v1.segment04.b64", "characters": 5000, "sha256": "9715a8557054fb3b11bd0d666929cb62410ad7a6bb31764fb4a18041e98b813b"},
+    {"path": "reference_vocabulary_v1.segment05.b64", "characters": 5000, "sha256": "8cabb7c660f4b12e41277cf3e60fb0219c8221e1755656c6f811434a98f44b20"},
+    {"path": "reference_vocabulary_v1.segment06.b64", "characters": 5000, "sha256": "1e35c0213e96904c6f066c632cc34eed3633d3e5bbf429b9858ff67c2977063f"},
+    {"path": "reference_vocabulary_v1.segment07.b64", "characters": 5000, "sha256": "45d4ba353cf393606e02c7dcbfecf6f80fa797b94cf9a19696002c0c545401d5"},
+    {"path": "reference_vocabulary_v1.segment08.b64", "characters": 5000, "sha256": "189716f838cf1964413941fdd71e5e3c1e9a110f920a087e1f156d09f02d3871"},
+    {"path": "reference_vocabulary_v1.segment09.b64", "characters": 5000, "sha256": "a34cc6aa108a45495a6d267346918e69a122005521162d4db8487e5d6f31623a"},
+    {"path": "reference_vocabulary_v1.segment10.b64", "characters": 3572, "sha256": "96d2a7775a22e88e7f298bdf2264a1e05da48c6510d47d7d0d915880fdfebca1"}
+  ],
+  "recordCount": 2946,
+  "topicCount": 80,
+  "levelCounts": {"A1": 1331, "A2": 1031, "B1": 584},
+  "articleCounts": {"der": 692, "die": 825, "das": 377, "none": 1052},
+  "policy": "reference_only_not_eligible_for_srs_or_curated_a1_catalog"
+}

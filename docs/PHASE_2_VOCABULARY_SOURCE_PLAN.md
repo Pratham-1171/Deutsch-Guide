@@ -10,6 +10,27 @@ This document defines the next data phase. It is a plan, not an authorization to
 
 ---
 
+## Owner-authorized limited exception — read-only reference dictionary
+
+The owner has explicitly requested that the uploaded concatenated JS vocabulary module be processed and made usable in the app before the Phase 1 hands-on runtime gates are closed. This is a narrow exception to the phase dependency, not a waiver of it.
+
+Allowed scope:
+- Use only the extracted `course/vocabulary-data.js` module matched byte-for-byte in both supplied ZIP snapshots and in the concatenated JS bundle.
+- Package all 2,946 entries and 80 topic definitions as a separate read-only asset for the existing `/dictionary` route.
+- Preserve the original source key, article marker (missing becomes null), German text, English gloss, topic and source CEFR label.
+- Show source labels as source labels. Do not infer POS, plurals or examples.
+- Exclude all reference entries from the curated A1 learner asset, SRS, NLP lexicon and curriculum.
+
+Still blocked / not authorized by this exception:
+- Importing any source-only row into the curated A1 learner catalogue or SRS.
+- Treating every article-bearing row as an independently verified noun.
+- Promoting A2/B1 source labels to reviewed curriculum placement.
+- Editing A1 lessons, answer keys or NLP behavior.
+- Claiming Phase 1 is closed, or that the full Phase 2 audit/integration is complete.
+- Declaring the entire ZIP/RAR archive set checksum-verified. No external checksum manifest was supplied and the RAR inner module was not extracted.
+
+Evidence and comparison are recorded in `PHASE_2_BASELINE.md`, `PHASE_2_SOURCE_REGISTER.md` and `PHASE_2_A1_COMPARISON_REPORT.md`. The reference dictionary implementation is in draft PR #35 (stacked on PR #34) and must pass its own CI before merge.
+
 ## 1. Outcome
 
 Build a reviewed, versioned and traceable vocabulary source for Deutsch Guide by comparing the preserved German reference materials against the app's current vocabulary, A1 curriculum and on-device NLP lexicon. Integrate approved records in small, testable slices.
@@ -57,7 +78,7 @@ The *German Visual Dictionary for Dummies* is reference-only for topic discovery
 - Rewriting `assets/curriculum/v1/a1.json`, its lesson chunks, exercises or answer keys.
 - Replacing the existing Dart NLP engine, importing JavaScript engine code, or changing established NLP feedback without a separate tested migration.
 - Adding unreviewed synonyms or semantic answer grading to SRS.
-- New vocabulary UI, teacher features, analytics, cloud sync or Supabase schema changes.
+- Editing/enrolling reference vocabulary through a new learner UI, teacher features, analytics, cloud sync or Supabase schema changes. The owner-approved read-only dictionary exception is documented above.
 - Gujarati or any additional learner-facing interface language.
 - Full offline-app execution or offline-launch acceptance tests.
 
@@ -220,7 +241,7 @@ Phase 2 is complete only when:
 - Update README, master roadmap, this plan and the relevant data/architecture document at every implementation step.
 - Record validation outcomes exactly; skipped checks are not passed.
 - Keep existing A1 material and NLP behavior protected.
-- Do not begin Phase 2 implementation until Phase 1 is closed and merged.
+- Do not begin curated Phase 2 data import, SRS expansion or NLP bridging until Phase 1 is closed and merged. The owner's read-only dictionary exception is limited to reference lookup and does not satisfy these gates.
 
 **19 December 2026 — Phase 2 Chunk 0 started:** recorded the app baseline in `docs/PHASE_2_BASELINE.md` and added a frozen baseline fixture, `tool/phase2_baseline.dart` and `test/data/phase2_baseline_test.dart` to protect A1 vocabulary IDs, the A1 curriculum and the NLP lexicon. Chunk 0 is not complete: the original source archives and checksum manifest have not been supplied, and the Android, Web and Windows Phase 1 manual checks are still open. CI validation of the new test is pending.
 
@@ -240,3 +261,14 @@ Phase 2 is complete only when:
 **Chunk 2 exit gate:** Chunk 1 approved, every consumed source verified, field mappings reviewed, unresolved decisions resolved or explicitly deferred, and the frozen baseline tests remain green.
 
 **Next implementation chunk after Chunk 2:** Chunk 3 will import one small reviewed A1 noun slice through a schema-compatible repository adapter, with a source-manifest row for every record and rollback coverage.
+
+## 11. 19 December 2026 — Reference dictionary preparation record
+
+- Uploaded `german_data_and_engine.js`: 418,263 bytes; SHA-256 `338a4ae8f9d2e58c8e768b0ae97fee3febc613ac7ab60037edc082a9b224f4e2`.
+- Isolated `course/vocabulary-data.js`: 82,085 bytes; SHA-256 `9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a`. Its bytes match the internal module in both ZIP snapshots and the concatenated bundle after generated wrapper separators are removed.
+- Parse: 80 topics, 2,946 entries (A1 1,331; A2 1,031; B1 584); article markers der 692, die 825, das 377, absent 1,052. Every source key is unique.
+- The source module contains no POS, plural or example fields. All rows remain reference material; source level labels are not app-reviewed CEFR decisions.
+- Corrected app comparison: 56 app-meaning coverage matches, 3 meaning disagreements, 2 app-only entries and no article disagreement among the 59 lemma/article matches. Two coverage matches carry `source_has_additional_senses`; one carries `meaning_nuance` because the app has a parenthetical qualifier. There are 654 unmatched A1 article-bearing source rows (653 distinct lemma/article pairs); these are candidates only.
+- Source-internal flags: six repeated lemma/article rows (Übung, Text, Niveau groups), two same-lemma/different-article rows (Verlobte), and three multi-word/unusual lemma rows. No automatic merging or approval.
+- A compressed read-only reference asset, integrity manifest, `/dictionary` UI, repository, search/level/topic/article filters and tests are on the feature branch. This data does not replace the existing 61-record A1 catalog and does not enter SRS.
+- Draft PR #35 is open. CI #256's gzip/format issues were corrected with `archive 4.7.1`, a regenerated `pubspec.lock` and Flutter 3.50.1 formatting. CI #262 passed format and analysis but exposed a missing `ValueKey` import, over-strict gloss equality in the comparison helper, and an asset-load timing dependency in the screen filter test. The import is fixed; app gloss sets are now allowed to be covered by source gloss sets, with additional senses still represented as editorial flags; UI tests inject a small fixture while the repository test verifies the real 2,946-record bundle. Flutter CI #276 passed formatting, analysis, full tests, SRS-enabled navigation, Android APK build/upload, Web SQLite setup and build, and Windows SRS build. PR #35 remains open/draft and unmerged while the separate PR #34 dependency is resolved; the dictionary remains on the feature branch and is not yet in `main`. The final comparison reports 56 `meaning_coverage_match`, 3 `meaning_disagreement`, 2 `app_only`, with two additional-source-sense flags and one parenthetical nuance. Full curated-import work remains blocked by Phase 1 runtime acceptance and complete archive provenance.
