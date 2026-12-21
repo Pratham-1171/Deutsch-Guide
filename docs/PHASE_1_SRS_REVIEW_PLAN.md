@@ -1,6 +1,6 @@
 # Phase 1 — SRS Vocabulary Review Implementation Plan
 
-**Status:** Implementation merged in PR #31 on 19 December 2026 (merge commit `a5df751b5317e41ababe3357748ed3637c1cb996`). Flutter CI #235 passed on the PR head; post-merge Flutter CI #236 and platform validation #74 passed on `main`. The resolved lockfile (27,495 bytes; SHA-256 `f1210733aaa8db5b8ab5fe8ede44574ad94f808d061998431048ceb851c01674`) is validated. **Runtime acceptance is still pending:** real Android and Windows review/restart persistence, plus served-Web IndexedDB persistence and worker/WASM registration. Web SQLite support is experimental.**Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
+**Status:** Implementation merged in PR #31 on 19 December 2026 (merge commit `a5df751b5317e41ababe3357748ed3637c1cb996`). Flutter CI #235 passed on the PR head; post-merge Flutter CI #236 and platform validation #74 passed on PR #31's merge commit. Follow-up documentation PR #36 was merged to `main` as `36dcfc715af540827806572f11d710f47eb90d1d`; post-merge Flutter CI #50718263099 and platform validation #50718263120 both passed all configured jobs, including Android/Web and Windows builds. The resolver-generated lockfile is validated. **Runtime acceptance remains pending:** real Android and Windows review/restart persistence, plus served-Web IndexedDB persistence and worker/WASM registration. Web SQLite support is experimental.
 **Merged into:** `main` (PR #31)  
 **Baseline:** main commit 5a08b84ebadf627552008ac0b6ba49309d35ca58 (16 December 2026)
 
@@ -227,6 +227,14 @@ Chunk 3 navigation acceptance is Android-only. Web and Windows database-factory/
 | A1 lesson flow regresses | Use a separate route and include navigation regression tests. |
 
 ## 8. Post-merge validation record — 19 December 2026
+### 21 December 2026 — Latest main automated validation
+
+- PR #36's documentation update was squash-merged into `main` as `36dcfc715af540827806572f11d710f47eb90d1d`.
+- Flutter CI [#50718263099](https://github.com/Pratham-1171/Deutsch-Guide/actions/runs/50718263099) completed successfully: Linux formatting, analysis, all tests, SRS-enabled routing, Android debug APK build/upload, Web SQLite setup and SRS-enabled Web build; Windows SRS-enabled build.
+- Platform validation [#50718263120](https://github.com/Pratham-1171/Deutsch-Guide/actions/runs/50718263120) completed successfully: Android/Web platform generation and validation, and the additional Windows desktop build.
+- Supabase Preview passed. All configured post-merge automated checks are green on the current main commit.
+- These results do not establish persistence across real process/browser restarts. Remaining manual evidence is still required: Android review then force-close/reopen; served-Web review then reload and verify IndexedDB schedule plus worker/WASM assets; Windows review then exit/relaunch and verify the stored schedule. Record OS/device/browser versions and observed schedule values before closing Phase 1.
+
 
 - PR #31 was squash-merged into `main` as `a5df751b5317e41ababe3357748ed3637c1cb996`.
 - Flutter CI #235 passed on PR head `ab60c2efcf30b2fe151dc871c37068b29f7a59b2`; Flutter CI #236 passed on the merge commit. Its Linux job passed dependency install, formatting, analysis, full tests, SRS-enabled routing, Android debug APK build/upload, Web SQLite setup and SRS-enabled Web build. Its Windows job passed the SRS-enabled Windows debug build.
