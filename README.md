@@ -74,6 +74,9 @@ The roadmap explicitly adopts an online-first product model. A fully offline app
 
 ## README update log and maintenance rule
 
+- **19 December 2026 — Vocabulary schema flow-control lint correction:** added braces to the three single-statement `if` blocks flagged by `curly_braces_in_flow_control_structures` in `test/support/vocabulary_schema.dart`. This is formatting-only: validation conditions, error identifiers, fixtures and production data are unchanged. Focused checks and Flutter CI are pending; Phase 1 runtime acceptance gates remain as previously recorded.
+
+
 - **19 December 2026 — Phase 1 status wording aligned:** clarified that Chunk 4 and the lockfile/automated validation are complete and merged, while only the three hands-on runtime persistence/served-Web gates remain open. Removed stale present-tense wording that described PR #31 as unmerged. No application code or learning content changed.
 
 - **19 December 2026 — PR #31 merged and post-merge validation passed:** squash-merged as `a5df751b5317e41ababe3357748ed3637c1cb996`. Flutter CI #236 passed all configured Linux and Windows steps; platform validation #74 passed Android, Web and Windows build/callback/artifact checks. Updated this README, the master roadmap and Phase 1 plan. Runtime persistence checks on Android/Windows and served-Web IndexedDB plus worker/WASM verification remain pending; no manual result is claimed.
