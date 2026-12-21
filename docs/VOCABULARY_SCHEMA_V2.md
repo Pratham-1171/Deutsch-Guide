@@ -1,6 +1,6 @@
 # Vocabulary Schema v2 and ID Policy (Phase 2, Chunk 1)
 
-**Status:** Proposal for owner approval. Nothing here changes `a1_vocabulary.json`, the vocabulary repository or SRS.
+**Status:** Proposal with recommended defaults for owner approval. The recommendations in section 13 are not approved policy until the owner confirms or edits them. Nothing here changes `a1_vocabulary.json`, the vocabulary repository or SRS.
 **Plan:** [PHASE_2_VOCABULARY_SOURCE_PLAN.md](PHASE_2_VOCABULARY_SOURCE_PLAN.md) · **Baseline:** [PHASE_2_BASELINE.md](PHASE_2_BASELINE.md)
 **Executable rules:** `test/support/vocabulary_schema.dart`, proved by `test/data/vocabulary_schema_test.dart` and `test/fixtures/vocabulary_schema/`.
 
@@ -106,6 +106,20 @@ Any of: a non-noun record, a sense/homonym record, a plural-only or singular-onl
 5. **Plural-only nouns at A1** (`Eltern`, `Leute`): allowed or deferred.
 6. **Topic taxonomy** beyond the seven in use.
 7. **Source field mapping** for all three archive data files.
+
+### Recommended defaults for owner approval (not yet adopted)
+
+| Decision | Recommendation for the first reviewed A1 noun slice | Boundary |
+|---|---|---|
+| 1. Mass nouns and plural | Use `plural: null` when the intended learner sense is uncountable and has no normal A1 plural. Keep `plural: lemma` only for count nouns with a genuine zero-marked plural (for example, `das Fenster → Fenster`). | Do not rewrite the existing 61 records. Review each candidate and meaning individually; do not infer a plural from spelling. |
+| 2. Sense suffixes | Use the proposed concise English gloss slug: bare `noun.<lemma>` for the primary sense, then `noun.<lemma>.<sense-gloss>` with `senseGloss` for additional senses. | Stable suffixes must not depend on import order. A slug collision requires manual resolution, never automatic numbering. |
+| 3. Variable articles | Exclude a lemma with genuinely variable articles from the v1 A1 noun slice unless the intended sense/region is authoritatively narrowed to one article. | Do not squeeze multiple articles into the single `article` field. Consider a dedicated v2 representation only in a separately approved design. |
+| 4. Capitalisation exceptions | Retain standard German noun capitalisation. Preserve source spelling in provenance; allow a non-standard form only through a small, explicit, evidence-backed exception list. | No automatic lowercasing, title-casing or spelling normalization of source lemmas. |
+| 5. Plural-only A1 nouns | Defer `Eltern`, `Leute` and similar plural-only entries from the first slice. | The current v1 contract models a singular lemma; do not invent a singular form. Revisit with an approved v2 number-behavior model. |
+| 6. Topic taxonomy | Reuse the existing seven permanent topic IDs wherever they fit. Add a new topic only when no existing topic is accurate and the owner approves the permanent snake_case ID. | Do not create near-duplicate topic IDs to mirror every source topic label. Preserve the original source topic in provenance. |
+| 7. Source field mapping | Map only the verified `course/vocabulary-data.js` fields for the first slice: source key, article marker, lemma, English gloss, source topic and source CEFR label. | Keep `word-reference-data.js`, `phrase-reference-data.js`, the RAR contents and unverified PDFs unmapped/out of scope until their exact files and provenance are verified. Do not infer POS, plural, examples or pronunciation from unrelated fields. |
+
+These recommendations narrow the first slice without changing the frozen v1 contract or existing records. Owner approval is still required before Chunk 3. The reference-only dictionary already merged in PR #35 is a separate artifact and does not approve these learner-catalog decisions.
 
 ## 14. What is testable now
 
