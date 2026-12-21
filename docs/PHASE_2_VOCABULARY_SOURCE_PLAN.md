@@ -1,6 +1,6 @@
 # Phase 2 — Vocabulary Source Audit and Integration Plan
 
-**Status:** Chunk 0 in progress — app baseline recorded; source verification blocked. See [PHASE_2_BASELINE.md](PHASE_2_BASELINE.md). Do not start content comparison until the entry conditions are met.  
+**Status:** PR #35's owner-authorized read-only dictionary exception is merged to `main`. The full curated Phase 2 workflow remains gated by Phase 1 hands-on persistence evidence and owner approval of the seven schema/editorial decisions in [VOCABULARY_SCHEMA_V2.md](VOCABULARY_SCHEMA_V2.md). For the first A1 noun slice, limit source scope to the byte-matched `course/vocabulary-data.js` module found in the bundle and both uploaded ZIP snapshots; the RAR and other unverified modules are excluded.
 **Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
 **Source index:** [GERMAN_REFERENCE_MASTER.md](GERMAN_REFERENCE_MASTER.md)  
 **Data contract baseline:** [LEARNING_CONTENT_FOUNDATION.md](LEARNING_CONTENT_FOUNDATION.md)  
@@ -29,7 +29,7 @@ Still blocked / not authorized by this exception:
 - Claiming Phase 1 is closed, or that the full Phase 2 audit/integration is complete.
 - Declaring the entire ZIP/RAR archive set checksum-verified. No external checksum manifest was supplied and the RAR inner module was not extracted.
 
-Evidence and comparison are recorded in `PHASE_2_BASELINE.md`, `PHASE_2_SOURCE_REGISTER.md` and `PHASE_2_A1_COMPARISON_REPORT.md`. The reference dictionary implementation is in draft PR #35 (stacked on PR #34) and must pass its own CI before merge.
+Evidence and comparison are recorded in `PHASE_2_BASELINE.md`, `PHASE_2_SOURCE_REGISTER.md` and `PHASE_2_A1_COMPARISON_REPORT.md`. The reference dictionary implementation was squash-merged in PR #35 as `cc0316d802172d5f6940644957ae6af1a5509875`. Flutter CI #50716525398 passed Linux and Windows on the final PR head. The PR #34 lint fix is included in the squash commit.
 
 ## 1. Outcome
 
@@ -46,7 +46,7 @@ Phase 2 implementation may begin only after all Phase 1 closure gates are met an
 - The Web IndexedDB worker and WASM assets are verified in an actually served browser build; a compile-only Web build is insufficient.
 - Phase 1 README, roadmap and manual validation evidence are complete.
 
-Before any content comparison, obtain the exact original source snapshots and verify them against the checksums in the preserved reference archive. The Git repository contains the source index, not the complete original ZIP/RAR archive. Do not reconstruct a source file from a summary, snippet or filename alone.
+For the first reviewed noun slice, use only the exact `course/vocabulary-data.js` module whose bytes were matched across the uploaded concatenated bundle and both ZIP snapshots (module SHA-256 is recorded in `PHASE_2_BASELINE.md`). Do not use the RAR inner files or other archive modules until they are extracted and independently verified. No external owner checksum manifest was supplied, so the complete ZIP/RAR archive set is not certified.
 
 ## 3. Scope and source policy
 
@@ -249,7 +249,7 @@ Phase 2 is complete only when:
 
 ## 10. Next planned phase: Chunk 2 — source verification and field mapping
 
-**Status:** Blocked until the original source archives and checksum manifest are supplied.
+**Status:** The exact `course/vocabulary-data.js` module needed for the first noun-candidate slice is verified by byte identity across the bundle and two ZIP snapshots. The broader archive set is still partially verified: no external checksum manifest was supplied and the RAR inner files were not extracted. Do not use those unverified sources. Chunk 3 remains blocked on (1) Phase 1 Android, served-Web and Windows runtime persistence evidence and (2) owner approval of the seven schema/editorial decisions in `VOCABULARY_SCHEMA_V2.md`.
 
 1. Verify the exact original archives against `02_REFERENCE_INDEX/SHA256SUMS.txt`; stop for any mismatch.
 2. Inventory only the verified `vocabulary-data.js`, `word-reference-data.js`, `phrase-reference-data.js`, vocabulary PDFs and verb PDFs.
@@ -272,3 +272,6 @@ Phase 2 is complete only when:
 - Source-internal flags: six repeated lemma/article rows (Übung, Text, Niveau groups), two same-lemma/different-article rows (Verlobte), and three multi-word/unusual lemma rows. No automatic merging or approval.
 - A compressed read-only reference asset, integrity manifest, `/dictionary` UI, repository, search/level/topic/article filters and tests are on the feature branch. This data does not replace the existing 61-record A1 catalog and does not enter SRS.
 - Draft PR #35 is open. CI #256's gzip/format issues were corrected with `archive 4.7.1`, a regenerated `pubspec.lock` and Flutter 3.50.1 formatting. CI #262 passed format and analysis but exposed a missing `ValueKey` import, over-strict gloss equality in the comparison helper, and an asset-load timing dependency in the screen filter test. The import is fixed; app gloss sets are now allowed to be covered by source gloss sets, with additional senses still represented as editorial flags; UI tests inject a small fixture while the repository test verifies the real 2,946-record bundle. Flutter CI #276 passed formatting, analysis, full tests, SRS-enabled navigation, Android APK build/upload, Web SQLite setup and build, and Windows SRS build. PR #35 remains open/draft and unmerged while the separate PR #34 dependency is resolved; the dictionary remains on the feature branch and is not yet in `main`. The final comparison reports 56 `meaning_coverage_match`, 3 `meaning_disagreement`, 2 `app_only`, with two additional-source-sense flags and one parenthetical nuance. Full curated-import work remains blocked by Phase 1 runtime acceptance and complete archive provenance.
+
+
+**21 December 2026 — PR #35 merged; next gates clarified:** the read-only reference dictionary is now on `main` as squash commit `cc0316d802172d5f6940644957ae6af1a5509875`; CI #50716525398 passed Linux and Windows. The validated source scope for any first A1 noun slice is limited to `course/vocabulary-data.js`, byte-matched across the JS bundle and two ZIP snapshots. The RAR inner content and external checksum manifest remain unverified and must not be used. The next blockers are Phase 1 hands-on persistence evidence on Android, served Web and Windows, plus owner approval of the seven schema recommendations now recorded in `VOCABULARY_SCHEMA_V2.md`. No curated records or SRS rows were changed by PR #35.
