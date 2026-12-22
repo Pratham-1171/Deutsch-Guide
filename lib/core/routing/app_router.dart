@@ -12,6 +12,8 @@ import '../../features/auth/presentation/sign_up_screen.dart';
 import '../../features/profile/presentation/learner_dashboard_screen.dart';
 import '../../features/vocabulary/presentation/srs_review_screen.dart';
 import '../../features/vocabulary/presentation/reference_vocabulary_screen.dart';
+import '../../features/vocabulary/presentation/vocabulary_screen.dart';
+import '../../features/vocabulary/presentation/vocabulary_word_screen.dart';
 import '../../features/curriculum/presentation/course_level_screen.dart';
 import '../../features/lessons/presentation/lesson_player_screen.dart';
 import '../../features/lessons/a2/presentation/a2_lessons_screen.dart';
@@ -162,7 +164,19 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.grammar.path,
         builder: (context, state) => const GermanGrammarScreen(),
       ),
-      _simple(AppRoutes.vocabulary, 'Vocabulary'),
+      GoRoute(
+        name: AppRoutes.vocabulary.name,
+        path: AppRoutes.vocabulary.path,
+        builder: (context, state) => const VocabularyScreen(),
+        routes: [
+          GoRoute(
+            name: AppRoutes.vocabularyWord.name,
+            path: ':wordId',
+            builder: (context, state) =>
+                VocabularyWordScreen(wordId: state.pathParameters['wordId']!),
+          ),
+        ],
+      ),
       GoRoute(
         name: AppRoutes.dictionary.name,
         path: AppRoutes.dictionary.path,

@@ -21,6 +21,10 @@ class AppRoutes {
   static const a2Lessons = AppRoute('a2-lessons', '/course/a2');
   static const grammar = AppRoute('grammar', '/grammar');
   static const vocabulary = AppRoute('vocabulary', '/vocabulary');
+  static const vocabularyWord = AppRoute(
+    'vocabulary-word',
+    '/vocabulary/:wordId',
+  );
   static const review = AppRoute('vocabulary-review', '/review');
   static const dictionary = AppRoute('dictionary', '/dictionary');
   static const verbs = AppRoute('verbs', '/verbs');
