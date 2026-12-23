@@ -1,7 +1,7 @@
 # Phase 2A — Vocabulary Learning Section
 
-**Status:** First slice built (browser and word detail). Later slices are gated; see section 4.
-**Date:** 19 December 2026 · Builds on `main` at `dab6651`.
+**Status:** First slice merged (PR #38, `842f2599895c0b99f3519dc45ffa7ada61807c93`); automated validation passed (Flutter CI #287, platform validation #86). Manual Android and Web checks pending. Later slices are gated; see section 4.
+**Date:** 19 December 2026, updated 23 December 2026 · Built on `main` at `dab6651`.
 **Controlling documents:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md), [PHASE_2_VOCABULARY_SOURCE_PLAN.md](PHASE_2_VOCABULARY_SOURCE_PLAN.md), [VOCABULARY_SCHEMA_V2.md](VOCABULARY_SCHEMA_V2.md).
 
 ## 1. Goal
