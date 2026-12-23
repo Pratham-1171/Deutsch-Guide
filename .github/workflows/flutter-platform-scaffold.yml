@@ -80,7 +80,7 @@ jobs:
           flutter test
 
       - name: Build Android debug APK
-        run: flutter build apk --debug --dart-define=SUPABASE_URL=https://egjtrbxjvrdsgsamvctc.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_0EMk0LCrbMWyGzVguJIOsA_O5IaTJ-7 --dart-define=APP_ENV=prod
+        run: flutter build apk --debug --dart-define=FF_SRS=true --dart-define=SUPABASE_URL=https://egjtrbxjvrdsgsamvctc.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_0EMk0LCrbMWyGzVguJIOsA_O5IaTJ-7 --dart-define=APP_ENV=prod
 
       - name: Set up SQLite for Web
         run: dart run sqflite_common_ffi_web:setup --force
@@ -139,7 +139,7 @@ jobs:
         run: flutter pub get
 
       - name: Build Windows
-        run: flutter build windows --debug --dart-define=SUPABASE_URL=https://egjtrbxjvrdsgsamvctc.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_0EMk0LCrbMWyGzVguJIOsA_O5IaTJ-7 --dart-define=APP_ENV=prod
+        run: flutter build windows --debug --dart-define=FF_SRS=true --dart-define=SUPABASE_URL=https://egjtrbxjvrdsgsamvctc.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_0EMk0LCrbMWyGzVguJIOsA_O5IaTJ-7 --dart-define=APP_ENV=prod
 
       - name: Upload Windows debug build
         uses: actions/upload-artifact@v4
