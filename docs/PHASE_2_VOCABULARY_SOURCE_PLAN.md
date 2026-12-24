@@ -1,6 +1,6 @@
 # Phase 2 — Vocabulary Source Audit and Integration Plan
 
-**Status:** PR #35's owner-authorized read-only dictionary exception is merged to `main`. The full curated Phase 2 workflow remains gated by Phase 1 hands-on persistence evidence and owner approval of the seven schema/editorial decisions in [VOCABULARY_SCHEMA_V2.md](VOCABULARY_SCHEMA_V2.md). For the first A1 noun slice, limit source scope to the byte-matched `course/vocabulary-data.js` module found in the bundle and both uploaded ZIP snapshots; the RAR and other unverified modules are excluded.
+**Status:** PR #35's read-only dictionary exception and PR #38's Vocabulary browser are merged. The seven schema/editorial decisions in [VOCABULARY_SCHEMA_V2.md](VOCABULARY_SCHEMA_V2.md) are approved by owner delegation. Module-level verification and field mapping are complete for `vocabulary-data.js`, `word-reference-data.js`, `phrase-reference-data.js` and `german-core.js` across both ZIP snapshots and the concatenated bundle; see [PHASE_2_FIELD_MAPPING.md](PHASE_2_FIELD_MAPPING.md). The broader source audit remains partial: no owner-supplied checksum manifest was included, the RAR inner files are not extracted, and the self-authored PDFs/grammar materials remain unverified. Only `vocabulary-data.js` feeds candidates for the first reviewed A1 noun slice. Chunk 3 remains gated by Phase 1 hands-on persistence evidence and per-record editorial review/provenance.
 **Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
 **Source index:** [GERMAN_REFERENCE_MASTER.md](GERMAN_REFERENCE_MASTER.md)  
 **Data contract baseline:** [LEARNING_CONTENT_FOUNDATION.md](LEARNING_CONTENT_FOUNDATION.md)  
@@ -46,7 +46,7 @@ Phase 2 implementation may begin only after all Phase 1 closure gates are met an
 - The Web IndexedDB worker and WASM assets are verified in an actually served browser build; a compile-only Web build is insufficient.
 - Phase 1 README, roadmap and manual validation evidence are complete.
 
-For the first reviewed noun slice, use only the exact `course/vocabulary-data.js` module whose bytes were matched across the uploaded concatenated bundle and both ZIP snapshots (module SHA-256 is recorded in `PHASE_2_BASELINE.md`). Do not use the RAR inner files or other archive modules until they are extracted and independently verified. No external owner checksum manifest was supplied, so the complete ZIP/RAR archive set is not certified.
+For the first reviewed noun slice, use only the exact `course/vocabulary-data.js` module whose bytes were matched across the uploaded concatenated bundle and both ZIP snapshots (module SHA-256 is recorded in `PHASE_2_BASELINE.md`). The additional verified modules (`word-reference-data.js`, `phrase-reference-data.js`, `german-core.js`) are mapped for reference/future-schema use only; they do not feed the learner catalogue. Do not use RAR inner files or unverified PDFs. No owner-supplied checksum manifest was included, so the complete ZIP/RAR archive set is not certified.
 
 ## 3. Scope and source policy
 
@@ -247,20 +247,28 @@ Phase 2 is complete only when:
 
 **19 December 2026 — Phase 2 Chunk 1 drafted:** proposed the canonical vocabulary schema, ID policy, provenance manifest and source register (`docs/VOCABULARY_SCHEMA_V2.md`, `docs/PHASE_2_SOURCE_REGISTER.md`) with executable validators and fixtures (`test/support/vocabulary_schema.dart`, `test/data/vocabulary_schema_test.dart`). Production data is unchanged and all 61 current records satisfy the frozen v1 contract. Awaiting owner approval; archive field mapping and seven editorial decisions remain open. CI validation pending.
 
-## 10. Next planned phase: Chunk 2 — source verification and field mapping
+## 10. Chunk 2 — source verification and field mapping
 
-**Status:** The exact `course/vocabulary-data.js` module needed for the first noun-candidate slice is verified by byte identity across the bundle and two ZIP snapshots. The broader archive set is still partially verified: no external checksum manifest was supplied and the RAR inner files were not extracted. Do not use those unverified sources. Chunk 3 remains blocked on (1) Phase 1 Android, served-Web and Windows runtime persistence evidence and (2) owner approval of the seven schema/editorial decisions in `VOCABULARY_SCHEMA_V2.md`.
+**Status:** The JavaScript-module verification and field-mapping subtask is complete for four selected modules. The broader archive/PDF audit remains partial; do not describe all of Chunk 2 as closed.
 
-1. Verify the exact original archives against `02_REFERENCE_INDEX/SHA256SUMS.txt`; stop for any mismatch.
-2. Inventory only the verified `vocabulary-data.js`, `word-reference-data.js`, `phrase-reference-data.js`, vocabulary PDFs and verb PDFs.
-3. Build a read-only field map for candidate lemma, meaning, article, plural, pronunciation, topic and source-level fields.
-4. Update `PHASE_2_SOURCE_REGISTER.md` with verified hashes, extracted relative paths and verification results.
-5. Record the owner decisions for mass nouns, sense suffixes, variable articles, capitalisation, plural-only nouns and topic expansion.
-6. Produce no production data and change no existing ID or curriculum record.
+**Completed for the four verified modules:**
 
-**Chunk 2 exit gate:** Chunk 1 approved, every consumed source verified, field mappings reviewed, unresolved decisions resolved or explicitly deferred, and the frozen baseline tests remain green.
+1. Verified `course/vocabulary-data.js`, `course/word-reference-data.js`, `course/phrase-reference-data.js` and `course/german-core.js` by extracting each from both uploaded ZIP snapshots and confirming byte identity with the exact module bytes in `german_data_and_engine.js`.
+2. Recorded byte sizes and SHA-256 values in `PHASE_2_SOURCE_REGISTER.md` and mapped each structure in `PHASE_2_FIELD_MAPPING.md`.
+3. Confirmed that `vocabulary-data.js` has 2,946 records in 80 topics and provides only source key, article marker, lemma, English gloss, source topic and source CEFR label. It provides no POS, plural or example fields.
+4. Mapped `word-reference-data.js` as pronunciation rules and word relations; `phrase-reference-data.js` as verb, collocation, connector, pattern and word-family data; and `german-core.js` as engine/lexicon code. None is treated as a direct learner-noun import.
+5. Approved the seven schema/editorial decisions by owner delegation; the adopted rules are recorded in section 13 of `VOCABULARY_SCHEMA_V2.md`.
 
-**Next implementation chunk after Chunk 2:** Chunk 3 will import one small reviewed A1 noun slice through a schema-compatible repository adapter, with a source-manifest row for every record and rollback coverage.
+**Still open in the broader source audit:**
+
+- No owner-supplied `SHA256SUMS.txt`/`FILE_MANIFEST.csv` was included with the original uploads. Computed container hashes and the generated reference-pack index are not an owner-authored checksum authority.
+- The RAR is retained and its container hash is recorded, but its inner files remain unextracted and unverified.
+- The self-authored vocabulary and verb PDFs and the A1–B1 grammar notes have not been individually inventoried, hashed and mapped in this repository source register.
+- The first learner-catalog candidate feed remains limited to `course/vocabulary-data.js`; plural, examples, POS and reviewed CEFR placement require editorial review and authoritative evidence. The other JavaScript modules remain reference/future-schema material.
+
+**Chunk 2 exit gate:** complete only after every source intended for use is verified, its fields are mapped, owner decisions are resolved or deferred, and the frozen baseline tests remain green. The four-module mapping subtask is complete; the broader source audit is not.
+
+**Next implementation chunk:** Chunk 3 may prepare one small reviewed A1 noun slice only after Phase 1 Android, served-Web and Windows runtime persistence evidence is recorded. Every imported row must have approved article, plural, POS, meaning, reviewed CEFR level, example, source provenance and manifest evidence. No existing ID or curriculum content may be rewritten.
 
 ## 11. 19 December 2026 — Reference dictionary preparation record
 
@@ -275,3 +283,6 @@ Phase 2 is complete only when:
 
 
 **21 December 2026 — PR #35 merged; next gates clarified:** the read-only reference dictionary is now on `main` as squash commit `cc0316d802172d5f6940644957ae6af1a5509875`; CI #50716525398 passed Linux and Windows. The validated source scope for any first A1 noun slice is limited to `course/vocabulary-data.js`, byte-matched across the JS bundle and two ZIP snapshots. The RAR inner content and external checksum manifest remain unverified and must not be used. The next blockers are Phase 1 hands-on persistence evidence on Android, served Web and Windows, plus owner approval of the seven schema recommendations now recorded in `VOCABULARY_SCHEMA_V2.md`. No curated records or SRS rows were changed by PR #35.
+
+
+**24 December 2026 — Schema decisions approved; JavaScript-module mapping recorded:** the seven section 13 decisions are approved by owner delegation. Four selected modules are byte-identical across both ZIP snapshots and the bundle, and the field mapping is documented in `PHASE_2_FIELD_MAPPING.md`. This completes the four-module verification/mapping subtask, not the broader archive/PDF audit. No production data or SRS rows changed. Phase 1 runtime acceptance remains open, so no curated vocabulary slice is imported.
