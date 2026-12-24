@@ -1,7 +1,7 @@
 # Phase 2 — Chunk 0 Baseline
 
-**Status:** App baseline recorded. The vocabulary module is verified against two uploaded ZIP snapshots and the bundle; complete archive verification remains **partial** because no external checksum manifest was supplied and the RAR's internal file has not been extracted.
-**Recorded:** 19 December 2026, against `main` at `a5df751` (merge of PR #31).
+**Status:** App baseline recorded. Phase 1 runtime acceptance is owner-confirmed complete (24 December 2026); the vocabulary module is verified against two uploaded ZIP snapshots and the bundle. Complete archive verification remains **partial** because no external checksum manifest was supplied and the RAR's internal file has not been extracted.
+**Recorded:** 24 December 2026, against `main` at `59d54453044db17b5f31d9f53297e9b3c37ac28b` (merge of PR #40).
 **Plan:** [PHASE_2_VOCABULARY_SOURCE_PLAN.md](PHASE_2_VOCABULARY_SOURCE_PLAN.md)
 
 No production data was changed to produce this baseline.
@@ -11,13 +11,13 @@ No production data was changed to produce this baseline.
 | Condition | Status |
 |---|---|
 | PR #31 merged, final CI passed | Done (CI #235, squash commit `a5df751`) |
-| Android review and persistence after restart | **Open** — manual check |
-| Web review and IndexedDB persistence after reload, in a served build | **Open** — manual check |
-| Windows review and persistence after restart | **Open** — manual check |
+| Android review/restart and Vocabulary browser checks | **Met — owner-confirmed passed** (24 December 2026) |
+| Served-Web review/reload, worker/WASM and Vocabulary browser checks | **Met — owner-confirmed passed** (24 December 2026) |
+| Windows review/restart persistence | **Met — owner-confirmed passed** (24 December 2026) |
 | Vocabulary module and both ZIP module snapshots compared | **Done** — byte-identical module SHA; see section 2 |
 | External archive checksum manifest / RAR inner-file verification | **Open** — incomplete source provenance |
 
-Curated source comparison/import and NLP bridging remain blocked by the outstanding Phase 1 runtime gates and incomplete full-archive provenance. The owner-approved read-only dictionary exception uses only the module matched across the two ZIPs and bundle; it does not count as Phase 1 closure or curated import.
+Phase 1 runtime acceptance is now closed by owner-confirmed manual sign-off. Curated source comparison and import may proceed using the verified `course/vocabulary-data.js` candidate feed, but full-archive provenance remains partial; the RAR and unverified PDFs remain excluded. The owner-approved read-only dictionary remains separate from the learner catalog and SRS. Device/browser versions and raw persistence measurements were not supplied in the sign-off.
 
 ## 2. Uploaded vocabulary module verification
 
@@ -90,6 +90,9 @@ Reproduce with `sha256sum <file>` (or `Get-FileHash` on Windows). Checkout line 
 | Vocabulary module available and matched against two ZIP snapshots | Met for this module only |
 | Complete archive checksums, including RAR inner-file verification | **Not met** — external manifest absent and RAR not extracted |
 | Current app baseline recorded | Met |
-| No-change baseline for A1 text, prompts, options, answer keys | Met (test pending first CI run) |
+| No-change baseline for A1 text, prompts, options, answer keys | Met (protected-content test passed in the PR #40 validation matrix) |
 | No production data changes | Met — dictionary is a separate read-only reference asset |
-| Phase 2 reference-dictionary tests | Pending on feature branch CI |
+| Phase 2 reference-dictionary tests | Met (merged; full test suite passed in Flutter CI #291 and post-merge CI #292) |
+
+
+**24 December 2026 — Phase 1 acceptance recorded:** the owner confirmed that all manual checks were completed successfully and that the application works as intended. This closes the Phase 1 dependency for Phase 2 Chunk 3. It does not close the broader source audit: the owner checksum manifest remains unavailable, the RAR inner files remain unverified, and self-authored PDFs/grammar materials remain unverified.
