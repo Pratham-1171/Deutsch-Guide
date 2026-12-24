@@ -34,7 +34,7 @@ A1 lessons and answer keys, SRS review and schedules, the NLP lexicon, the Dicti
 |---|---|
 | "Learned" / "needs revision" marks | SRS review already records Again/Hard/Good/Easy per word. A second status would create two competing progress systems. It needs the learner-progress design (Phase 3) and a decision on how it relates to SRS. |
 | Link from a word to review | SRS review serves due words only. A per-word "practise this" needs a product decision and must fit the Phase 3 learner-progress model. Manual persistence checks are owner-confirmed complete. |
-| Catalog expansion (more A1, then A2/B1) | The seven schema decisions are approved. Follow Phase 2 Chunk 3: candidate comparison, per-record editorial review, provenance and small additive slices. Never import from the Dictionary directly. |
+| Catalog expansion (more A1, then A2/B1) | The seven schema decisions are approved. The Home & Household audit now lists 71 source-only candidates and a ten-word shortlist, all `needs_review`; see [PHASE_2_CHUNK3_HOME_HOUSEHOLD_CANDIDATE_AUDIT.md](PHASE_2_CHUNK3_HOME_HOUSEHOLD_CANDIDATE_AUDIT.md). Obtain editorial approval and provenance before any additive catalog change. Never import from the Dictionary directly. |
 | Level filter | Needs a second level. |
 | Word examples beyond the stored one | Not in the data. Do not generate. |
 
@@ -44,3 +44,6 @@ A1 lessons and answer keys, SRS review and schedules, the NLP lexicon, the Dicti
 - Keep the 61 existing A1 entries, A1 lessons, answer keys, SRS schedules, Dictionary payload and NLP lexicon protected.
 - Use the approved schema decisions; never import reference-only dictionary rows directly.
 - English interface text; German learning content. No Gujarati.
+
+
+**24 December 2026 — Phase 2 Chunk 3 candidate audit:** the Home & Household source audit is documented in [PHASE_2_CHUNK3_HOME_HOUSEHOLD_CANDIDATE_AUDIT.md](PHASE_2_CHUNK3_HOME_HOUSEHOLD_CANDIDATE_AUDIT.md). The Vocabulary UI still reads the original 61 reviewed A1 records; the 71 source-only candidates and ten-word shortlist are not in the learner catalog. No production UI or data changed in this audit step.
