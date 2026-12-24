@@ -1,6 +1,6 @@
 # Vocabulary Schema v2 and ID Policy (Phase 2, Chunk 1)
 
-**Status:** Proposal with recommended defaults for owner approval. The recommendations in section 13 are not approved policy until the owner confirms or edits them. Nothing here changes `a1_vocabulary.json`, the vocabulary repository or SRS.
+**Status:** The seven editorial decisions in section 13 are **approved** (23 December 2026, owner delegated the decisions with the instruction to choose what is best for the use case). The schema, ID policy and validators remain unchanged. Nothing here changes `a1_vocabulary.json`, the vocabulary repository or SRS.
 **Plan:** [PHASE_2_VOCABULARY_SOURCE_PLAN.md](PHASE_2_VOCABULARY_SOURCE_PLAN.md) · **Baseline:** [PHASE_2_BASELINE.md](PHASE_2_BASELINE.md)
 **Executable rules:** `test/support/vocabulary_schema.dart`, proved by `test/data/vocabulary_schema_test.dart` and `test/fixtures/vocabulary_schema/`.
 
@@ -91,35 +91,41 @@ Rejected and deferred rows keep their sources, so a decision is never lost.
 | — | `senseGloss` | v2 only |
 | Catalog `contentVersion`, `schemaVersion`, `level` | Same | `schemaVersion` 2 needs adapter |
 
-**Source archives:** the field map for `vocabulary-data.js`, `word-reference-data.js` and `phrase-reference-data.js` **cannot be completed** until the original archives are supplied and verified (see the baseline). Until then no source field is assumed, and every source field is "unmapped — pending".
+**Source archives:** the field map for the four byte-verified JavaScript modules is in [PHASE_2_FIELD_MAPPING.md](PHASE_2_FIELD_MAPPING.md). Only `course/vocabulary-data.js` feeds learner-catalog candidates. The source has no plural, example or part-of-speech fields; these must be reviewed editorially.
 
 ## 12. When a v2 asset or adapter is required
 
 Any of: a non-noun record, a sense/homonym record, a plural-only or singular-only noun that must be tagged, more than one valid article, a record with two levels. Otherwise stay on v1.
 
-## 13. Unresolved decisions (not guessed)
+## 13. Approved decisions (23 December 2026)
 
-1. **Plural for mass nouns.** The foundation says null; nine current records store the lemma as the plural (`Onkel`, `Zimmer`, `Fenster`, `Schlüssel`, `Käse`, `Reis`, `Wasser`, `Frühstück`, `Lehrer`). Some are valid zero-plural nouns, some may be mass nouns. Needs an editorial rule; existing records are not changed.
-2. **Sense suffix style:** gloss slug (proposed) vs numbers.
-3. **Variable articles** (e.g. `der`/`das` for one word): needs a field or exclusion.
-4. **Capitalisation exceptions** for loanwords.
-5. **Plural-only nouns at A1** (`Eltern`, `Leute`): allowed or deferred.
-6. **Topic taxonomy** beyond the seven in use.
-7. **Source field mapping** for all three archive data files.
+Approved on owner delegation. Each rule is grounded in the data as checked on `main` at `842f259`. They narrow the first slice without changing the frozen v1 contract or any existing record.
 
-### Recommended defaults for owner approval (not yet adopted)
-
-| Decision | Recommendation for the first reviewed A1 noun slice | Boundary |
+| # | Decision | Rule |
 |---|---|---|
-| 1. Mass nouns and plural | Use `plural: null` when the intended learner sense is uncountable and has no normal A1 plural. Keep `plural: lemma` only for count nouns with a genuine zero-marked plural (for example, `das Fenster → Fenster`). | Do not rewrite the existing 61 records. Review each candidate and meaning individually; do not infer a plural from spelling. |
-| 2. Sense suffixes | Use the proposed concise English gloss slug: bare `noun.<lemma>` for the primary sense, then `noun.<lemma>.<sense-gloss>` with `senseGloss` for additional senses. | Stable suffixes must not depend on import order. A slug collision requires manual resolution, never automatic numbering. |
-| 3. Variable articles | Exclude a lemma with genuinely variable articles from the v1 A1 noun slice unless the intended sense/region is authoritatively narrowed to one article. | Do not squeeze multiple articles into the single `article` field. Consider a dedicated v2 representation only in a separately approved design. |
-| 4. Capitalisation exceptions | Retain standard German noun capitalisation. Preserve source spelling in provenance; allow a non-standard form only through a small, explicit, evidence-backed exception list. | No automatic lowercasing, title-casing or spelling normalization of source lemmas. |
-| 5. Plural-only A1 nouns | Defer `Eltern`, `Leute` and similar plural-only entries from the first slice. | The current v1 contract models a singular lemma; do not invent a singular form. Revisit with an approved v2 number-behavior model. |
-| 6. Topic taxonomy | Reuse the existing seven permanent topic IDs wherever they fit. Add a new topic only when no existing topic is accurate and the owner approves the permanent snake_case ID. | Do not create near-duplicate topic IDs to mirror every source topic label. Preserve the original source topic in provenance. |
-| 7. Source field mapping | Map only the verified `course/vocabulary-data.js` fields for the first slice: source key, article marker, lemma, English gloss, source topic and source CEFR label. | Keep `word-reference-data.js`, `phrase-reference-data.js`, the RAR contents and unverified PDFs unmapped/out of scope until their exact files and provenance are verified. Do not infer POS, plural, examples or pronunciation from unrelated fields. |
+| 1 | Mass nouns and plural | `plural: null` for a sense that is uncountable with no normal A1 plural; `plural` equal to the lemma only for count nouns with a genuine zero-marked plural. Never infer a plural from spelling. |
+| 2 | Sense IDs | Primary sense keeps the bare `noun.<lemma>`. Other senses use `noun.<lemma>.<gloss>` with `senseGloss` (v2). No numbering; a slug collision needs manual resolution. |
+| 3 | Variable articles | Excluded from the v1 slice unless the sense or region is authoritatively narrowed to one article. Do not squeeze multiple articles into the single `article` field. |
+| 4 | Capitalisation exceptions | Standard German noun capitalisation. The exception list starts **empty**; an entry needs written evidence. No automatic case changes. |
+| 5 | Plural-only nouns | Deferred (for example `Eltern`, `Großeltern`, `Zwillinge`). They return with an approved v2 `numberBehavior` adapter. |
+| 6 | Topic taxonomy | Reuse the seven permanent topic IDs. A new topic needs explicit approval. The source topic stays in provenance. |
+| 7 | Source field mapping | First slice uses only `vocabulary-data.js` fields (key, article, lemma, gloss, topic, source level). Plural, examples, POS and reviewed level are editorial, checked against an authoritative reference and recorded in the manifest. Other modules stay unmapped from learner-noun import per [PHASE_2_FIELD_MAPPING.md](PHASE_2_FIELD_MAPPING.md). |
 
-These recommendations narrow the first slice without changing the frozen v1 contract or existing records. Owner approval is still required before Chunk 3. The reference-only dictionary already merged in PR #35 is a separate artifact and does not approve these learner-catalog decisions.
+### Evidence behind the decisions
+
+- **Decision 1.** Six current records store a plural equal to the lemma: `Onkel`, `Zimmer`, `Fenster`, `Schlüssel`, `Lehrer` and `Reis`. Three store `null`: `Käse`, `Wasser`, `Frühstück`. (An earlier version of this document wrongly listed nine records as storing the lemma.) The five count nouns follow the rule. `Reis` is the one inconsistency: it is normally uncountable but stores a plural. It is **not** changed now because the baseline protects it. It is flagged for an owner-approved correction together with the v2 migration.
+- **Decision 3.** In the 654 source-only A1 candidates, the only lemma with two articles is `Verlobte` (`der` and `die`), an adjectival noun. No genuine `der/das` variant such as `Joghurt` appears with two articles.
+- **Decision 4.** No candidate starts lowercase. `T-Shirt` and `U-Bahn` are standard spellings.
+- **Decision 5.** Plural-only nouns are present among the candidates (`Eltern`, `Großeltern`, `Möbel`).
+- **Duplicates.** `Übung` appears twice in the source, and `Text` and `Niveau` appear at two levels each. A lemma is entered once; the second source key is kept in provenance.
+
+### Selection rules for any reviewed slice (Chunk 3)
+
+1. One topic at a time, additive only; the 61 existing IDs and records never change.
+2. Skip plural-only nouns, adjectival nouns (`Verlobte`, `Erwachsene`, `Bekannte`, `Verwandten`), variable-article nouns and multi-word lemmas.
+3. The source A1 label is evidence only. A word whose level is doubtful (for example `Individuum`, `Pubertät`) is reviewed to a level or left out.
+4. Each approved record has a manifest row: reviewer, date, reviewed level, level evidence, and the reference used for plural and example.
+5. Existing SRS schedules and the A1 baseline test must still pass.
 
 ## 14. What is testable now
 
