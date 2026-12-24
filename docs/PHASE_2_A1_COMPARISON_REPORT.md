@@ -89,6 +89,8 @@ The source has 713 A1 records with an article. The module has no part-of-speech 
 | Colors & Shapes | 13 |
 | Countries, Nationalities & Languages | 6 |
 
+The Home & Household breakdown is expanded in [PHASE_2_CHUNK3_HOME_HOUSEHOLD_CANDIDATE_AUDIT.md](PHASE_2_CHUNK3_HOME_HOUSEHOLD_CANDIDATE_AUDIT.md). That audit distinguishes 82 article-bearing rows from 11 exact matches to the current learner catalog, leaving 71 source-only candidate pairs. All remain `needs_review`.
+
 ## 5. Source-internal review flags
 
 | Issue | Rows |
