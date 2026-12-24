@@ -321,3 +321,6 @@ Phase 1 is complete only when:
 
 
 **18 December 2026 — Lockfile CI #229 passed:** the Linux job passed dependency installation, Dart formatting, static analysis, full Flutter tests, SRS-enabled routing, Android debug APK build/upload, Web SQLite setup and SRS-enabled Web build. The Windows job passed the SRS-enabled debug build. The `pubspec.lock` commit is validated. Manual Android/Web/Windows persistence and Web worker/WASM checks remain the Phase 1 closure blockers.
+
+
+**23 December 2026 — SRS-enabled platform artifacts:** the earlier Android APK and Windows debug artifacts from the platform-scaffold workflow were built without `FF_SRS=true`, so they could not expose the review route. This change adds the flag to both artifact build commands; the Web build already included it. After the change reaches `main`, use the new successful platform-scaffold workflow run's Android/Web and Windows artifacts for the runtime checks. This corrects artifact configuration only; it does not count as persistence evidence.
