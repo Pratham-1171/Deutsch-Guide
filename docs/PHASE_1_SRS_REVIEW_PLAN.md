@@ -1,6 +1,6 @@
 # Phase 1 — SRS Vocabulary Review Implementation Plan
 
-**Status:** Implementation merged in PR #31 on 19 December 2026 (merge commit `a5df751b5317e41ababe3357748ed3637c1cb996`). Flutter CI #235 passed on the PR head; post-merge Flutter CI #236 and platform validation #74 passed on PR #31's merge commit. Follow-up documentation PR #36 was merged to `main` as `36dcfc715af540827806572f11d710f47eb90d1d`; post-merge Flutter CI #50718263099 and platform validation #50718263120 both passed all configured jobs, including Android/Web and Windows builds. The resolver-generated lockfile is validated. **Runtime acceptance remains pending:** real Android and Windows review/restart persistence, plus served-Web IndexedDB persistence and worker/WASM registration. Web SQLite support is experimental.
+**Status:** Implementation merged in PR #31; PR #39 added SRS-enabled verification artifacts and PR #40 updated the schema/source documentation. Flutter CI #292 and platform validation #88 both passed on the latest PR #40 merge commit `59d54453044db17b5f31d9f53297e9b3c37ac28b`. **Runtime acceptance is closed by owner confirmation on 24 December 2026:** all manual verification passed and the app works as intended, covering Android, served Web and Windows SRS persistence/restart checks and Android/Web Vocabulary browser checks. Device/browser versions and raw database measurements were not supplied and are not invented here. Web SQLite remains an experimental package integration.
 **Merged into:** `main` (PR #31)  
 **Baseline:** main commit 5a08b84ebadf627552008ac0b6ba49309d35ca58 (16 December 2026)
 
@@ -253,7 +253,7 @@ Phase 1 is complete only when:
 - The new route and dashboard entry remain hidden by default.
 - The existing A1 curriculum and NLP regressions pass.
 - Required CI/build checks pass on the final commit and the resolved `pubspec.lock` is committed.
-- A real review session and reload-persistence check pass on Android, Web and Windows; the Web worker/WASM assets are verified in a served browser build. **This item remains pending** until device/browser evidence is recorded; CI builds do not satisfy it.
+- Owner-confirmed manual acceptance is recorded for Android and Windows review/restart persistence, served-Web review/reload persistence plus worker/WASM checks, and Android/Web Vocabulary browser checks (24 December 2026). CI alone would not satisfy this item; the owner confirmation is the runtime acceptance evidence for this project.
 - The master roadmap and README accurately record the merged status, tests, manual platform evidence and known limitations.
 
 **Validation note (16 December 2026):** Flutter CI #194–#197 failed formatting. CI #198 passed formatting but failed static analysis because `package:sqflite/sqflite.dart` was redundant; tests and builds were skipped. The redundant import was removed in commit `1db02a6c8e51b1172b21b8e261cbc33b2c20ea88`. Flutter CI #199 then passed dependency installation, Dart formatting, static analysis, all Flutter tests, Android debug APK build/upload and Web build. Chunk 1's CI gate is complete.
@@ -324,3 +324,6 @@ Phase 1 is complete only when:
 
 
 **23 December 2026 — SRS-enabled platform artifacts:** the earlier Android APK and Windows debug artifacts from the platform-scaffold workflow were built without `FF_SRS=true`, so they could not expose the review route. This change adds the flag to both artifact build commands; the Web build already included it. After the change reaches `main`, use the new successful platform-scaffold workflow run's Android/Web and Windows artifacts for the runtime checks. This corrects artifact configuration only; it does not count as persistence evidence.
+
+
+**24 December 2026 — Phase 1 runtime sign-off:** the owner explicitly confirmed that all manual verification is complete and the app works as intended. The accepted scope covers Android SRS persistence after restart and Vocabulary browser checks; served-Web SRS persistence after reload and worker/WASM checks plus Vocabulary browser checks; and Windows SRS persistence after restart. This is recorded as owner-confirmed acceptance. Exact device/browser versions, due-count transitions and database row values were not supplied, so no such details are asserted. Post-merge Flutter CI #292 and platform validation #88 both passed on `59d54453044db17b5f31d9f53297e9b3c37ac28b`. Phase 1 is closed; Phase 2 Chunk 3 may proceed under its existing per-record review and provenance requirements.

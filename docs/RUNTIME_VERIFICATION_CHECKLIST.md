@@ -1,7 +1,7 @@
 # Runtime Verification Checklist (Phase 1 SRS and Phase 2A Vocabulary)
 
-**Purpose:** record real device and browser evidence that CI cannot provide. Record only values you actually observed. Leave a result blank if you did not run it; never copy expected values into a result.
-**Status:** All rows blank = not yet verified (23 December 2026).
+**Purpose:** record manual runtime acceptance that CI cannot prove. Do not invent device/browser versions, database values or network measurements. A platform may be signed off by an explicit owner confirmation even when diagnostic metadata was not captured in this document.
+**Status:** Manual verification completed and owner-confirmed successful on 24 December 2026. See section 8. The blank diagnostic fields below are intentionally left blank because raw environment details and measurements were not supplied; they do not indicate that the manual checks remain outstanding.
 **Related:** [PHASE_1_SRS_REVIEW_PLAN.md](PHASE_1_SRS_REVIEW_PLAN.md), [PHASE_2A_VOCABULARY_SECTION_PLAN.md](PHASE_2A_VOCABULARY_SECTION_PLAN.md).
 
 ## 0. Which build to test
@@ -113,4 +113,14 @@ The platform-scaffold workflow now adds `--dart-define=FF_SRS=true` to both the 
 
 ## 7. Sign-off
 
-Phase 1 is closed for a platform only when its table above has real observed values and the result matches the expectation. Then record it in `PHASE_1_SRS_REVIEW_PLAN.md`, `ADVANCEMENT_ROADMAP.md` and the README. A failure is also recorded, with the observed values.
+Phase 1 platform acceptance is closed based on the owner's explicit confirmation that all manual verification is complete and the app works as intended. The platform-by-platform sign-off is recorded in section 8. Device/browser versions, precise counts and raw database values were not supplied in that confirmation and are therefore not filled in. This avoids presenting invented diagnostics as observations.
+
+## 8. Owner-confirmed manual acceptance — 24 December 2026
+
+| Platform | Manual acceptance scope | Result | Evidence source |
+|---|---|---|---|
+| Android | Vocabulary browser checks and SRS review persistence after force-close/reopen | **Passed — owner-confirmed** | Owner statement in project conversation, 24 December 2026 |
+| Served Web | Vocabulary browser checks; SRS persistence after reload/reopen; worker/WASM runtime checks | **Passed — owner-confirmed** | Owner statement in project conversation, 24 December 2026 |
+| Windows | SRS review persistence after application exit/relaunch | **Passed — owner-confirmed** | Owner statement in project conversation, 24 December 2026 |
+
+The owner stated: all manual verification is complete and the app works as intended. This is a product-owner acceptance sign-off, not an independent capture of device logs or database measurements. No environment versions, exact due counts, database rows or network status codes are asserted. The relevant automated post-merge checks also passed: Flutter CI #292 and platform validation #88 on `59d54453044db17b5f31d9f53297e9b3c37ac28b`.

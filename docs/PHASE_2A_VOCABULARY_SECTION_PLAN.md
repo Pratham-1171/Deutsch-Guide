@@ -1,6 +1,6 @@
 # Phase 2A — Vocabulary Learning Section
 
-**Status:** First slice merged (PR #38, `842f2599895c0b99f3519dc45ffa7ada61807c93`); automated validation passed (Flutter CI #287, platform validation #86). Manual Android and Web checks pending. Later slices are gated; see section 4.
+**Status:** First slice merged (PR #38, `842f2599895c0b99f3519dc45ffa7ada61807c93`); automated validation passed (Flutter CI #287, platform validation #86). The owner confirmed manual Vocabulary browser checks passed on Android and Web (24 December 2026). Later catalog expansions require the reviewed source workflow in the Phase 2 plan.
 **Date:** 19 December 2026, updated 23 December 2026 · Built on `main` at `dab6651`.
 **Controlling documents:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md), [PHASE_2_VOCABULARY_SOURCE_PLAN.md](PHASE_2_VOCABULARY_SOURCE_PLAN.md), [VOCABULARY_SCHEMA_V2.md](VOCABULARY_SCHEMA_V2.md).
 
@@ -33,13 +33,14 @@ A1 lessons and answer keys, SRS review and schedules, the NLP lexicon, the Dicti
 | Item | Why it waits |
 |---|---|
 | "Learned" / "needs revision" marks | SRS review already records Again/Hard/Good/Easy per word. A second status would create two competing progress systems. It needs the learner-progress design (Phase 3) and a decision on how it relates to SRS. |
-| Link from a word to review | SRS review serves due words only. A per-word "practise this" needs a product decision. Persistence checks on Android, Web and Windows are also still open. |
-| Catalog expansion (more A1, then A2/B1) | Needs owner decisions on the seven schema questions, then a reviewed slice (Chunk 3). Never import from the Dictionary directly. |
+| Link from a word to review | SRS review serves due words only. A per-word "practise this" needs a product decision and must fit the Phase 3 learner-progress model. Manual persistence checks are owner-confirmed complete. |
+| Catalog expansion (more A1, then A2/B1) | The seven schema decisions are approved. Follow Phase 2 Chunk 3: candidate comparison, per-record editorial review, provenance and small additive slices. Never import from the Dictionary directly. |
 | Level filter | Needs a second level. |
 | Word examples beyond the stored one | Not in the data. Do not generate. |
 
 ## 5. Gates that still apply
 
-- Phase 1 persistence checks on Android, Web and Windows.
-- Owner approval of the vocabulary schema and its seven open decisions.
+- Every new record needs human approval, authoritative article/plural/meaning checks, reviewed CEFR evidence, original paired examples and a provenance-manifest row.
+- Keep the 61 existing A1 entries, A1 lessons, answer keys, SRS schedules, Dictionary payload and NLP lexicon protected.
+- Use the approved schema decisions; never import reference-only dictionary rows directly.
 - English interface text; German learning content. No Gujarati.
