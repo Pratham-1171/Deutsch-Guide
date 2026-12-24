@@ -58,7 +58,7 @@ None of these supply plural, example, article or POS data for nouns. A pair may 
 
 ## 5. `german-core.js`
 
-Engine and generator code with a small lexicon. It contains no plural data for vocabulary entries (the only matches are generator parameters). Its relationship to the app NLP lexicon is assessed in Chunk 4; it is not a vocabulary source for the learner catalog.
+Engine and generator code with a separate internal noun lexicon. The `NOUNS` records are constructed through `N(art,de,pl,en,enPl,t,lvl,x)`, so they **do include** article (`art`), German plural (`pl`), English meaning (`en`), English plural (`enPl`), topic tags (`t`), an internal level (`lvl`) and optional flags such as `mass`. These are engine-internal records, not entries from the learner-catalog source module and not canonical learner-catalog records. Do not automatically copy them into `a1_vocabulary.json` or the Dart NLP lexicon. Their use for cross-checking or any future engine/NLP bridge requires a separate comparison, editorial validation, provenance and behavior-parity tests in Chunk 4.
 
 ## 6. What this means for the first reviewed slice
 
