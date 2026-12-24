@@ -1,6 +1,6 @@
 # Phase 2 — Vocabulary Source Audit and Integration Plan
 
-**Status:** PR #35's read-only dictionary exception and PR #38's Vocabulary browser are merged. The seven schema/editorial decisions in [VOCABULARY_SCHEMA_V2.md](VOCABULARY_SCHEMA_V2.md) are approved by owner delegation. Module-level verification and field mapping are complete for `vocabulary-data.js`, `word-reference-data.js`, `phrase-reference-data.js` and `german-core.js` across both ZIP snapshots and the concatenated bundle; see [PHASE_2_FIELD_MAPPING.md](PHASE_2_FIELD_MAPPING.md). The broader source audit remains partial: no owner-supplied checksum manifest was included, the RAR inner files are not extracted, and the self-authored PDFs/grammar materials remain unverified. Only `vocabulary-data.js` feeds candidates for the first reviewed A1 noun slice. Chunk 3 remains gated by Phase 1 hands-on persistence evidence and per-record editorial review/provenance.
+**Status:** PR #35's read-only dictionary exception, PR #38's Vocabulary browser and PR #40's schema/field-mapping decisions are merged. The seven schema/editorial decisions in [VOCABULARY_SCHEMA_V2.md](VOCABULARY_SCHEMA_V2.md) are approved. Phase 1 manual runtime acceptance was owner-confirmed complete on 24 December 2026; Flutter CI #292 and platform validation #88 passed on the latest `main` commit. The four selected JavaScript modules remain byte-verified and mapped; the broader source audit is still partial because no owner-supplied checksum manifest was included, the RAR inner files are not extracted, and self-authored PDFs/grammar materials remain unverified. Only `vocabulary-data.js` feeds candidates for the first reviewed A1 noun slice. Chunk 3 is now open, subject to per-record editorial review and provenance.
 **Canonical roadmap:** [ADVANCEMENT_ROADMAP.md](ADVANCEMENT_ROADMAP.md)  
 **Source index:** [GERMAN_REFERENCE_MASTER.md](GERMAN_REFERENCE_MASTER.md)  
 **Data contract baseline:** [LEARNING_CONTENT_FOUNDATION.md](LEARNING_CONTENT_FOUNDATION.md)  
@@ -39,12 +39,11 @@ The source archive contains useful A1/A2/B1 vocabulary and language-engine mater
 
 ## 2. Entry conditions
 
-Phase 2 implementation may begin only after all Phase 1 closure gates are met and PR #31 is merged:
+Phase 2 implementation may begin only after all Phase 1 closure gates are met and PR #31 is merged. This prerequisite is now satisfied by the owner-confirmed sign-off recorded on 24 December 2026:
 
 - The resolver-generated `pubspec.lock` is committed and the final Phase 1 CI run passes.
-- SRS review, schedule persistence after reload and route/feature gating are verified on Android, Web and Windows.
-- The Web IndexedDB worker and WASM assets are verified in an actually served browser build; a compile-only Web build is insufficient.
-- Phase 1 README, roadmap and manual validation evidence are complete.
+- Owner-confirmed manual acceptance covers SRS review and persistence after restart/reload on Android, served Web and Windows, plus the Web worker/WASM checks and Android/Web Vocabulary browser checks.
+- The README, roadmap, Phase 1 plan and runtime checklist record this acceptance. Device/browser versions and raw measurements were not supplied and are not asserted.
 
 For the first reviewed noun slice, use only the exact `course/vocabulary-data.js` module whose bytes were matched across the uploaded concatenated bundle and both ZIP snapshots (module SHA-256 is recorded in `PHASE_2_BASELINE.md`). The additional verified modules (`word-reference-data.js`, `phrase-reference-data.js`, `german-core.js`) are mapped for reference/future-schema use only; they do not feed the learner catalogue. Do not use RAR inner files or unverified PDFs. No owner-supplied checksum manifest was included, so the complete ZIP/RAR archive set is not certified.
 
@@ -268,7 +267,7 @@ Phase 2 is complete only when:
 
 **Chunk 2 exit gate:** complete only after every source intended for use is verified, its fields are mapped, owner decisions are resolved or deferred, and the frozen baseline tests remain green. The four-module mapping subtask is complete; the broader source audit is not.
 
-**Next implementation chunk:** Chunk 3 may prepare one small reviewed A1 noun slice only after Phase 1 Android, served-Web and Windows runtime persistence evidence is recorded. Every imported row must have approved article, plural, POS, meaning, reviewed CEFR level, example, source provenance and manifest evidence. No existing ID or curriculum content may be rewritten.
+**24 December 2026 — Phase 1 gate closed; Chunk 3 opened:** the owner confirmed all manual verification passed and the app works as intended. Flutter CI #292 and platform validation #88 also passed on the current PR #40 merge commit. Begin the first candidate audit with **Home & Household**: the source comparison lists 71 A1 article-bearing rows in this topic, but they are candidates rather than approved nouns. Review each against the existing catalog and authoritative linguistic references; propose no more than 10 additions in the first implementation slice, and import fewer if evidence warrants. Every included row must have approved article, plural, POS, meaning, reviewed CEFR level, original example, source provenance and manifest evidence. No existing ID or curriculum content may be rewritten.
 
 ## 11. 19 December 2026 — Reference dictionary preparation record
 
@@ -286,3 +285,6 @@ Phase 2 is complete only when:
 
 
 **24 December 2026 — Schema decisions approved; JavaScript-module mapping recorded:** the seven section 13 decisions are approved by owner delegation. Four selected modules are byte-identical across both ZIP snapshots and the bundle, and the field mapping is documented in `PHASE_2_FIELD_MAPPING.md`. This completes the four-module verification/mapping subtask, not the broader archive/PDF audit. No production data or SRS rows changed. Phase 1 runtime acceptance remains open, so no curated vocabulary slice is imported.
+
+
+**Chunk 3 execution order (24 December 2026):** (1) prepare the Home & Household source-candidate review table and classify duplicates, POS ambiguity, article/plural issues, English-sense conflicts and CEFR uncertainty; (2) validate candidates against authoritative German references and author paired examples; (3) select at most 10 clean, approved nouns (or fewer); (4) add manifest rows and tests; (5) update the catalog additively and increment `contentVersion`; (6) prove baseline, SRS idempotency and NLP regression behavior. The audit/report PR must precede any asset mutation. The 71 source rows are not a target or promise for import.
