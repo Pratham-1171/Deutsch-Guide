@@ -1,0 +1,485 @@
+{
+  "slice": "phase2-chunk3-home-household-slice-1",
+  "sourceModule": {
+    "file": "course/vocabulary-data.js",
+    "bytes": 82085,
+    "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+    "verification": "byte-identical in both ZIP snapshots and the supplied bundle; no owner checksum manifest"
+  },
+  "rows": [
+    {
+      "recordId": "noun.wohnzimmer",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "curriculum_use",
+        "editorial_judgement"
+      ],
+      "reviewer": "Claude (editorial reviewer, owner-delegated; owner sign-off is the merge approval)",
+      "reviewedAt": "2026-12-29",
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "525",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "das",
+          "sourceLemma": "Wohnzimmer",
+          "sourceGloss": "living room"
+        }
+      ],
+      "note": "Plural: Duden declension 'die Wohnzimmer' (https://www.duden.de/rechtschreibung/Wohnzimmer). Level: not a headword in Goethe Deutsch Online A1 Chapter 8 glossary (https://lernen.goethe.de/deutschonline/A1/PDF/EN/A1_deutschonline_course_vocabulary_8.pdf), but used in its sentence 'Ich finde das Wohnzimmer bequem' and in the Goethe A1 chapter 8 video transcript; core A1 housing word. Duden also lists Wohnzimmer in the Goethe-Zertifikat B1 vocabulary marker, which is list membership, not a first-required-at-B1 statement. Example newly authored."
+    },
+    {
+      "recordId": "noun.schlafzimmer",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "curriculum_use"
+      ],
+      "reviewer": "Claude (editorial reviewer, owner-delegated; owner sign-off is the merge approval)",
+      "reviewedAt": "2026-12-29",
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "526",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "das",
+          "sourceLemma": "Schlafzimmer",
+          "sourceGloss": "bedroom"
+        }
+      ],
+      "note": "Headword 'das Schlafzimmer, -' (bedroom) in Goethe Deutsch Online A1 Chapter 8 glossary (https://lernen.goethe.de/deutschonline/A1/PDF/EN/A1_deutschonline_course_vocabulary_8.pdf); zero-marked plural. Used in an example under 'Zimmer' in Goethe-Zertifikat A1 Start Deutsch 1 Wortliste (https://www.goethe.de/pro/relaunch/prf/ca/A1_SD1_Wortliste_02.pdf). Example newly authored."
+    },
+    {
+      "recordId": "noun.badezimmer",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "curriculum_use"
+      ],
+      "reviewer": "Claude (editorial reviewer, owner-delegated; owner sign-off is the merge approval)",
+      "reviewedAt": "2026-12-29",
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "527",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "das",
+          "sourceLemma": "Badezimmer",
+          "sourceGloss": "bathroom"
+        }
+      ],
+      "note": "Headword 'das Badezimmer, -' (bathroom) in Goethe Deutsch Online A1 Chapter 8 glossary (https://lernen.goethe.de/deutschonline/A1/PDF/EN/A1_deutschonline_course_vocabulary_8.pdf); zero-marked plural. Example newly authored; the Goethe sentence uses 'Bad'."
+    },
+    {
+      "recordId": "noun.sofa",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "curriculum_use"
+      ],
+      "reviewer": "Claude (editorial reviewer, owner-delegated; owner sign-off is the merge approval)",
+      "reviewedAt": "2026-12-29",
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "540",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "das",
+          "sourceLemma": "Sofa",
+          "sourceGloss": "sofa"
+        }
+      ],
+      "note": "Headword 'das Sofa, -s' in Goethe Deutsch Online A1 Chapter 8 glossary (https://lernen.goethe.de/deutschonline/A1/PDF/EN/A1_deutschonline_course_vocabulary_8.pdf); 'das Sofa' is also a headword in Goethe-Zertifikat A1 Start Deutsch 1 Wortliste (https://www.goethe.de/pro/relaunch/prf/ca/A1_SD1_Wortliste_02.pdf) (official A1 exam word list). Example newly authored."
+    },
+    {
+      "recordId": "noun.waschmaschine",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "curriculum_use"
+      ],
+      "reviewer": "Claude (editorial reviewer, owner-delegated; owner sign-off is the merge approval)",
+      "reviewedAt": "2026-12-29",
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "552",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "die",
+          "sourceLemma": "Waschmaschine",
+          "sourceGloss": "washing machine"
+        }
+      ],
+      "note": "Headword 'die Waschmaschine, -n' in Goethe Deutsch Online A1 Chapter 8 glossary (https://lernen.goethe.de/deutschonline/A1/PDF/EN/A1_deutschonline_course_vocabulary_8.pdf); appears in Goethe-Zertifikat A1 Start Deutsch 1 Wortliste (https://www.goethe.de/pro/relaunch/prf/ca/A1_SD1_Wortliste_02.pdf) under 'Maschine'. Example newly authored."
+    },
+    {
+      "recordId": "noun.miete",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "curriculum_use"
+      ],
+      "reviewer": "Claude (editorial reviewer, owner-delegated; owner sign-off is the merge approval)",
+      "reviewedAt": "2026-12-29",
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "561",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "die",
+          "sourceLemma": "Miete",
+          "sourceGloss": "rent"
+        }
+      ],
+      "note": "Headword 'die Miete, -n' (rent) in Goethe Deutsch Online A1 Chapter 8 glossary (https://lernen.goethe.de/deutschonline/A1/PDF/EN/A1_deutschonline_course_vocabulary_8.pdf); 'die Miete' is a derived entry under 'mieten' in Goethe-Zertifikat A1 Start Deutsch 1 Wortliste (https://www.goethe.de/pro/relaunch/prf/ca/A1_SD1_Wortliste_02.pdf). Sense fixed to rent paid for a home; an unrelated homonym (stored crops) is not part of this record. Example newly authored."
+    },
+    {
+      "recordId": "noun.terrasse",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "curriculum_use",
+        "editorial_judgement"
+      ],
+      "reviewer": "Claude (editorial reviewer, owner-delegated; owner sign-off is the merge approval)",
+      "reviewedAt": "2026-12-29",
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "603",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "die",
+          "sourceLemma": "Terrasse",
+          "sourceGloss": "terrace / patio"
+        }
+      ],
+      "note": "Headword 'die Terrasse, -n' (terrace, patio) in Goethe Deutsch Online A1 Chapter 8 glossary (https://lernen.goethe.de/deutschonline/A1/PDF/EN/A1_deutschonline_course_vocabulary_8.pdf). Plural 'die Terrassen' and sense 'larger area at a house for being outdoors' confirmed in Duden (https://www.duden.de/rechtschreibung/Terrasse). Duden marks the word as Goethe-Zertifikat B1 vocabulary; it is not on Goethe-Zertifikat A1 Start Deutsch 1 Wortliste (https://www.goethe.de/pro/relaunch/prf/ca/A1_SD1_Wortliste_02.pdf). Resolved to A1 on the Goethe A1 course evidence; disagreement recorded. Example newly authored."
+    },
+    {
+      "recordId": "noun.erdgeschoss",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "curriculum_use",
+        "editorial_judgement"
+      ],
+      "reviewer": "Claude (editorial reviewer, owner-delegated; owner sign-off is the merge approval)",
+      "reviewedAt": "2026-12-29",
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "608",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "das",
+          "sourceLemma": "Erdgeschoss",
+          "sourceGloss": "ground floor"
+        }
+      ],
+      "note": "Headword 'das Erdgeschoss, -e' in Goethe Deutsch Online A1 Chapter 8 glossary (https://lernen.goethe.de/deutschonline/A1/PDF/EN/A1_deutschonline_course_vocabulary_8.pdf); the phrase 'Ich wohne im Erdgeschoss' is in the Goethe A1 chapter 8 phrase overview. Plural 'Erdgeschosse' per the glossary and Wiktionary's declension table; Duden (https://www.duden.de/rechtschreibung/Erdgeschoss) marks the word as B1 vocabulary and is not on Goethe-Zertifikat A1 Start Deutsch 1 Wortliste (https://www.goethe.de/pro/relaunch/prf/ca/A1_SD1_Wortliste_02.pdf). Resolved to A1 on the Goethe A1 course evidence; disagreement recorded. Example newly authored."
+    },
+    {
+      "recordId": "noun.herd",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "curriculum_use"
+      ],
+      "reviewer": "Claude (editorial reviewer, owner-delegated; owner sign-off is the merge approval)",
+      "reviewedAt": "2026-12-29",
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "549",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "der",
+          "sourceLemma": "Herd",
+          "sourceGloss": "stove"
+        }
+      ],
+      "note": "Headword 'der Herd, -e' (cooker, stove) in Goethe Deutsch Online A1 Chapter 8 glossary (https://lernen.goethe.de/deutschonline/A1/PDF/EN/A1_deutschonline_course_vocabulary_8.pdf); 'der Herd' is a headword in Goethe-Zertifikat A1 Start Deutsch 1 Wortliste (https://www.goethe.de/pro/relaunch/prf/ca/A1_SD1_Wortliste_02.pdf). Example newly authored."
+    },
+    {
+      "recordId": "noun.schrank",
+      "decision": "approved",
+      "reviewedLevel": "A1",
+      "levelEvidence": [
+        "source_label",
+        "curriculum_use"
+      ],
+      "reviewer": "Claude (editorial reviewer, owner-delegated; owner sign-off is the merge approval)",
+      "reviewedAt": "2026-12-29",
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "542",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "der",
+          "sourceLemma": "Schrank",
+          "sourceGloss": "cabinet / closet"
+        }
+      ],
+      "note": "Headword 'der Schrank, Schränke' (cupboard) in Goethe Deutsch Online A1 Chapter 8 glossary (https://lernen.goethe.de/deutschonline/A1/PDF/EN/A1_deutschonline_course_vocabulary_8.pdf); 'der Schrank, -ä, e' is a headword in Goethe-Zertifikat A1 Start Deutsch 1 Wortliste (https://www.goethe.de/pro/relaunch/prf/ca/A1_SD1_Wortliste_02.pdf). The source gloss 'cabinet / closet' is replaced by Goethe's 'cupboard' as the learner sense. Example newly authored (editor changed 'ist' to the more natural 'steht')."
+    },
+    {
+      "recordId": "noun.moebel",
+      "decision": "deferred",
+      "reviewedLevel": null,
+      "levelEvidence": [],
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "581",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "die",
+          "sourceLemma": "Möbel",
+          "sourceGloss": "furniture"
+        }
+      ],
+      "note": "Plural-only noun (Goethe glossary: 'die Möbel (Plural)'); deferred until the v2 numberBehavior adapter exists (schema decision 5)."
+    },
+    {
+      "recordId": "noun.balkon",
+      "decision": "deferred",
+      "reviewedLevel": null,
+      "levelEvidence": [],
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "530",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "der",
+          "sourceLemma": "Balkon",
+          "sourceGloss": "balcony"
+        }
+      ],
+      "note": "Two valid plurals (Balkone, Balkons; Goethe: '-s (Balkone)'); the v1 record stores one plural string. Held until the preferred form and presentation are decided."
+    },
+    {
+      "recordId": "noun.decke",
+      "decision": "deferred",
+      "reviewedLevel": null,
+      "levelEvidence": [],
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "536",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "die",
+          "sourceLemma": "Decke",
+          "sourceGloss": "ceiling / blanket"
+        }
+      ],
+      "note": "Two senses (ceiling, blanket); needs sense IDs (v2) and a chosen learner sense."
+    },
+    {
+      "recordId": "noun.boden",
+      "decision": "deferred",
+      "reviewedLevel": null,
+      "levelEvidence": [],
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "535",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "der",
+          "sourceLemma": "Boden",
+          "sourceGloss": "floor"
+        }
+      ],
+      "note": "Sense and plural (Böden) need a usage check; source gloss 'floor' also overlaps Stock/Etage vocabulary."
+    },
+    {
+      "recordId": "noun.muell",
+      "decision": "deferred",
+      "reviewedLevel": null,
+      "levelEvidence": [],
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "573",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "der",
+          "sourceLemma": "Müll",
+          "sourceGloss": "trash"
+        }
+      ],
+      "note": "Countability review (normally no plural); needs an agreed singular-only treatment (schema decision 1) before a v1 record."
+    },
+    {
+      "recordId": "noun.werkzeug",
+      "decision": "deferred",
+      "reviewedLevel": null,
+      "levelEvidence": [],
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "575",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "das",
+          "sourceLemma": "Werkzeug",
+          "sourceGloss": "tool"
+        }
+      ],
+      "note": "Countability review (Werkzeug singular collective vs Werkzeuge); deferred."
+    },
+    {
+      "recordId": "noun.nebenkosten",
+      "decision": "deferred",
+      "reviewedLevel": null,
+      "levelEvidence": [],
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "611",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "die",
+          "sourceLemma": "Nebenkosten",
+          "sourceGloss": "utility costs"
+        }
+      ],
+      "note": "Plural-only noun; deferred until the v2 numberBehavior adapter exists."
+    },
+    {
+      "recordId": "noun.adresse",
+      "decision": "deferred",
+      "reviewedLevel": null,
+      "levelEvidence": [],
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "578",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "die",
+          "sourceLemma": "Adresse",
+          "sourceGloss": "address"
+        }
+      ],
+      "note": "Topic placement (home vs personal information) needs a taxonomy decision."
+    },
+    {
+      "recordId": "noun.anschluss",
+      "decision": "deferred",
+      "reviewedLevel": null,
+      "levelEvidence": [],
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "615",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "der",
+          "sourceLemma": "Anschluss",
+          "sourceGloss": "connection / hookup"
+        }
+      ],
+      "note": "Several senses (telephone line, transport connection); needs a chosen sense and sense IDs."
+    },
+    {
+      "recordId": "noun.vermieter",
+      "decision": "deferred",
+      "reviewedLevel": null,
+      "levelEvidence": [],
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "562",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "der",
+          "sourceLemma": "Vermieter",
+          "sourceGloss": "landlord"
+        }
+      ],
+      "note": "Gendered pair with Vermieterin; needs individual meaning and level review; not in the first slice."
+    },
+    {
+      "recordId": "noun.vermieterin",
+      "decision": "deferred",
+      "reviewedLevel": null,
+      "levelEvidence": [],
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "archive": "For more info ONLY.zip",
+          "path": "Sprachtreppe-Next-main/course/vocabulary-data.js",
+          "key": "579",
+          "sourceLevel": "A1",
+          "sha256": "9028460b1815a832b25efd958600b8bb6baf8d4c783e2d36eea3de78a90b810a",
+          "sourceArticle": "die",
+          "sourceLemma": "Vermieterin",
+          "sourceGloss": "landlady"
+        }
+      ],
+      "note": "Gendered pair with Vermieter; needs individual meaning and level review; not in the first slice."
+    }
+  ]
+}
