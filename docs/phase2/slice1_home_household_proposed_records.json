@@ -1,0 +1,129 @@
+{
+  "slice": "phase2-chunk3-home-household-slice-1",
+  "status": "approved_for_import_not_imported",
+  "note": "Proposed learner records for a future, separate additive import PR. Not read by the app. Existing 61 records are unchanged.",
+  "schemaVersion": 1,
+  "topicId": "home",
+  "records": [
+    {
+      "id": "noun.wohnzimmer",
+      "lemma": "Wohnzimmer",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Wohnzimmer",
+      "meaningEn": "living room",
+      "topicId": "home",
+      "exampleDe": "Das Wohnzimmer ist groß.",
+      "exampleEn": "The living room is big."
+    },
+    {
+      "id": "noun.schlafzimmer",
+      "lemma": "Schlafzimmer",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Schlafzimmer",
+      "meaningEn": "bedroom",
+      "topicId": "home",
+      "exampleDe": "Das Schlafzimmer ist klein.",
+      "exampleEn": "The bedroom is small."
+    },
+    {
+      "id": "noun.badezimmer",
+      "lemma": "Badezimmer",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Badezimmer",
+      "meaningEn": "bathroom",
+      "topicId": "home",
+      "exampleDe": "Das Badezimmer hat ein Fenster.",
+      "exampleEn": "The bathroom has a window."
+    },
+    {
+      "id": "noun.sofa",
+      "lemma": "Sofa",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Sofas",
+      "meaningEn": "sofa",
+      "topicId": "home",
+      "exampleDe": "Das Sofa ist bequem.",
+      "exampleEn": "The sofa is comfortable."
+    },
+    {
+      "id": "noun.waschmaschine",
+      "lemma": "Waschmaschine",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "die",
+      "plural": "Waschmaschinen",
+      "meaningEn": "washing machine",
+      "topicId": "home",
+      "exampleDe": "Die Waschmaschine ist neu.",
+      "exampleEn": "The washing machine is new."
+    },
+    {
+      "id": "noun.miete",
+      "lemma": "Miete",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "die",
+      "plural": "Mieten",
+      "meaningEn": "rent",
+      "topicId": "home",
+      "exampleDe": "Die Miete ist hoch.",
+      "exampleEn": "The rent is high."
+    },
+    {
+      "id": "noun.terrasse",
+      "lemma": "Terrasse",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "die",
+      "plural": "Terrassen",
+      "meaningEn": "terrace (patio)",
+      "topicId": "home",
+      "exampleDe": "Die Terrasse ist sonnig.",
+      "exampleEn": "The terrace is sunny."
+    },
+    {
+      "id": "noun.erdgeschoss",
+      "lemma": "Erdgeschoss",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "das",
+      "plural": "Erdgeschosse",
+      "meaningEn": "ground floor",
+      "topicId": "home",
+      "exampleDe": "Meine Wohnung ist im Erdgeschoss.",
+      "exampleEn": "My apartment is on the ground floor."
+    },
+    {
+      "id": "noun.herd",
+      "lemma": "Herd",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "der",
+      "plural": "Herde",
+      "meaningEn": "stove (cooker)",
+      "topicId": "home",
+      "exampleDe": "Der Herd ist in der Küche.",
+      "exampleEn": "The stove is in the kitchen."
+    },
+    {
+      "id": "noun.schrank",
+      "lemma": "Schrank",
+      "partOfSpeech": "noun",
+      "level": "A1",
+      "article": "der",
+      "plural": "Schränke",
+      "meaningEn": "cupboard",
+      "topicId": "home",
+      "exampleDe": "Der Schrank steht neben dem Bett.",
+      "exampleEn": "The cupboard is next to the bed."
+    }
+  ]
+}

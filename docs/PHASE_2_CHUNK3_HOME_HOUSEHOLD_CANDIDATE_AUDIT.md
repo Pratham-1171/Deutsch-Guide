@@ -180,3 +180,5 @@ The following ten records are a review shortlist, not an approval. Their article
 - POS, article/plural, meaning, level and examples for all 71: **not** reviewed; all remain `needs_review`.
 - Proposed ten-word first slice: prepared for review only; no catalog, manifest, SRS, lesson, answer-key or NLP changes.
 - Next: obtain editorial approval for the shortlist and any corrections; finish the Duden/reference cross-check for each accepted record; then create approved provenance-manifest rows and implement the small additive catalog update in a separate PR with schema, protected-content, SRS idempotency and NLP regression tests.
+
+**29 December 2026 update:** the section 5 shortlist has been reviewed. Ten records are approved for a future import and eleven flagged words are deferred; see [PHASE_2_CHUNK3_HOME_HOUSEHOLD_EDITORIAL_REVIEW.md](PHASE_2_CHUNK3_HOME_HOUSEHOLD_EDITORIAL_REVIEW.md). The 71 audit rows otherwise remain `needs_review`.
