@@ -91,7 +91,8 @@ Map<String, List<String>> checkHomeHouseholdSlice() {
 
   // Source traceability matches each record.
   for (final r in records) {
-    final row = rowsById[r['id']];
+    final id = r['id']! as String;
+    final row = rowsById[id];
     if (row == null) continue;
     final source = _maps(row['sources']).first;
     if (source['sourceArticle'] != r['article']) {
@@ -121,7 +122,8 @@ Map<String, List<String>> checkHomeHouseholdSlice() {
     if (!(r['exampleDe']! as String).trim().endsWith('.')) {
       bucket('editorial').add('${r['id']}: example is not a sentence');
     }
-    final row = rowsById[r['id']];
+    final id = r['id']! as String;
+    final row = rowsById[id];
     final note = (row?['note'] as String?) ?? '';
     if (!note.contains('Goethe')) {
       bucket('editorial').add('${r['id']}: note lacks a recorded reference');
